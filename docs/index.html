@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Interactive multi-regime listening studio, waveform and spectrogram gap visualizer, architectural comparison, and frozen test.clean results for Text-Guided Speech Restoration on LibriTTS-R 16 kHz.">
+  <meta name="author" content="Giuseppe Marchio, Francesco Fratello">
   <title>Text-Guided Speech Restoration — Multi-Regime Listening Studio &amp; Results</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -522,7 +523,7 @@
             <summary>Reproducibility, frozen provenance &amp; automated verification</summary>
             <ul>
               <li><strong>Frozen training &amp; evaluation code archive:</strong> <code>artifacts/projectdl_training_code.zip</code> (SHA-256 <code>b6c5471a…3b18</code>) strictly preserved; post-audit code hardening documented in <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/artifacts/PROVENANCE.md" target="_blank" rel="noopener">artifacts/PROVENANCE.md</a>.</li>
-              <li><strong>Automated test suite &amp; CI:</strong> <code>93</code> passing unit &amp; contract tests (<code>pytest</code>), clean <code>ruff</code> linting, and automated AST verification across all Kaggle notebooks (`01 → 11`) on GitHub Actions.</li>
+              <li><strong>Automated test suite &amp; CI:</strong> <code>93</code> passing unit &amp; contract tests (<code>pytest</code>), clean <code>ruff</code> linting, and automated AST verification across all Kaggle notebooks (<code>01 → 11</code>) on GitHub Actions.</li>
               <li><strong>Demo audio provenance:</strong> All 390 lossless 16 kHz PCM-16 WAVs and per-clip metrics in this studio were generated directly from the frozen checkpoints via <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/notebooks/kaggle_11_demo_audio_export.ipynb" target="_blank" rel="noopener">notebooks/kaggle_11_demo_audio_export.ipynb</a> with <code>max_restored_obs_err == 0.0</code>.</li>
             </ul>
           </details>
@@ -534,7 +535,7 @@
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <strong>Text-Guided Speech Restoration</strong> · Francesco Fratello &amp; Giuseppe Marchio<br>
+        <strong>Text-Guided Speech Restoration</strong> · Giuseppe Marchio &amp; Francesco Fratello<br>
         Speech samples derived from <a href="https://openslr.org/141/" target="_blank" rel="noopener">LibriTTS-R</a> (CC BY 4.0).
         Cite: Y. Koizumi et al., “LibriTTS-R: A Restored Multi-Speaker Text-to-Speech Corpus,” <em>Interspeech 2023</em>.
       </div>
