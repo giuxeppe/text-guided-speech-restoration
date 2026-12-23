@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive multi-regime listening studio, waveform and spectrogram gap visualizer, architectural comparison, and frozen test.clean results for Text-Guided Speech Restoration on LibriTTS-R 16 kHz.">
+  <title>Text-Guided Speech Restoration — Multi-Regime Listening Studio &amp; Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Text-Guided Speech Restoration</span>
+      </a>
+      <div class="nav-links">
+        <a href="#studio">Listening Studio</a>
+        <a href="#models">Architectures</a>
+        <a href="#results">Held-Out Results</a>
+        <a href="#diagnostics">Diagnostics</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-dark-ghost btn-sm" href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/report/main.pdf" target="_blank" rel="noopener">Report PDF</a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/giuxeppe/text-guided-speech-restoration" target="_blank" rel="noopener">GitHub Repo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="eyebrow">Deep Learning &amp; Applied AI · LibriTTS-R 16 kHz · Speaker-Disjoint Benchmark</div>
+      <h1>Can text restore missing speech?</h1>
+      <p class="hero-lead">
+        An interactive research companion comparing an acoustic waveform baseline (<strong>Wave-U-Net 05b</strong>),
+        a compact 14M generative Flow Matching model trained from scratch (<strong>Method A · Mini-FlowSE</strong>),
+        and a 337M pretrained reference (<strong>Method B · F5-TTS Hybrid</strong>) across <strong>three packet-loss regimes</strong>
+        and <strong>four text-conditioning modes</strong>.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#studio">Open 30-Case Listening Studio ↓</a>
+        <a class="btn btn-dark-ghost" href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/report/main.pdf" target="_blank" rel="noopener">Read 8-Page Technical Report (PDF) ↗</a>
+        <a class="btn btn-dark-ghost" href="#results">Inspect Frozen Test Metrics</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="hero-stat">
+          <strong>400 × 3</strong>
+          <span>Held-out <code>test.clean</code> clips across Mild, Medium &amp; Extreme regimes</span>
+        </div>
+        <div class="hero-stat">
+          <strong>0 shared</strong>
+          <span>Speakers across train (1,127), val (40) &amp; test (38) splits</span>
+        </div>
+        <div class="hero-stat">
+          <strong>18 / 18</strong>
+          <span>Nominal 95% paired Bootstrap CIs excluding zero (<code>oracle</code> vs. non-oracle)</span>
+        </div>
+        <div class="hero-stat">
+          <strong>0.00 max err</strong>
+          <span>Bit-exact observed-sample preservation verified across all 330 demo WAVs</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Section 1: Multi-Regime Listening Studio -->
+    <section class="section" id="studio">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Interactive Listening Studio · 10 Held-Out Utterances × 3 Regimes = 30 Cases</div>
+          <h2>Hear the exact same utterance across severities &amp; text modes</h2>
+          <p class="section-desc">
+            Select any of the 10 held-out <code>test.clean</code> utterances (9 unseen speakers), toggle between
+            <strong>Mild</strong>, <strong>Medium</strong>, and <strong>Extreme</strong> packet loss, and switch tracks
+            instantaneously at the exact same timestamp. Shaded amber regions mark the erased gaps; click any gap chip to jump straight into it.
+          </p>
+        </div>
+
+        <!-- Quick Showcase Presets -->
+        <div class="preset-bar" role="group" aria-label="Curated showcase presets">
+          <span class="preset-label">Curated demos:</span>
+          <button type="button" class="preset-btn" data-preset="perfect-recovery">0% WER Recovery (Method A Full · Clip 05)</button>
+          <button type="button" class="preset-btn" data-preset="modality-collapse">Hear Modality Collapse vs. CTC+CFG (Clip 04)</button>
+          <button type="button" class="preset-btn" data-preset="five-gaps">5 Erased Spans · Extreme 33% (Clip 08)</button>
+          <button type="button" class="preset-btn" data-preset="hallucination-number">Null Hallucination ("2" vs. "10" · Clip 06)</button>
+          <button type="button" class="preset-btn" data-preset="report-fig">Report Spectrogram Clip (Clip 00)</button>
+        </div>
+
+        <div class="surface studio-shell">
+          <!-- Studio Top Controls -->
+          <div class="studio-controls">
+            <div class="control-group">
+              <label for="clip-select">Held-out Test Utterance (10 clips · 9 speakers)</label>
+              <div class="clip-nav-row">
+                <button type="button" class="icon-btn" id="clip-prev" aria-label="Previous utterance" title="Previous utterance">←</button>
+                <select id="clip-select" class="select-input" aria-label="Select utterance"></select>
+                <button type="button" class="icon-btn" id="clip-next" aria-label="Next utterance" title="Next utterance">→</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label id="regime-group-label">Temporal Packet-Loss Regime (same utterance)</label>
+              <div class="segmented" role="radiogroup" aria-labelledby="regime-group-label" id="studio-regime-switch">
+                <button type="button" class="seg-btn" data-regime="mild" role="radio" aria-checked="false">
+                  Mild <small id="regime-pct-mild">5–8%</small>
+                </button>
+                <button type="button" class="seg-btn" data-regime="medium" role="radio" aria-checked="false">
+                  Medium <small id="regime-pct-medium">12–16%</small>
+                </button>
+                <button type="button" class="seg-btn active" data-regime="extreme" role="radio" aria-checked="true">
+                  Extreme <small id="regime-pct-extreme">22–32%+</small>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acoustic Visualizer Deck -->
+          <div class="visualizer-deck">
+            <div class="vis-topbar">
+              <div class="vis-track-title">
+                <span class="vis-track-name" id="active-track-label">Loading studio…</span>
+                <span class="vis-pill gap" id="active-gap-pill">—</span>
+                <span class="vis-pill verified" id="active-obs-pill">obs_max_err = 0.00</span>
+              </div>
+              <div class="vis-controls">
+                <button type="button" class="vis-mode-btn active" id="vis-mode-wave">Waveform + Gaps</button>
+                <button type="button" class="vis-mode-btn" id="vis-mode-spec">Log-Spectrogram + Gaps</button>
+              </div>
+            </div>
+
+            <div class="canvas-frame" id="canvas-frame" title="Click anywhere to seek">
+              <canvas id="audio-canvas" width="1100" height="176" aria-label="Audio waveform and erased gap visualizer"></canvas>
+              <div class="canvas-status" id="canvas-status">Click waveform to seek · Amber bands = erased spans</div>
+            </div>
+
+            <div class="transport-row">
+              <div class="transport-left">
+                <button type="button" class="play-master" id="master-play-btn">▶ Play Active Track</button>
+                <button type="button" class="vis-mode-btn" id="master-restart-btn" title="Restart from 0.00s">↺ Restart</button>
+                <span class="time-readout" id="time-readout">0.00s / 0.00s</span>
+              </div>
+              <div class="gap-chips" id="gap-chips" aria-label="Jump to erased gap"></div>
+            </div>
+
+            <!-- Instant A/B Track Switcher (Preserves Playback Timestamp) -->
+            <div class="ab-strip" id="ab-strip" role="group" aria-label="Instant A/B track switcher">
+              <span class="ab-label">Instant A/B:</span>
+            </div>
+          </div>
+
+          <!-- Active Track Transcript Diff & Per-Clip Metrics -->
+          <div class="inspector-grid">
+            <div class="transcript-stack">
+              <div class="t-box oracle">
+                <div class="t-box-label">
+                  <span>Oracle Ground-Truth Reference</span>
+                  <span id="meta-speaker-dur" class="mono"></span>
+                </div>
+                <p class="t-box-text" id="oracle-text-box">—</p>
+              </div>
+
+              <div class="t-box hyp">
+                <div class="t-box-label">
+                  <span>Guarded Whisper-base ASR on Active Track (Word Diff vs. Oracle)</span>
+                  <span id="hyp-wer-tag" class="mono"></span>
+                </div>
+                <p class="t-box-text" id="hyp-diff-box">—</p>
+              </div>
+
+              <div class="t-box cond" id="cond-text-wrap">
+                <div class="t-box-label">
+                  <span id="cond-label">Conditioning Text Passed to Model</span>
+                </div>
+                <p class="t-box-text" id="cond-text-box">—</p>
+              </div>
+            </div>
+
+            <div class="clip-metrics-panel">
+              <div>
+                <div class="eyebrow" style="margin-bottom:8px;">Per-Clip Metrics (Active Track Only)</div>
+                <div class="clip-metrics-grid" id="clip-metrics-grid"></div>
+              </div>
+              <div class="clip-meta-foot">
+                <span>Legend: <span class="diff-ok">Matched word</span> · <span class="diff-err">ASR error</span> · <span class="diff-miss">Deleted</span></span>
+                <a id="download-wav-link" href="#" download>Download active WAV ↓</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complete Paired Listening Matrix -->
+          <div class="matrix-section">
+            <div class="ref-pair" id="ref-pair"></div>
+
+            <div class="table-scroll">
+              <table class="matrix-table" aria-label="Paired model and text-conditioning listening matrix">
+                <thead>
+                  <tr>
+                    <th scope="col">Conditioning Mode<small>Text input at inference</small></th>
+                    <th scope="col">Wave-U-Net 05b<small>Audio-only · 16× U-Net</small></th>
+                    <th scope="col">Method A · Audio-Only<small>8.6M · FlowSE (no text)</small></th>
+                    <th scope="col">Method A · Text Naive<small>14.0M · Modality collapse</small></th>
+                    <th scope="col">Method A · Full (Ours)<small>14.0M · CTC + CFG 1.5</small></th>
+                    <th scope="col">Method B · F5-TTS Hybrid<small>337M pretrained + U-Net</small></th>
+                  </tr>
+                </thead>
+                <tbody id="matrix-tbody"></tbody>
+              </table>
+            </div>
+
+            <p class="note-banner">
+              <strong>How to use this matrix:</strong> Click any cell to load its 16 kHz waveform into the visualizer and play immediately (switching while playing preserves the exact playback timestamp for seamless A/B listening). Comparing <em>Oracle</em>, <em>Noisy ASR</em>, <em>Null</em>, and <em>Shuffled</em> within the same column isolates the causal effect of text conditioning without changing weights.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Model Families & Input Contract -->
+    <section class="section" id="models">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Methodology · Shared Anti-Leakage Input Contract</div>
+          <h2>Three model families, one bit-exact restoration contract</h2>
+          <p class="section-desc">
+            Every system receives only the degraded 16 kHz waveform, the binary observed-sample mask, and (for text-conditioned variants) an explicit conditioning string. The clean target waveform is never passed to inference predictors, and all observed samples are recomposed bit-exactly.
+          </p>
+        </div>
+
+        <div class="models-grid">
+          <article class="surface model-card">
+            <div class="model-tag">Acoustic Baseline · Discriminative</div>
+            <h3>Wave-U-Net 05b</h3>
+            <p class="model-sub">Direct 1-D waveform encoder–decoder that reconstructs missing samples purely from local acoustic context, without phonetic input or a neural vocoder.</p>
+            <div class="flow-stack">
+              <div class="flow-step">Degraded 16 kHz waveform + observed &amp; valid masks<br><small>3 input channels</small></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step">Four 2× strided downsampling stages (16× compression)<br><small>Skip connections + non-causal dilated bottleneck</small></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step highlight">Bit-exact observed recomposition → restored waveform</div>
+            </div>
+            <ul class="model-bullets">
+              <li>Strong phase fidelity (<code>SI-SDR 13.76 dB</code> on mild, <code>3.82 dB</code> on extreme) and stable short-gap transitions.</li>
+              <li>Also serves as the short-gap and boundary stabilizer inside Method B's hybrid fusion path.</li>
+            </ul>
+            <div class="model-foot"><strong>Extreme held-out test:</strong> WER <code>0.4970</code> · UTMOS <code>2.863</code> · STOI <code>0.706</code></div>
+          </article>
+
+          <article class="surface model-card">
+            <div class="model-tag">Trained From Scratch · 14.01M Params · 5.5 h</div>
+            <h3>Method A · Mini-FlowSE 16 kHz</h3>
+            <p class="model-sub">Compact Optimal-Transport Conditional Flow Matching (OT-CFM) Transformer operating in the native 16 kHz 80-bin log-Mel domain with phonetic cross-attention.</p>
+            <div class="flow-stack">
+              <div class="flow-step">Masked 16 kHz audio → 80-bin log-Mel + frozen WavLM<br><small>Zeroed inside gaps (leak-free acoustic context)</small></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step">G2P Phoneme Encoder + Cross-Attention + 6-layer Transformer<br><small>x₁-residual OT-CFM · 10-step midpoint ODE · CFG 1.5</small></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step highlight">Frozen 16 kHz HiFi-GAN (80 ms crop fix) + bit-exact recomposition</div>
+            </div>
+            <ul class="model-bullets">
+              <li><strong>Modality collapse solved:</strong> masked acoustic input + 4× missing-frame loss weight + auxiliary phoneme CTC alignment (<code>λ=0.25</code>, loss <code>2.381 → 0.062</code>) + 20% text dropout + CFG <code>1.5</code>.</li>
+              <li>Trained from scratch on 8,192 LibriTTS-R clips (5.5 h) in <code>99.0 min</code> net GPU time on a single T4 (<code>1.48 GiB</code> peak VRAM).</li>
+            </ul>
+            <div class="model-foot"><strong>Extreme test (oracle → null):</strong> WER <code>0.3113 → 0.5356</code> (<strong>−22.42 pp</strong>) · <code>shuffled 0.5652</code></div>
+          </article>
+
+          <article class="surface model-card">
+            <div class="model-tag">Pretrained Reference · 337M Frozen + Wave-U-Net</div>
+            <h3>Method B · F5-TTS Hybrid</h3>
+            <p class="model-sub">Zero-shot pretrained Flow Matching reference (<code>F5TTS_v1_Base</code>, ~100k h Emilia) blended via duration-aware cosine ramps with our trained Wave-U-Net 05b.</p>
+            <div class="flow-stack">
+              <div class="flow-step">Degraded 16 kHz → 24 kHz + observed-only RMS norm<br><small>Target RMS = 0.1 computed strictly on observed samples</small></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step">Frozen F5-TTS DiT + ConvNeXt text refinement<br><small>16 Euler NFE steps · Sway sampling −1.0 · CFG 2.0</small></div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step highlight">Vocos 24 kHz → 16 kHz + Wave-U-Net cosine blend (cap 0.85)</div>
+            </div>
+            <ul class="model-bullets">
+              <li>Wave-U-Net handles micro-gaps and 64-sample edge ramps; F5-TTS synthesizes long-gap linguistic interiors.</li>
+              <li>Without text (<code>null</code>), exhibits <em>fluent linguistic hallucination</em>: high naturalness (<code>UTMOS 2.823</code>) with fabricated words (<code>WER 0.5662</code>).</li>
+            </ul>
+            <div class="model-foot"><strong>Extreme test (oracle → null):</strong> WER <code>0.1053 → 0.5662</code> (<strong>−46.09 pp</strong>) · <code>shuffled 0.5850</code></div>
+          </article>
+        </div>
+
+        <p class="note-banner">
+          <strong>Scientific Interpretation:</strong> Method B leverages ~24× more parameters and ~18,000× more pretraining audio (which may overlap LibriVox/LibriTTS). It is reported transparently as a <em>pretrained upper-bound reference</em>, not a data-matched architectural ablation against Method A. <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/MODEL.md" target="_blank" rel="noopener">Read the full implementation contract ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Quantitative Results on Held-Out Test Set -->
+    <section class="section" id="results">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Frozen Held-Out Evaluation · test.clean · 400 Clips × 3 Regimes · Seed 20260829</div>
+          <h2>Quantitative benchmark &amp; paired Bootstrap 95% CIs</h2>
+          <p class="section-desc">
+            Dataset-level means from the single-pass frozen test evaluation (<code>kaggle_10_final_test_freeze.ipynb</code>) using the unified <code>GuardedWhisperTranscriber(max_new_tokens=96, no_repeat_ngram_size=4)</code> across all 13 model-mode configurations.
+          </p>
+        </div>
+
+        <!-- Interactive Chart Controls -->
+        <div class="results-toolbar">
+          <div class="results-toolbar-left">
+            <div class="control-group">
+              <label for="chart-view-switch">Chart View</label>
+              <div class="segmented" id="chart-view-switch">
+                <button type="button" class="seg-btn active" data-view="bars">Regime Bar Comparison</button>
+                <button type="button" class="seg-btn" data-view="curves">Cross-Regime Curves</button>
+              </div>
+            </div>
+
+            <div class="control-group" id="regime-select-wrap">
+              <label for="results-regime-select">Loss Regime</label>
+              <select id="results-regime-select" class="select-input" style="min-width:210px;">
+                <option value="mild">Mild · 5–8% nominal loss</option>
+                <option value="medium">Medium · 12–16% nominal loss</option>
+                <option value="extreme" selected>Extreme · 22–32% nominal loss</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label for="results-metric-select">Metric</label>
+              <select id="results-metric-select" class="select-input" style="min-width:190px;">
+                <option value="wer" selected>WER ↓ (Intelligibility)</option>
+                <option value="cer">CER ↓ (Character Error)</option>
+                <option value="utmos">UTMOS ↑ (Naturalness)</option>
+                <option value="pesq">PESQ ↑ (Perceptual WB)</option>
+                <option value="stoi">STOI ↑ (Acoustic Intell.)</option>
+                <option value="lsd">LSD dB ↓ (Spectral Dist.)</option>
+                <option value="sisdr">SI-SDR dB ↑ (Phase Fid.)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Chart Panel -->
+        <div class="surface chart-panel">
+          <div class="chart-header">
+            <div>
+              <h3 id="results-chart-title">Word Error Rate (WER ↓) · Extreme</h3>
+              <p class="chart-caption" id="results-chart-caption"></p>
+            </div>
+          </div>
+          <div id="results-chart-body"></div>
+          <div class="legend-row">
+            <span class="legend-item"><i class="legend-dot" style="background:var(--accent)"></i>Correct text (<code>oracle</code>)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--amber)"></i>Script-free (<code>noisy_asr</code>)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--blue)"></i>No text (<code>null</code> / Audio-only)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--coral)"></i>Wrong text (<code>shuffled</code>)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:var(--slate-bar)"></i>Wave-U-Net baseline</span>
+            <span class="legend-item"><i class="legend-dot" style="background:hsl(26 32% 54%)"></i>Text Naive (collapse)</span>
+          </div>
+        </div>
+
+        <!-- Paired Bootstrap 95% CI Forest Plots -->
+        <div class="two-col-grid">
+          <div class="surface surface-pad">
+            <div class="eyebrow">Within-Model Causal Effect · 5,000 Resamples</div>
+            <h3>Paired WER Reduction: <code>comparison − oracle</code></h3>
+            <p class="chart-caption">Positive ΔWER means <code>oracle</code> beats the alternative. All <strong>18 / 18</strong> nominal 95% CIs exclude zero across Mild, Medium &amp; Extreme.</p>
+            <div class="ci-list" id="ci-within-list"></div>
+          </div>
+
+          <div class="surface surface-pad">
+            <div class="eyebrow">Cross-Model Comparisons · 5,000 Resamples</div>
+            <h3>System-to-System Paired ΔWER (95% CI)</h3>
+            <p class="chart-caption">Method A Full (oracle) beats both audio-only baselines across all 3 regimes. On Mild, Method B vs. Method A Full CI crosses zero (floor effect).</p>
+            <div class="ci-list" id="ci-cross-list"></div>
+          </div>
+        </div>
+
+        <!-- Complete Filterable Master Table -->
+        <div class="surface surface-pad">
+          <div class="table-controls">
+            <div>
+              <h3 style="margin-bottom:2px;">Complete Frozen Master Table (<code>test.clean</code>, 400 clips)</h3>
+              <span class="chart-caption">All 13 evaluated configurations. Green values mark best in column for the active filter.</span>
+            </div>
+            <div class="segmented" id="table-filter-switch">
+              <button type="button" class="seg-btn active" data-filter="all">All 13 Rows</button>
+              <button type="button" class="seg-btn" data-filter="core">Oracle &amp; Baselines</button>
+              <button type="button" class="seg-btn" data-filter="method_a">Method A Ablations</button>
+              <button type="button" class="seg-btn" data-filter="method_b">Method B Modes</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table" aria-label="Complete frozen test.clean master evaluation table">
+              <thead>
+                <tr>
+                  <th scope="col">System</th>
+                  <th scope="col">Mode</th>
+                  <th scope="col">Mild WER ↓</th>
+                  <th scope="col">Med WER ↓</th>
+                  <th scope="col">Ext WER ↓</th>
+                  <th scope="col">Ext CER ↓</th>
+                  <th scope="col">Ext UTMOS ↑</th>
+                  <th scope="col">Ext LSD ↓</th>
+                  <th scope="col">Ext PESQ ↑</th>
+                  <th scope="col">Ext STOI ↑</th>
+                  <th scope="col">Ext SI-SDR ↑</th>
+                </tr>
+              </thead>
+              <tbody id="master-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Engineering Diagnostics, Validation Ablations & Limitations -->
+    <section class="section" id="diagnostics">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Engineering Diagnostics &amp; Methodological Rigor</div>
+          <h2>Why every design choice in Method A was necessary</h2>
+          <p class="section-desc">
+            Three systematic diagnostics shaped the final architecture before opening <code>test.clean</code>: fixing the vocoder ceiling, breaking phonetic modality collapse, and calibrating Classifier-Free Guidance on validation.
+          </p>
+        </div>
+
+        <div class="diag-grid">
+          <!-- Card 1: Vocoder Bottleneck -->
+          <article class="surface diag-card">
+            <div class="eyebrow" style="margin-bottom:0;">Diagnostic 1 · Copy-Synthesis (32 Clips)</div>
+            <h3>Vocos 24 kHz → HiFi-GAN 16 kHz Fix</h3>
+            <p class="chart-caption">
+              <code>Vocos 24 kHz</code> suffered 18/100 dead Mel bands (8–12 kHz) on 16 kHz speech (UTMOS ceiling <code>2.524</code>). Switching to native 16 kHz HiFi-GAN and cropping SpeechBrain's <code>5 × 256 = 1,280</code> sample (80 ms) inference padding unlocked <code>+1.50</code> UTMOS and fixed the STOI lag.
+            </p>
+            <table class="mini-table">
+              <thead>
+                <tr><th>Vocoder</th><th>UTMOS ↑</th><th>PESQ ↑</th><th>STOI ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Vocos 24 kHz</td><td>2.524</td><td>2.327</td><td>0.936</td></tr>
+                <tr><td>HiFi-GAN (pre-fix)</td><td>4.024</td><td>2.890</td><td>0.177</td></tr>
+                <tr class="selected-row"><td>HiFi-GAN (post-fix)</td><td>4.023</td><td>3.030</td><td>0.895</td></tr>
+              </tbody>
+            </table>
+            <div class="diag-kpi-row">
+              <div class="diag-kpi accent"><span>UTMOS Gain vs. Vocos</span><strong>+1.50</strong></div>
+              <div class="diag-kpi"><span>FFT 16→24→16 Err</span><strong>3.3e-7</strong></div>
+            </div>
+          </article>
+
+          <!-- Card 2: Modality Collapse -->
+          <article class="surface diag-card">
+            <div class="eyebrow" style="margin-bottom:0;">Diagnostic 2 · Causal Control (Extreme Test)</div>
+            <h3>Breaking Text Modality Collapse</h3>
+            <p class="chart-caption">
+              Without anti-collapse constraints (<code>ablation_2</code>), the model ignored transcripts completely (<code>oracle 0.5378</code> vs. <code>null 0.5292</code>). Adding masked inputs, 4× gap weighting, auxiliary phoneme CTC (<code>2.381 → 0.062</code>), and CFG <code>1.5</code> unlocked strict causal ordering: <code>oracle &lt; noisy_asr &lt; null &lt; shuffled</code>.
+            </p>
+            <div class="diag-kpi-row">
+              <div class="diag-kpi"><span>Text Naive (oracle vs null)</span><strong>−0.86 pp</strong></div>
+              <div class="diag-kpi accent"><span>Method A Full (oracle vs null)</span><strong>+22.42 pp</strong></div>
+              <div class="diag-kpi"><span>Aux Phoneme CTC Loss</span><strong>2.381 → 0.062</strong></div>
+              <div class="diag-kpi accent"><span>Net Training Time (T4)</span><strong>99.0 min</strong></div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="jump-collapse-demo">Hear Collapse vs. CTC+CFG in Studio ↑</button>
+          </article>
+
+          <!-- Card 3: CFG Scale Sweep -->
+          <article class="surface diag-card">
+            <div class="eyebrow" style="margin-bottom:0;">Diagnostic 3 · Validation Sweep (150 Clips)</div>
+            <h3>CFG Guidance Calibration (<code>w = 1.5</code>)</h3>
+            <p class="chart-caption">
+              Swept on validation <code>extreme</code> before freezing for test. <code>w = 1.5</code> achieved the best score on <strong>4 of 5 metrics</strong> (UTMOS, LSD, PESQ, STOI) while cutting WER by <code>−3.80 pp</code> vs. unguided conditional sampling (<code>w = 1.0</code>).
+            </p>
+            <table class="mini-table">
+              <thead>
+                <tr><th>CFG w</th><th>WER ↓</th><th>UTMOS ↑</th><th>LSD ↓</th><th>STOI ↑</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1.0 (v_cond)</td><td>0.3506</td><td>2.578</td><td>5.662</td><td>0.778</td></tr>
+                <tr class="selected-row"><td>1.5 (frozen)</td><td>0.3126</td><td>2.584</td><td>5.638</td><td>0.780</td></tr>
+                <tr><td>2.0</td><td>0.2900</td><td>2.578</td><td>5.673</td><td>0.778</td></tr>
+              </tbody>
+            </table>
+            <div class="diag-kpi-row">
+              <div class="diag-kpi accent"><span>Frozen Test Choice</span><strong>CFG = 1.5</strong></div>
+              <div class="diag-kpi"><span>Peak Training VRAM</span><strong>1.48 GiB</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Expandable Methodology, Provenance & Limitations Disclosures -->
+        <div class="accordion-group">
+          <details class="disclosure">
+            <summary>What the seven evaluation metrics measure — and what each one misses</summary>
+            <ul>
+              <li><strong>WER / CER:</strong> Word and character error rate from a unified guarded <code>openai/whisper-base</code> evaluator (<code>max_new_tokens=96, no_repeat_ngram_size=4</code>). Proxy for intelligibility; on the 10 clean demo clips alone, Whisper-base has a baseline floor WER of <code>0.094</code>.</li>
+              <li><strong>UTMOS:</strong> Reference-free perceptual naturalness (<code>SpeechMOS utmos22_strong</code>, Spearman ≈ 0.90 utterance-level / 0.925 system-level with human MOS, Saeki et al., 2022). Can reward fluent but semantically hallucinated speech (see Method B <code>null</code> / <code>shuffled</code>).</li>
+              <li><strong>PESQ (WB 16 kHz) &amp; STOI:</strong> Reference-based wideband perceptual quality (ITU-T P.862.2) and short-time acoustic intelligibility relative to the clean utterance.</li>
+              <li><strong>LSD (dB) &amp; SI-SDR (dB):</strong> Log-Spectral Distance is phase-invariant; SI-SDR requires sample-level phase alignment and therefore naturally penalizes neural Mel vocoders (HiFi-GAN / Vocos) even when linguistic content is faithfully restored.</li>
+            </ul>
+          </details>
+
+          <details class="disclosure">
+            <summary>Methodological limitations, realized gap overshoot &amp; threats to validity</summary>
+            <ul>
+              <li><strong>Realized vs. nominal missing fraction:</strong> Short utterances in the frozen masker can overshoot nominal targets (up to <code>41.3%</code> missing on Clip 02 vs. <code>22–32%</code> nominal extreme). Because identical masks are shared across all models, comparisons remain strictly fair; the exact realized missing % is displayed per clip above.</li>
+              <li><strong>Perceptual vs. intelligibility trade-off in Method A Full:</strong> Trained on only 5.5 h with L1/MSE Mel objectives, Method A Full shows mild spectral over-smoothing on very long gaps (trailing Wave-U-Net in extreme UTMOS <code>2.629</code> vs. <code>2.863</code>) despite large gains in WER (<code>0.3113</code> vs. <code>0.4970</code>), LSD, and STOI.</li>
+              <li><strong>Statistical scope:</strong> Paired percentile bootstrap CIs use 5,000 clip-level resamples without speaker-cluster or multiple-comparison correction (38 unique speakers in <code>test.clean</code>). Human blind MOS and in-gap speaker similarity (SIM-o) remain future work.</li>
+            </ul>
+          </details>
+
+          <details class="disclosure">
+            <summary>Reproducibility, frozen provenance &amp; automated verification</summary>
+            <ul>
+              <li><strong>Frozen training &amp; evaluation code archive:</strong> <code>artifacts/projectdl_training_code.zip</code> (SHA-256 <code>b6c5471a…3b18</code>) strictly preserved; post-audit code hardening documented in <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/artifacts/PROVENANCE.md" target="_blank" rel="noopener">artifacts/PROVENANCE.md</a>.</li>
+              <li><strong>Automated test suite &amp; CI:</strong> <code>93</code> passing unit &amp; contract tests (<code>pytest</code>), clean <code>ruff</code> linting, and automated AST verification across all Kaggle notebooks (`01 → 11`) on GitHub Actions.</li>
+              <li><strong>Demo audio provenance:</strong> All 390 lossless 16 kHz PCM-16 WAVs and per-clip metrics in this studio were generated directly from the frozen checkpoints via <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/notebooks/kaggle_11_demo_audio_export.ipynb" target="_blank" rel="noopener">notebooks/kaggle_11_demo_audio_export.ipynb</a> with <code>max_restored_obs_err == 0.0</code>.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Text-Guided Speech Restoration</strong> · Francesco Fratello &amp; Giuseppe Marchio<br>
+        Speech samples derived from <a href="https://openslr.org/141/" target="_blank" rel="noopener">LibriTTS-R</a> (CC BY 4.0).
+        Cite: Y. Koizumi et al., “LibriTTS-R: A Restored Multi-Speaker Text-to-Speech Corpus,” <em>Interspeech 2023</em>.
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/giuxeppe/text-guided-speech-restoration" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/report/main.pdf" target="_blank" rel="noopener">Final Report (PDF)</a>
+        <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/docs/REPORT_DATA_AND_METRICS.md" target="_blank" rel="noopener">Master Metrics Log</a>
+        <a href="https://github.com/giuxeppe/text-guided-speech-restoration/releases/tag/demo-assets-v1" target="_blank" rel="noopener">Download Full Audio ZIP</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -28,6 +28,7 @@ kaggle.json
 *.ckpt
 *.safetensors
 *.wav
+!docs/audio/**/*.wav
 *.flac
 .ipynb_checkpoints/
 

@@ -1,0 +1,5717 @@
+{
+  "schema_version": "1.0",
+  "split": "test",
+  "seed": 20260829,
+  "sample_rate": 16000,
+  "num_clips_per_regime": 10,
+  "unique_speakers": 9,
+  "regimes": [
+    "mild",
+    "medium",
+    "extreme"
+  ],
+  "available_tracks": [
+    "01_clean",
+    "02_degraded",
+    "03_wave_unet_null",
+    "04_method_a_audio_only",
+    "05_method_a_text_naive_oracle",
+    "06_method_a_full_oracle",
+    "07_method_a_full_noisy_asr",
+    "08_method_a_full_null",
+    "09_method_a_full_shuffled",
+    "10_method_b_f5tts_hybrid_oracle",
+    "11_method_b_f5tts_hybrid_noisy_asr",
+    "12_method_b_f5tts_hybrid_null",
+    "13_method_b_f5tts_hybrid_shuffled"
+  ],
+  "max_restored_obs_err": 0.0,
+  "evaluator": {
+    "whisper_model": "openai/whisper-base",
+    "max_new_tokens": 96,
+    "no_repeat_ngram_size": 4,
+    "method_a_cfg_scale": 1.5,
+    "f5_nfe_steps": 16,
+    "f5_cfg_strength": 2.0
+  },
+  "cases": [
+    {
+      "clip_index": 0,
+      "clip_id": "4992_23283_000034_000002",
+      "folder_name": "clip_00_4992_23283_000034_000002",
+      "speaker_id": "4992",
+      "regime": "mild",
+      "duration_s": 3.12,
+      "num_samples": 49920,
+      "realized_missing_pct": 8.17,
+      "num_gaps": 4,
+      "gap_spans_ms": [
+        [
+          355.8,
+          419.6
+        ],
+        [
+          861.3,
+          933.1
+        ],
+        [
+          1083.0,
+          1159.1
+        ],
+        [
+          2915.6,
+          2958.8
+        ]
+      ],
+      "oracle_text": "Is she not afraid that I will thwart her inclinations?\"",
+      "shuffled_text": "But in other parts of Oz the people favor different colors.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "Is she not afraid that I will thwart her inclinations?",
+      "tracks": {
+        "01_clean": {
+          "file": "mild/clip_00_4992_23283_000034_000002/01_clean.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.353,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "mild/clip_00_4992_23283_000034_000002/02_degraded.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.311,
+          "pesq": 1.546,
+          "stoi": 0.905,
+          "lsd_db": 3.489,
+          "si_sdr_db": 6.38,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "mild/clip_00_4992_23283_000034_000002/03_wave_unet_null.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.929,
+          "pesq": 1.838,
+          "stoi": 0.934,
+          "lsd_db": 1.719,
+          "si_sdr_db": 6.22,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "mild/clip_00_4992_23283_000034_000002/04_method_a_audio_only.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.153,
+          "pesq": 1.821,
+          "stoi": 0.964,
+          "lsd_db": 1.185,
+          "si_sdr_db": 3.64,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "mild/clip_00_4992_23283_000034_000002/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.818,
+          "pesq": 1.724,
+          "stoi": 0.958,
+          "lsd_db": 1.235,
+          "si_sdr_db": 2.27,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "mild/clip_00_4992_23283_000034_000002/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.76,
+          "pesq": 1.716,
+          "stoi": 0.964,
+          "lsd_db": 1.186,
+          "si_sdr_db": 2.86,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "mild/clip_00_4992_23283_000034_000002/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.76,
+          "pesq": 1.716,
+          "stoi": 0.964,
+          "lsd_db": 1.186,
+          "si_sdr_db": 2.86,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "mild/clip_00_4992_23283_000034_000002/08_method_a_full_null.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.752,
+          "pesq": 1.745,
+          "stoi": 0.963,
+          "lsd_db": 1.21,
+          "si_sdr_db": 1.98,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "mild/clip_00_4992_23283_000034_000002/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.808,
+          "pesq": 1.79,
+          "stoi": 0.965,
+          "lsd_db": 1.204,
+          "si_sdr_db": 1.55,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "mild/clip_00_4992_23283_000034_000002/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.853,
+          "pesq": 2.28,
+          "stoi": 0.967,
+          "lsd_db": 1.177,
+          "si_sdr_db": 5.73,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "mild/clip_00_4992_23283_000034_000002/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.846,
+          "pesq": 2.282,
+          "stoi": 0.967,
+          "lsd_db": 1.177,
+          "si_sdr_db": 5.7,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "mild/clip_00_4992_23283_000034_000002/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.927,
+          "pesq": 2.066,
+          "stoi": 0.962,
+          "lsd_db": 1.411,
+          "si_sdr_db": 5.54,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "mild/clip_00_4992_23283_000034_000002/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.83,
+          "pesq": 2.067,
+          "stoi": 0.965,
+          "lsd_db": 1.3,
+          "si_sdr_db": 5.67,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 1,
+      "clip_id": "1284_1180_000050_000002",
+      "folder_name": "clip_01_1284_1180_000050_000002",
+      "speaker_id": "1284",
+      "regime": "mild",
+      "duration_s": 3.32,
+      "num_samples": 53120,
+      "realized_missing_pct": 8.08,
+      "num_gaps": 5,
+      "gap_spans_ms": [
+        [
+          483.2,
+          560.4
+        ],
+        [
+          692.8,
+          760.3
+        ],
+        [
+          926.1,
+          966.2
+        ],
+        [
+          1658.3,
+          1701.6
+        ],
+        [
+          3151.0,
+          3191.0
+        ]
+      ],
+      "oracle_text": "But in other parts of Oz the people favor different colors.",
+      "shuffled_text": "\"Don't let me disturb you, Emil.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "But in other parts of Oz, the people favored different colors.",
+      "tracks": {
+        "01_clean": {
+          "file": "mild/clip_01_1284_1180_000050_000002/01_clean.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 4.245,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "mild/clip_01_1284_1180_000050_000002/02_degraded.wav",
+          "asr_hypothesis": "but in other parts of Oz the people favor different colors.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.251,
+          "pesq": 1.647,
+          "stoi": 0.873,
+          "lsd_db": 3.044,
+          "si_sdr_db": 6.02,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "mild/clip_01_1284_1180_000050_000002/03_wave_unet_null.wav",
+          "asr_hypothesis": "But in other pukets of odds, the people favored different colors.",
+          "wer": 0.2727,
+          "cer": 0.1667,
+          "utmos": 3.27,
+          "pesq": 2.508,
+          "stoi": 0.93,
+          "lsd_db": 1.544,
+          "si_sdr_db": 7.6,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "mild/clip_01_1284_1180_000050_000002/04_method_a_audio_only.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 2.978,
+          "pesq": 2.019,
+          "stoi": 0.934,
+          "lsd_db": 1.379,
+          "si_sdr_db": 5.34,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "mild/clip_01_1284_1180_000050_000002/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "but in other parts of Oz the people favor different colors.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.954,
+          "pesq": 2.046,
+          "stoi": 0.931,
+          "lsd_db": 1.432,
+          "si_sdr_db": 4.57,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "mild/clip_01_1284_1180_000050_000002/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 2.962,
+          "pesq": 2.172,
+          "stoi": 0.938,
+          "lsd_db": 1.462,
+          "si_sdr_db": 5.37,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "mild/clip_01_1284_1180_000050_000002/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "but in other parts of Oz the people favor different colors.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.996,
+          "pesq": 2.204,
+          "stoi": 0.938,
+          "lsd_db": 1.472,
+          "si_sdr_db": 5.83,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "mild/clip_01_1284_1180_000050_000002/08_method_a_full_null.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 2.962,
+          "pesq": 2.098,
+          "stoi": 0.934,
+          "lsd_db": 1.359,
+          "si_sdr_db": 5.29,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "mild/clip_01_1284_1180_000050_000002/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 3.061,
+          "pesq": 2.073,
+          "stoi": 0.929,
+          "lsd_db": 1.378,
+          "si_sdr_db": 4.8,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "mild/clip_01_1284_1180_000050_000002/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 3.167,
+          "pesq": 2.57,
+          "stoi": 0.961,
+          "lsd_db": 1.307,
+          "si_sdr_db": 7.21,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "mild/clip_01_1284_1180_000050_000002/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 3.171,
+          "pesq": 2.56,
+          "stoi": 0.961,
+          "lsd_db": 1.312,
+          "si_sdr_db": 7.31,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "mild/clip_01_1284_1180_000050_000002/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 3.007,
+          "pesq": 2.327,
+          "stoi": 0.956,
+          "lsd_db": 1.504,
+          "si_sdr_db": 7.15,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "mild/clip_01_1284_1180_000050_000002/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 3.106,
+          "pesq": 2.531,
+          "stoi": 0.958,
+          "lsd_db": 1.391,
+          "si_sdr_db": 8.11,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 2,
+      "clip_id": "237_134500_000005_000000",
+      "folder_name": "clip_02_237_134500_000005_000000",
+      "speaker_id": "237",
+      "regime": "mild",
+      "duration_s": 1.4,
+      "num_samples": 22400,
+      "realized_missing_pct": 7.12,
+      "num_gaps": 2,
+      "gap_spans_ms": [
+        [
+          74.9,
+          134.6
+        ],
+        [
+          586.5,
+          626.5
+        ]
+      ],
+      "oracle_text": "\"Don't let me disturb you, Emil.",
+      "shuffled_text": "\"You won't never see nothin' of 'em,\" said mr Popham.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "Let me disturb you, Emil.",
+      "tracks": {
+        "01_clean": {
+          "file": "mild/clip_02_237_134500_000005_000000/01_clean.wav",
+          "asr_hypothesis": "Don't let me disturb you, Emil.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.765,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "mild/clip_02_237_134500_000005_000000/02_degraded.wav",
+          "asr_hypothesis": "Let me disturb you, Emil.",
+          "wer": 0.1667,
+          "cer": 0.2083,
+          "utmos": 3.339,
+          "pesq": 1.779,
+          "stoi": 0.973,
+          "lsd_db": 2.665,
+          "si_sdr_db": 9.91,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "mild/clip_02_237_134500_000005_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "Let me just nerve you, Emil.",
+          "wer": 0.5,
+          "cer": 0.4583,
+          "utmos": 3.093,
+          "pesq": 2.211,
+          "stoi": 0.975,
+          "lsd_db": 1.676,
+          "si_sdr_db": 9.63,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "mild/clip_02_237_134500_000005_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "Don't let me disturb you, Amel.",
+          "wer": 0.1667,
+          "cer": 0.0833,
+          "utmos": 2.984,
+          "pesq": 1.851,
+          "stoi": 0.975,
+          "lsd_db": 1.148,
+          "si_sdr_db": 8.42,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "mild/clip_02_237_134500_000005_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "Don't let me disturb you, Amel.",
+          "wer": 0.1667,
+          "cer": 0.0833,
+          "utmos": 2.99,
+          "pesq": 1.794,
+          "stoi": 0.964,
+          "lsd_db": 1.151,
+          "si_sdr_db": 7.58,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "mild/clip_02_237_134500_000005_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "Don't let me disturb you, Amel.",
+          "wer": 0.1667,
+          "cer": 0.0833,
+          "utmos": 3.069,
+          "pesq": 1.73,
+          "stoi": 0.977,
+          "lsd_db": 1.283,
+          "si_sdr_db": 9.23,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "mild/clip_02_237_134500_000005_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "Don't let me disturb you, Amel.",
+          "wer": 0.1667,
+          "cer": 0.0833,
+          "utmos": 3.03,
+          "pesq": 1.722,
+          "stoi": 0.976,
+          "lsd_db": 1.304,
+          "si_sdr_db": 8.48,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "mild/clip_02_237_134500_000005_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "Don't let me disturb you, Amel.",
+          "wer": 0.1667,
+          "cer": 0.0833,
+          "utmos": 3.154,
+          "pesq": 1.862,
+          "stoi": 0.979,
+          "lsd_db": 1.054,
+          "si_sdr_db": 9.57,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "mild/clip_02_237_134500_000005_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "Don't let me disturb you, Emil.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.019,
+          "pesq": 1.809,
+          "stoi": 0.971,
+          "lsd_db": 1.255,
+          "si_sdr_db": 9.11,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "mild/clip_02_237_134500_000005_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "Something that may disturb you, Emil.",
+          "wer": 0.5,
+          "cer": 0.4583,
+          "utmos": 3.167,
+          "pesq": 2.606,
+          "stoi": 0.979,
+          "lsd_db": 1.27,
+          "si_sdr_db": 9.72,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "mild/clip_02_237_134500_000005_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "Something that may disturb you, Emil.",
+          "wer": 0.5,
+          "cer": 0.4583,
+          "utmos": 3.194,
+          "pesq": 2.551,
+          "stoi": 0.978,
+          "lsd_db": 1.363,
+          "si_sdr_db": 9.75,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "mild/clip_02_237_134500_000005_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "Something that may disturb you, Emil.",
+          "wer": 0.5,
+          "cer": 0.4583,
+          "utmos": 3.105,
+          "pesq": 2.669,
+          "stoi": 0.978,
+          "lsd_db": 1.363,
+          "si_sdr_db": 9.62,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "mild/clip_02_237_134500_000005_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "Something that may disturb you, Emil.",
+          "wer": 0.5,
+          "cer": 0.4583,
+          "utmos": 3.141,
+          "pesq": 2.733,
+          "stoi": 0.979,
+          "lsd_db": 1.365,
+          "si_sdr_db": 9.78,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 3,
+      "clip_id": "4992_41797_000006_000000",
+      "folder_name": "clip_03_4992_41797_000006_000000",
+      "speaker_id": "4992",
+      "regime": "mild",
+      "duration_s": 3.2,
+      "num_samples": 51200,
+      "realized_missing_pct": 8.76,
+      "num_gaps": 6,
+      "gap_spans_ms": [
+        [
+          211.8,
+          265.3
+        ],
+        [
+          483.4,
+          533.3
+        ],
+        [
+          1816.3,
+          1860.9
+        ],
+        [
+          2364.8,
+          2407.9
+        ],
+        [
+          2422.8,
+          2462.8
+        ],
+        [
+          3118.2,
+          3167.4
+        ]
+      ],
+      "oracle_text": "\"You won't never see nothin' of 'em,\" said mr Popham.",
+      "shuffled_text": "But let us turn more particularly to the history of the Church itself.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "You won't never see nothing of them,\" said Mr. Poppum.",
+      "tracks": {
+        "01_clean": {
+          "file": "mild/clip_03_4992_41797_000006_000000/01_clean.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 4.248,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "mild/clip_03_4992_41797_000006_000000/02_degraded.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.575,
+          "pesq": 1.646,
+          "stoi": 0.956,
+          "lsd_db": 2.735,
+          "si_sdr_db": 16.87,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "mild/clip_03_4992_41797_000006_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.506,
+          "pesq": 2.433,
+          "stoi": 0.978,
+          "lsd_db": 2.078,
+          "si_sdr_db": 20.54,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "mild/clip_03_4992_41797_000006_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.465,
+          "pesq": 2.207,
+          "stoi": 0.972,
+          "lsd_db": 1.359,
+          "si_sdr_db": 13.86,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "mild/clip_03_4992_41797_000006_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.372,
+          "pesq": 2.124,
+          "stoi": 0.971,
+          "lsd_db": 1.444,
+          "si_sdr_db": 13.83,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "mild/clip_03_4992_41797_000006_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.359,
+          "pesq": 2.303,
+          "stoi": 0.971,
+          "lsd_db": 1.429,
+          "si_sdr_db": 15.52,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "mild/clip_03_4992_41797_000006_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.426,
+          "pesq": 2.322,
+          "stoi": 0.971,
+          "lsd_db": 1.432,
+          "si_sdr_db": 15.61,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "mild/clip_03_4992_41797_000006_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.515,
+          "pesq": 2.336,
+          "stoi": 0.975,
+          "lsd_db": 1.36,
+          "si_sdr_db": 15.23,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "mild/clip_03_4992_41797_000006_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.542,
+          "pesq": 2.547,
+          "stoi": 0.977,
+          "lsd_db": 1.511,
+          "si_sdr_db": 16.6,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "mild/clip_03_4992_41797_000006_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.454,
+          "pesq": 2.962,
+          "stoi": 0.983,
+          "lsd_db": 2.036,
+          "si_sdr_db": 20.61,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "mild/clip_03_4992_41797_000006_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.464,
+          "pesq": 2.984,
+          "stoi": 0.983,
+          "lsd_db": 2.007,
+          "si_sdr_db": 20.6,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "mild/clip_03_4992_41797_000006_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.385,
+          "pesq": 2.416,
+          "stoi": 0.978,
+          "lsd_db": 2.175,
+          "si_sdr_db": 19.01,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "mild/clip_03_4992_41797_000006_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.353,
+          "pesq": 2.649,
+          "stoi": 0.979,
+          "lsd_db": 2.177,
+          "si_sdr_db": 17.92,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 4,
+      "clip_id": "4077_13754_000010_000000",
+      "folder_name": "clip_04_4077_13754_000010_000000",
+      "speaker_id": "4077",
+      "regime": "mild",
+      "duration_s": 3.28,
+      "num_samples": 52480,
+      "realized_missing_pct": 7.87,
+      "num_gaps": 5,
+      "gap_spans_ms": [
+        [
+          102.6,
+          144.1
+        ],
+        [
+          806.6,
+          846.6
+        ],
+        [
+          1108.4,
+          1172.9
+        ],
+        [
+          2157.2,
+          2205.4
+        ],
+        [
+          2316.9,
+          2380.8
+        ]
+      ],
+      "oracle_text": "But let us turn more particularly to the history of the Church itself.",
+      "shuffled_text": "After a while my men said:",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "But let us turn more particularly to the history of the Church itself.",
+      "tracks": {
+        "01_clean": {
+          "file": "mild/clip_04_4077_13754_000010_000000/01_clean.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.912,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "mild/clip_04_4077_13754_000010_000000/02_degraded.wav",
+          "asr_hypothesis": "But let us turn more particularly to the history of the Church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.428,
+          "pesq": 1.725,
+          "stoi": 0.927,
+          "lsd_db": 2.611,
+          "si_sdr_db": 10.27,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "mild/clip_04_4077_13754_000010_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "But let us turn more particularly to the history of the Church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.36,
+          "pesq": 2.32,
+          "stoi": 0.945,
+          "lsd_db": 1.635,
+          "si_sdr_db": 12.26,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "mild/clip_04_4077_13754_000010_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.206,
+          "pesq": 2.154,
+          "stoi": 0.958,
+          "lsd_db": 1.428,
+          "si_sdr_db": 8.92,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "mild/clip_04_4077_13754_000010_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.32,
+          "pesq": 2.121,
+          "stoi": 0.961,
+          "lsd_db": 1.558,
+          "si_sdr_db": 8.58,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "mild/clip_04_4077_13754_000010_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.263,
+          "pesq": 2.054,
+          "stoi": 0.951,
+          "lsd_db": 1.221,
+          "si_sdr_db": 8.87,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "mild/clip_04_4077_13754_000010_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.263,
+          "pesq": 2.054,
+          "stoi": 0.951,
+          "lsd_db": 1.221,
+          "si_sdr_db": 8.87,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "mild/clip_04_4077_13754_000010_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.132,
+          "pesq": 2.044,
+          "stoi": 0.961,
+          "lsd_db": 1.415,
+          "si_sdr_db": 8.74,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "mild/clip_04_4077_13754_000010_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "But let us turn more particularly to the history of the Church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.335,
+          "pesq": 2.11,
+          "stoi": 0.962,
+          "lsd_db": 1.512,
+          "si_sdr_db": 7.84,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "mild/clip_04_4077_13754_000010_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "But let us turn more particularly to the history of the Church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.431,
+          "pesq": 2.822,
+          "stoi": 0.962,
+          "lsd_db": 1.421,
+          "si_sdr_db": 11.89,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "mild/clip_04_4077_13754_000010_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "But let us turn more particularly to the history of the Church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.431,
+          "pesq": 2.822,
+          "stoi": 0.962,
+          "lsd_db": 1.421,
+          "si_sdr_db": 11.89,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "mild/clip_04_4077_13754_000010_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "But let us turn more particularly to the history of the Church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.391,
+          "pesq": 2.28,
+          "stoi": 0.959,
+          "lsd_db": 1.522,
+          "si_sdr_db": 11.63,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "mild/clip_04_4077_13754_000010_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "But let us turn more particularly to the history of the Church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.444,
+          "pesq": 2.403,
+          "stoi": 0.96,
+          "lsd_db": 1.442,
+          "si_sdr_db": 11.86,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 5,
+      "clip_id": "5142_33396_000017_000001",
+      "folder_name": "clip_05_5142_33396_000017_000001",
+      "speaker_id": "5142",
+      "regime": "mild",
+      "duration_s": 1.52,
+      "num_samples": 24320,
+      "realized_missing_pct": 6.75,
+      "num_gaps": 2,
+      "gap_spans_ms": [
+        [
+          960.0,
+          1000.0
+        ],
+        [
+          1277.2,
+          1339.8
+        ]
+      ],
+      "oracle_text": "After a while my men said:",
+      "shuffled_text": "\"I got in about ten minutes ago.",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "After a while, my men said.",
+      "tracks": {
+        "01_clean": {
+          "file": "mild/clip_05_5142_33396_000017_000001/01_clean.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.392,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "mild/clip_05_5142_33396_000017_000001/02_degraded.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.704,
+          "pesq": 1.742,
+          "stoi": 0.913,
+          "lsd_db": 2.559,
+          "si_sdr_db": 14.1,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "mild/clip_05_5142_33396_000017_000001/03_wave_unet_null.wav",
+          "asr_hypothesis": "After a while, my men and seven.",
+          "wer": 0.3333,
+          "cer": 0.35,
+          "utmos": 3.507,
+          "pesq": 2.179,
+          "stoi": 0.961,
+          "lsd_db": 1.283,
+          "si_sdr_db": 17.14,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "mild/clip_05_5142_33396_000017_000001/04_method_a_audio_only.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.147,
+          "pesq": 2.768,
+          "stoi": 0.986,
+          "lsd_db": 0.872,
+          "si_sdr_db": 13.8,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "mild/clip_05_5142_33396_000017_000001/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.277,
+          "pesq": 2.829,
+          "stoi": 0.989,
+          "lsd_db": 0.839,
+          "si_sdr_db": 15.77,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "mild/clip_05_5142_33396_000017_000001/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.519,
+          "pesq": 2.457,
+          "stoi": 0.97,
+          "lsd_db": 0.904,
+          "si_sdr_db": 14.04,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "mild/clip_05_5142_33396_000017_000001/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.519,
+          "pesq": 2.457,
+          "stoi": 0.97,
+          "lsd_db": 0.904,
+          "si_sdr_db": 14.04,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "mild/clip_05_5142_33396_000017_000001/08_method_a_full_null.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.462,
+          "pesq": 2.53,
+          "stoi": 0.965,
+          "lsd_db": 0.917,
+          "si_sdr_db": 12.52,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "mild/clip_05_5142_33396_000017_000001/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.513,
+          "pesq": 2.403,
+          "stoi": 0.964,
+          "lsd_db": 0.921,
+          "si_sdr_db": 11.6,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "mild/clip_05_5142_33396_000017_000001/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.629,
+          "pesq": 3.154,
+          "stoi": 0.981,
+          "lsd_db": 0.912,
+          "si_sdr_db": 16.16,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "mild/clip_05_5142_33396_000017_000001/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.649,
+          "pesq": 3.179,
+          "stoi": 0.981,
+          "lsd_db": 0.911,
+          "si_sdr_db": 16.0,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "mild/clip_05_5142_33396_000017_000001/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "After a while, my man said.",
+          "wer": 0.1667,
+          "cer": 0.05,
+          "utmos": 3.495,
+          "pesq": 3.12,
+          "stoi": 0.982,
+          "lsd_db": 0.933,
+          "si_sdr_db": 15.59,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "mild/clip_05_5142_33396_000017_000001/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.678,
+          "pesq": 3.153,
+          "stoi": 0.978,
+          "lsd_db": 0.916,
+          "si_sdr_db": 16.06,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 6,
+      "clip_id": "4446_2275_000005_000000",
+      "folder_name": "clip_06_4446_2275_000005_000000",
+      "speaker_id": "4446",
+      "regime": "mild",
+      "duration_s": 1.6,
+      "num_samples": 25600,
+      "realized_missing_pct": 6.89,
+      "num_gaps": 2,
+      "gap_spans_ms": [
+        [
+          999.8,
+          1039.8
+        ],
+        [
+          1367.3,
+          1437.6
+        ]
+      ],
+      "oracle_text": "\"I got in about ten minutes ago.",
+      "shuffled_text": "It indicates his sorrow and his displeasure.",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "I got in about 10 minutes ago.",
+      "tracks": {
+        "01_clean": {
+          "file": "mild/clip_06_4446_2275_000005_000000/01_clean.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 4.249,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "mild/clip_06_4446_2275_000005_000000/02_degraded.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.768,
+          "pesq": 2.149,
+          "stoi": 0.969,
+          "lsd_db": 2.586,
+          "si_sdr_db": 17.34,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "mild/clip_06_4446_2275_000005_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.96,
+          "pesq": 2.719,
+          "stoi": 0.987,
+          "lsd_db": 1.295,
+          "si_sdr_db": 21.03,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "mild/clip_06_4446_2275_000005_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.666,
+          "pesq": 2.488,
+          "stoi": 0.983,
+          "lsd_db": 1.064,
+          "si_sdr_db": 16.11,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "mild/clip_06_4446_2275_000005_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.645,
+          "pesq": 2.634,
+          "stoi": 0.983,
+          "lsd_db": 1.039,
+          "si_sdr_db": 16.72,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "mild/clip_06_4446_2275_000005_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.682,
+          "pesq": 2.498,
+          "stoi": 0.989,
+          "lsd_db": 1.21,
+          "si_sdr_db": 15.41,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "mild/clip_06_4446_2275_000005_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.682,
+          "pesq": 2.498,
+          "stoi": 0.989,
+          "lsd_db": 1.21,
+          "si_sdr_db": 15.41,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "mild/clip_06_4446_2275_000005_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.672,
+          "pesq": 2.273,
+          "stoi": 0.985,
+          "lsd_db": 1.336,
+          "si_sdr_db": 16.32,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "mild/clip_06_4446_2275_000005_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.679,
+          "pesq": 2.265,
+          "stoi": 0.983,
+          "lsd_db": 1.244,
+          "si_sdr_db": 16.01,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "mild/clip_06_4446_2275_000005_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.99,
+          "pesq": 2.68,
+          "stoi": 0.991,
+          "lsd_db": 1.589,
+          "si_sdr_db": 21.43,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "mild/clip_06_4446_2275_000005_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 4.002,
+          "pesq": 2.699,
+          "stoi": 0.991,
+          "lsd_db": 1.587,
+          "si_sdr_db": 21.33,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "mild/clip_06_4446_2275_000005_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.983,
+          "pesq": 2.367,
+          "stoi": 0.987,
+          "lsd_db": 1.611,
+          "si_sdr_db": 20.12,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "mild/clip_06_4446_2275_000005_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 4.024,
+          "pesq": 2.318,
+          "stoi": 0.98,
+          "lsd_db": 1.88,
+          "si_sdr_db": 20.25,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 7,
+      "clip_id": "2830_3980_000091_000005",
+      "folder_name": "clip_07_2830_3980_000091_000005",
+      "speaker_id": "2830",
+      "regime": "mild",
+      "duration_s": 2.64,
+      "num_samples": 42240,
+      "realized_missing_pct": 7.37,
+      "num_gaps": 3,
+      "gap_spans_ms": [
+        [
+          1207.1,
+          1286.4
+        ],
+        [
+          1920.4,
+          1960.4
+        ],
+        [
+          2294.8,
+          2370.0
+        ]
+      ],
+      "oracle_text": "It indicates his sorrow and his displeasure.",
+      "shuffled_text": "'Now, here's a thing worth your looking at!",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "It indicates his sorrow and his displeasure.",
+      "tracks": {
+        "01_clean": {
+          "file": "mild/clip_07_2830_3980_000091_000005/01_clean.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.917,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "mild/clip_07_2830_3980_000091_000005/02_degraded.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.237,
+          "pesq": 1.646,
+          "stoi": 0.886,
+          "lsd_db": 3.033,
+          "si_sdr_db": 14.25,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "mild/clip_07_2830_3980_000091_000005/03_wave_unet_null.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.223,
+          "pesq": 2.023,
+          "stoi": 0.93,
+          "lsd_db": 1.558,
+          "si_sdr_db": 15.64,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "mild/clip_07_2830_3980_000091_000005/04_method_a_audio_only.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.155,
+          "pesq": 2.318,
+          "stoi": 0.956,
+          "lsd_db": 1.071,
+          "si_sdr_db": 11.19,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "mild/clip_07_2830_3980_000091_000005/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.245,
+          "pesq": 2.326,
+          "stoi": 0.953,
+          "lsd_db": 1.144,
+          "si_sdr_db": 12.06,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "mild/clip_07_2830_3980_000091_000005/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.142,
+          "pesq": 2.102,
+          "stoi": 0.951,
+          "lsd_db": 1.093,
+          "si_sdr_db": 11.86,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "mild/clip_07_2830_3980_000091_000005/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.142,
+          "pesq": 2.102,
+          "stoi": 0.951,
+          "lsd_db": 1.093,
+          "si_sdr_db": 11.86,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "mild/clip_07_2830_3980_000091_000005/08_method_a_full_null.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.216,
+          "pesq": 2.014,
+          "stoi": 0.942,
+          "lsd_db": 1.099,
+          "si_sdr_db": 11.83,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "mild/clip_07_2830_3980_000091_000005/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.185,
+          "pesq": 2.061,
+          "stoi": 0.944,
+          "lsd_db": 1.088,
+          "si_sdr_db": 11.84,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "mild/clip_07_2830_3980_000091_000005/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.203,
+          "pesq": 2.705,
+          "stoi": 0.964,
+          "lsd_db": 1.213,
+          "si_sdr_db": 14.14,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "mild/clip_07_2830_3980_000091_000005/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.203,
+          "pesq": 2.705,
+          "stoi": 0.964,
+          "lsd_db": 1.213,
+          "si_sdr_db": 14.14,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "mild/clip_07_2830_3980_000091_000005/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.255,
+          "pesq": 2.591,
+          "stoi": 0.95,
+          "lsd_db": 1.291,
+          "si_sdr_db": 14.31,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "mild/clip_07_2830_3980_000091_000005/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.247,
+          "pesq": 2.548,
+          "stoi": 0.955,
+          "lsd_db": 1.335,
+          "si_sdr_db": 13.75,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 8,
+      "clip_id": "5683_32865_000016_000000",
+      "folder_name": "clip_08_5683_32865_000016_000000",
+      "speaker_id": "5683",
+      "regime": "mild",
+      "duration_s": 3.24,
+      "num_samples": 51840,
+      "realized_missing_pct": 6.21,
+      "num_gaps": 4,
+      "gap_spans_ms": [
+        [
+          637.9,
+          702.6
+        ],
+        [
+          1409.0,
+          1457.9
+        ],
+        [
+          1865.5,
+          1913.0
+        ],
+        [
+          3166.3,
+          3206.3
+        ]
+      ],
+      "oracle_text": "'Now, here's a thing worth your looking at!",
+      "shuffled_text": "\"Am I to be patched, or what?\"",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "Now here's a thing worth- you're looking at.",
+      "tracks": {
+        "01_clean": {
+          "file": "mild/clip_08_5683_32865_000016_000000/01_clean.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 3.566,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "mild/clip_08_5683_32865_000016_000000/02_degraded.wav",
+          "asr_hypothesis": "Now here's a thing worth- you're looking at.",
+          "wer": 0.25,
+          "cer": 0.0882,
+          "utmos": 3.311,
+          "pesq": 2.058,
+          "stoi": 0.958,
+          "lsd_db": 2.316,
+          "si_sdr_db": 16.95,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "mild/clip_08_5683_32865_000016_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "Now here's a thinning worth, you're looking at.",
+          "wer": 0.375,
+          "cer": 0.1765,
+          "utmos": 3.147,
+          "pesq": 2.704,
+          "stoi": 0.968,
+          "lsd_db": 1.549,
+          "si_sdr_db": 19.76,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "mild/clip_08_5683_32865_000016_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "Now here's a thing worth- you're looking at.",
+          "wer": 0.25,
+          "cer": 0.0882,
+          "utmos": 2.927,
+          "pesq": 3.1,
+          "stoi": 0.951,
+          "lsd_db": 1.187,
+          "si_sdr_db": 14.58,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "mild/clip_08_5683_32865_000016_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.801,
+          "pesq": 2.551,
+          "stoi": 0.953,
+          "lsd_db": 1.18,
+          "si_sdr_db": 13.42,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "mild/clip_08_5683_32865_000016_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.781,
+          "pesq": 2.505,
+          "stoi": 0.952,
+          "lsd_db": 1.045,
+          "si_sdr_db": 12.96,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "mild/clip_08_5683_32865_000016_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.754,
+          "pesq": 2.508,
+          "stoi": 0.952,
+          "lsd_db": 1.045,
+          "si_sdr_db": 13.0,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "mild/clip_08_5683_32865_000016_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.817,
+          "pesq": 2.948,
+          "stoi": 0.958,
+          "lsd_db": 1.137,
+          "si_sdr_db": 13.22,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "mild/clip_08_5683_32865_000016_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.705,
+          "pesq": 2.581,
+          "stoi": 0.954,
+          "lsd_db": 1.127,
+          "si_sdr_db": 12.76,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "mild/clip_08_5683_32865_000016_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.822,
+          "pesq": 3.213,
+          "stoi": 0.979,
+          "lsd_db": 1.06,
+          "si_sdr_db": 18.55,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "mild/clip_08_5683_32865_000016_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.826,
+          "pesq": 3.216,
+          "stoi": 0.979,
+          "lsd_db": 1.061,
+          "si_sdr_db": 18.61,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "mild/clip_08_5683_32865_000016_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.865,
+          "pesq": 2.973,
+          "stoi": 0.984,
+          "lsd_db": 1.068,
+          "si_sdr_db": 18.73,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "mild/clip_08_5683_32865_000016_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.934,
+          "pesq": 3.103,
+          "stoi": 0.979,
+          "lsd_db": 1.063,
+          "si_sdr_db": 17.73,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 9,
+      "clip_id": "8555_284449_000047_000001",
+      "folder_name": "clip_09_8555_284449_000047_000001",
+      "speaker_id": "8555",
+      "regime": "mild",
+      "duration_s": 1.88,
+      "num_samples": 30080,
+      "realized_missing_pct": 7.63,
+      "num_gaps": 3,
+      "gap_spans_ms": [
+        [
+          286.6,
+          328.6
+        ],
+        [
+          422.6,
+          462.6
+        ],
+        [
+          1650.4,
+          1711.9
+        ]
+      ],
+      "oracle_text": "\"Am I to be patched, or what?\"",
+      "shuffled_text": "Is she not afraid that I will thwart her inclinations?\"",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "I might be patched or what?",
+      "tracks": {
+        "01_clean": {
+          "file": "mild/clip_09_8555_284449_000047_000001/01_clean.wav",
+          "asr_hypothesis": "I'm ready to be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.35,
+          "utmos": 3.51,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "mild/clip_09_8555_284449_000047_000001/02_degraded.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 2.978,
+          "pesq": 2.148,
+          "stoi": 0.953,
+          "lsd_db": 2.181,
+          "si_sdr_db": 11.93,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "mild/clip_09_8555_284449_000047_000001/03_wave_unet_null.wav",
+          "asr_hypothesis": "I'm about to be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.35,
+          "utmos": 3.157,
+          "pesq": 2.713,
+          "stoi": 0.974,
+          "lsd_db": 1.82,
+          "si_sdr_db": 14.25,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "mild/clip_09_8555_284449_000047_000001/04_method_a_audio_only.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.26,
+          "pesq": 2.595,
+          "stoi": 0.966,
+          "lsd_db": 1.439,
+          "si_sdr_db": 9.67,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "mild/clip_09_8555_284449_000047_000001/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.24,
+          "pesq": 2.586,
+          "stoi": 0.97,
+          "lsd_db": 1.426,
+          "si_sdr_db": 9.94,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "mild/clip_09_8555_284449_000047_000001/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.136,
+          "pesq": 2.396,
+          "stoi": 0.964,
+          "lsd_db": 1.599,
+          "si_sdr_db": 12.11,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "mild/clip_09_8555_284449_000047_000001/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "I'm out to be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.25,
+          "utmos": 3.093,
+          "pesq": 2.64,
+          "stoi": 0.969,
+          "lsd_db": 1.458,
+          "si_sdr_db": 12.85,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "mild/clip_09_8555_284449_000047_000001/08_method_a_full_null.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.274,
+          "pesq": 2.368,
+          "stoi": 0.966,
+          "lsd_db": 1.363,
+          "si_sdr_db": 11.62,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "mild/clip_09_8555_284449_000047_000001/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.072,
+          "pesq": 2.491,
+          "stoi": 0.967,
+          "lsd_db": 1.765,
+          "si_sdr_db": 11.79,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "mild/clip_09_8555_284449_000047_000001/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.168,
+          "pesq": 3.006,
+          "stoi": 0.978,
+          "lsd_db": 1.935,
+          "si_sdr_db": 14.09,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "mild/clip_09_8555_284449_000047_000001/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.175,
+          "pesq": 2.849,
+          "stoi": 0.978,
+          "lsd_db": 1.979,
+          "si_sdr_db": 13.6,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "mild/clip_09_8555_284449_000047_000001/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.057,
+          "pesq": 2.878,
+          "stoi": 0.98,
+          "lsd_db": 2.096,
+          "si_sdr_db": 14.2,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "mild/clip_09_8555_284449_000047_000001/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.167,
+          "pesq": 3.067,
+          "stoi": 0.981,
+          "lsd_db": 2.0,
+          "si_sdr_db": 14.5,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 0,
+      "clip_id": "4992_23283_000034_000002",
+      "folder_name": "clip_00_4992_23283_000034_000002",
+      "speaker_id": "4992",
+      "regime": "medium",
+      "duration_s": 3.12,
+      "num_samples": 49920,
+      "realized_missing_pct": 14.48,
+      "num_gaps": 4,
+      "gap_spans_ms": [
+        [
+          1130.4,
+          1255.7
+        ],
+        [
+          1302.0,
+          1382.0
+        ],
+        [
+          1732.2,
+          1894.1
+        ],
+        [
+          2152.4,
+          2236.9
+        ]
+      ],
+      "oracle_text": "Is she not afraid that I will thwart her inclinations?\"",
+      "shuffled_text": "But in other parts of Oz the people favor different colors.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "Is she not afraid that I will force her in clinicians?",
+      "tracks": {
+        "01_clean": {
+          "file": "medium/clip_00_4992_23283_000034_000002/01_clean.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.353,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "medium/clip_00_4992_23283_000034_000002/02_degraded.wav",
+          "asr_hypothesis": "Is she not afraid that I will force her in clinicians?",
+          "wer": 0.3,
+          "cer": 0.2045,
+          "utmos": 3.129,
+          "pesq": 1.509,
+          "stoi": 0.82,
+          "lsd_db": 6.68,
+          "si_sdr_db": 7.52,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "medium/clip_00_4992_23283_000034_000002/03_wave_unet_null.wav",
+          "asr_hypothesis": "Is she not afraid that I will forge her inclinations?",
+          "wer": 0.1,
+          "cer": 0.1364,
+          "utmos": 3.291,
+          "pesq": 1.797,
+          "stoi": 0.877,
+          "lsd_db": 2.931,
+          "si_sdr_db": 8.27,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "medium/clip_00_4992_23283_000034_000002/04_method_a_audio_only.wav",
+          "asr_hypothesis": "Is she not afraid that a little reward error in clinicians?",
+          "wer": 0.6,
+          "cer": 0.3409,
+          "utmos": 2.885,
+          "pesq": 1.879,
+          "stoi": 0.902,
+          "lsd_db": 2.363,
+          "si_sdr_db": 4.31,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "medium/clip_00_4992_23283_000034_000002/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "Is she not afraid that a wolf wore her in clinicians?",
+          "wer": 0.5,
+          "cer": 0.2273,
+          "utmos": 2.904,
+          "pesq": 1.854,
+          "stoi": 0.897,
+          "lsd_db": 2.428,
+          "si_sdr_db": 4.8,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "medium/clip_00_4992_23283_000034_000002/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.848,
+          "pesq": 1.733,
+          "stoi": 0.882,
+          "lsd_db": 2.618,
+          "si_sdr_db": 5.25,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "medium/clip_00_4992_23283_000034_000002/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "Is she not afraid that I'll withdraw her inclinations?",
+          "wer": 0.3,
+          "cer": 0.1818,
+          "utmos": 3.014,
+          "pesq": 1.611,
+          "stoi": 0.874,
+          "lsd_db": 3.279,
+          "si_sdr_db": 4.48,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "medium/clip_00_4992_23283_000034_000002/08_method_a_full_null.wav",
+          "asr_hypothesis": "Is she not afraid that it will thwart her inclination?",
+          "wer": 0.2,
+          "cer": 0.0455,
+          "utmos": 2.989,
+          "pesq": 1.653,
+          "stoi": 0.894,
+          "lsd_db": 2.541,
+          "si_sdr_db": 4.68,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "medium/clip_00_4992_23283_000034_000002/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "Is she not afraid that it was worth the war for inclinations?",
+          "wer": 0.6,
+          "cer": 0.2727,
+          "utmos": 3.008,
+          "pesq": 1.8,
+          "stoi": 0.864,
+          "lsd_db": 3.045,
+          "si_sdr_db": 4.84,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "medium/clip_00_4992_23283_000034_000002/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.157,
+          "pesq": 1.903,
+          "stoi": 0.913,
+          "lsd_db": 3.354,
+          "si_sdr_db": 7.29,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "medium/clip_00_4992_23283_000034_000002/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "Is she not afraid that I will force her in clinicians?",
+          "wer": 0.3,
+          "cer": 0.2045,
+          "utmos": 3.275,
+          "pesq": 1.884,
+          "stoi": 0.907,
+          "lsd_db": 3.758,
+          "si_sdr_db": 6.66,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "medium/clip_00_4992_23283_000034_000002/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "Is she not afraid that I'm with Worcester in clinicians?",
+          "wer": 0.5,
+          "cer": 0.2727,
+          "utmos": 2.807,
+          "pesq": 1.64,
+          "stoi": 0.901,
+          "lsd_db": 3.956,
+          "si_sdr_db": 7.67,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "medium/clip_00_4992_23283_000034_000002/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "Is she not afraid that us will force her inclinations?",
+          "wer": 0.2,
+          "cer": 0.1818,
+          "utmos": 3.109,
+          "pesq": 1.49,
+          "stoi": 0.855,
+          "lsd_db": 4.354,
+          "si_sdr_db": 6.4,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 1,
+      "clip_id": "1284_1180_000050_000002",
+      "folder_name": "clip_01_1284_1180_000050_000002",
+      "speaker_id": "1284",
+      "regime": "medium",
+      "duration_s": 3.32,
+      "num_samples": 53120,
+      "realized_missing_pct": 16.78,
+      "num_gaps": 5,
+      "gap_spans_ms": [
+        [
+          1263.0,
+          1378.9
+        ],
+        [
+          1609.7,
+          1720.8
+        ],
+        [
+          1951.1,
+          2093.2
+        ],
+        [
+          2256.2,
+          2364.2
+        ],
+        [
+          3188.1,
+          3268.1
+        ]
+      ],
+      "oracle_text": "But in other parts of Oz the people favor different colors.",
+      "shuffled_text": "\"Don't let me disturb you, Emil.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "But in other parts of all, the people favored different colors.",
+      "tracks": {
+        "01_clean": {
+          "file": "medium/clip_01_1284_1180_000050_000002/01_clean.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 4.245,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "medium/clip_01_1284_1180_000050_000002/02_degraded.wav",
+          "asr_hypothesis": "But in other parts of all, the people favored different colors.",
+          "wer": 0.1818,
+          "cer": 0.1042,
+          "utmos": 3.231,
+          "pesq": 1.417,
+          "stoi": 0.823,
+          "lsd_db": 8.112,
+          "si_sdr_db": 6.89,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "medium/clip_01_1284_1180_000050_000002/03_wave_unet_null.wav",
+          "asr_hypothesis": "But in other parts of all, the people favored different colors.",
+          "wer": 0.1818,
+          "cer": 0.1042,
+          "utmos": 3.124,
+          "pesq": 1.598,
+          "stoi": 0.85,
+          "lsd_db": 4.081,
+          "si_sdr_db": 7.03,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "medium/clip_01_1284_1180_000050_000002/04_method_a_audio_only.wav",
+          "asr_hypothesis": "But in other parts of all, the people favored different colors.",
+          "wer": 0.1818,
+          "cer": 0.1042,
+          "utmos": 2.728,
+          "pesq": 1.674,
+          "stoi": 0.901,
+          "lsd_db": 2.406,
+          "si_sdr_db": 3.67,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "medium/clip_01_1284_1180_000050_000002/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "But in other parts of all, the people figured different colors.",
+          "wer": 0.1818,
+          "cer": 0.1667,
+          "utmos": 2.903,
+          "pesq": 1.674,
+          "stoi": 0.886,
+          "lsd_db": 2.437,
+          "si_sdr_db": 3.98,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "medium/clip_01_1284_1180_000050_000002/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "But in other parts of all, the people favored different colors.",
+          "wer": 0.1818,
+          "cer": 0.1042,
+          "utmos": 3.046,
+          "pesq": 1.701,
+          "stoi": 0.903,
+          "lsd_db": 2.292,
+          "si_sdr_db": 4.76,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "medium/clip_01_1284_1180_000050_000002/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "But in other parts of all of the people favored different colors.",
+          "wer": 0.2727,
+          "cer": 0.125,
+          "utmos": 2.818,
+          "pesq": 1.573,
+          "stoi": 0.892,
+          "lsd_db": 2.327,
+          "si_sdr_db": 4.86,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "medium/clip_01_1284_1180_000050_000002/08_method_a_full_null.wav",
+          "asr_hypothesis": "But in other parts of all, the people favored different colors.",
+          "wer": 0.1818,
+          "cer": 0.1042,
+          "utmos": 2.866,
+          "pesq": 1.712,
+          "stoi": 0.893,
+          "lsd_db": 2.527,
+          "si_sdr_db": 4.9,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "medium/clip_01_1284_1180_000050_000002/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "But in other parts of all, the peeps will favor different colors.",
+          "wer": 0.2727,
+          "cer": 0.1667,
+          "utmos": 2.869,
+          "pesq": 1.538,
+          "stoi": 0.872,
+          "lsd_db": 3.025,
+          "si_sdr_db": 3.72,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "medium/clip_01_1284_1180_000050_000002/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "But in other parts of all is the people favored different colors.",
+          "wer": 0.2727,
+          "cer": 0.1458,
+          "utmos": 3.405,
+          "pesq": 1.983,
+          "stoi": 0.899,
+          "lsd_db": 2.733,
+          "si_sdr_db": 5.41,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "medium/clip_01_1284_1180_000050_000002/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "but in other parts of all of the people favored different colors.",
+          "wer": 0.2727,
+          "cer": 0.125,
+          "utmos": 3.238,
+          "pesq": 1.672,
+          "stoi": 0.893,
+          "lsd_db": 2.891,
+          "si_sdr_db": 5.43,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "medium/clip_01_1284_1180_000050_000002/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "But in other parts of all, some people faced different colors.",
+          "wer": 0.2727,
+          "cer": 0.1875,
+          "utmos": 3.12,
+          "pesq": 1.605,
+          "stoi": 0.835,
+          "lsd_db": 3.742,
+          "si_sdr_db": 5.63,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "medium/clip_01_1284_1180_000050_000002/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "But in other parts of all, some people faced our different colors.",
+          "wer": 0.3636,
+          "cer": 0.2083,
+          "utmos": 3.381,
+          "pesq": 1.688,
+          "stoi": 0.846,
+          "lsd_db": 3.544,
+          "si_sdr_db": 6.29,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 2,
+      "clip_id": "237_134500_000005_000000",
+      "folder_name": "clip_02_237_134500_000005_000000",
+      "speaker_id": "237",
+      "regime": "medium",
+      "duration_s": 1.4,
+      "num_samples": 22400,
+      "realized_missing_pct": 18.52,
+      "num_gaps": 3,
+      "gap_spans_ms": [
+        [
+          63.7,
+          145.8
+        ],
+        [
+          408.8,
+          488.8
+        ],
+        [
+          499.9,
+          597.1
+        ]
+      ],
+      "oracle_text": "\"Don't let me disturb you, Emil.",
+      "shuffled_text": "\"You won't never see nothin' of 'em,\" said mr Popham.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "Let me tell you a meal.",
+      "tracks": {
+        "01_clean": {
+          "file": "medium/clip_02_237_134500_000005_000000/01_clean.wav",
+          "asr_hypothesis": "Don't let me disturb you, Emil.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.765,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "medium/clip_02_237_134500_000005_000000/02_degraded.wav",
+          "asr_hypothesis": "Let me tell you a meal.",
+          "wer": 0.6667,
+          "cer": 0.5833,
+          "utmos": 2.963,
+          "pesq": 1.366,
+          "stoi": 0.887,
+          "lsd_db": 9.657,
+          "si_sdr_db": 6.45,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "medium/clip_02_237_134500_000005_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "Let me the derby email.",
+          "wer": 0.6667,
+          "cer": 0.5417,
+          "utmos": 2.898,
+          "pesq": 1.498,
+          "stoi": 0.922,
+          "lsd_db": 5.594,
+          "si_sdr_db": 6.02,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "medium/clip_02_237_134500_000005_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "Not really, sir, but you, amel.",
+          "wer": 0.8333,
+          "cer": 0.625,
+          "utmos": 2.503,
+          "pesq": 1.422,
+          "stoi": 0.91,
+          "lsd_db": 3.642,
+          "si_sdr_db": 3.69,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "medium/clip_02_237_134500_000005_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "Not me, this is a review, amel.",
+          "wer": 1.1667,
+          "cer": 0.6667,
+          "utmos": 2.496,
+          "pesq": 1.369,
+          "stoi": 0.908,
+          "lsd_db": 3.942,
+          "si_sdr_db": 3.7,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "medium/clip_02_237_134500_000005_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "Don't let me disturb you, Emil.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.923,
+          "pesq": 1.499,
+          "stoi": 0.922,
+          "lsd_db": 3.099,
+          "si_sdr_db": 4.08,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "medium/clip_02_237_134500_000005_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "Let me get a derby email.",
+          "wer": 0.8333,
+          "cer": 0.5833,
+          "utmos": 2.185,
+          "pesq": 1.346,
+          "stoi": 0.914,
+          "lsd_db": 4.616,
+          "si_sdr_db": 4.32,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "medium/clip_02_237_134500_000005_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "Let me disturb you, Emil.",
+          "wer": 0.1667,
+          "cer": 0.2083,
+          "utmos": 2.478,
+          "pesq": 1.377,
+          "stoi": 0.914,
+          "lsd_db": 3.624,
+          "si_sdr_db": 4.08,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "medium/clip_02_237_134500_000005_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "Let me disturb you, Emil.",
+          "wer": 0.1667,
+          "cer": 0.2083,
+          "utmos": 2.345,
+          "pesq": 1.342,
+          "stoi": 0.909,
+          "lsd_db": 4.537,
+          "si_sdr_db": 4.15,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "medium/clip_02_237_134500_000005_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "Let me disturb you, Emil.",
+          "wer": 0.1667,
+          "cer": 0.2083,
+          "utmos": 3.09,
+          "pesq": 1.806,
+          "stoi": 0.931,
+          "lsd_db": 3.336,
+          "si_sdr_db": 4.89,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "medium/clip_02_237_134500_000005_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "Let me disturb you, Emil.",
+          "wer": 0.1667,
+          "cer": 0.2083,
+          "utmos": 3.006,
+          "pesq": 1.438,
+          "stoi": 0.907,
+          "lsd_db": 4.694,
+          "si_sdr_db": 6.21,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "medium/clip_02_237_134500_000005_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "Let me disturb you, Emil.",
+          "wer": 0.1667,
+          "cer": 0.2083,
+          "utmos": 2.763,
+          "pesq": 1.458,
+          "stoi": 0.914,
+          "lsd_db": 3.587,
+          "si_sdr_db": 5.93,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "medium/clip_02_237_134500_000005_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "Let me disturb you, Emil.",
+          "wer": 0.1667,
+          "cer": 0.2083,
+          "utmos": 3.057,
+          "pesq": 1.475,
+          "stoi": 0.9,
+          "lsd_db": 3.83,
+          "si_sdr_db": 5.64,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 3,
+      "clip_id": "4992_41797_000006_000000",
+      "folder_name": "clip_03_4992_41797_000006_000000",
+      "speaker_id": "4992",
+      "regime": "medium",
+      "duration_s": 3.2,
+      "num_samples": 51200,
+      "realized_missing_pct": 14.33,
+      "num_gaps": 4,
+      "gap_spans_ms": [
+        [
+          576.1,
+          724.9
+        ],
+        [
+          1609.4,
+          1731.4
+        ],
+        [
+          2467.3,
+          2575.2
+        ],
+        [
+          2589.6,
+          2669.6
+        ]
+      ],
+      "oracle_text": "\"You won't never see nothin' of 'em,\" said mr Popham.",
+      "shuffled_text": "But let us turn more particularly to the history of the Church itself.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "You won't never see nothing of them,\" said Mr. Popham.",
+      "tracks": {
+        "01_clean": {
+          "file": "medium/clip_03_4992_41797_000006_000000/01_clean.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 4.248,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "medium/clip_03_4992_41797_000006_000000/02_degraded.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Popham.",
+          "wer": 0.2,
+          "cer": 0.075,
+          "utmos": 3.427,
+          "pesq": 1.429,
+          "stoi": 0.755,
+          "lsd_db": 6.449,
+          "si_sdr_db": 3.65,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "medium/clip_03_4992_41797_000006_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Popham.",
+          "wer": 0.2,
+          "cer": 0.075,
+          "utmos": 3.191,
+          "pesq": 1.575,
+          "stoi": 0.792,
+          "lsd_db": 3.676,
+          "si_sdr_db": 3.75,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "medium/clip_03_4992_41797_000006_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Popham.",
+          "wer": 0.2,
+          "cer": 0.075,
+          "utmos": 3.018,
+          "pesq": 1.6,
+          "stoi": 0.864,
+          "lsd_db": 2.379,
+          "si_sdr_db": 2.03,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "medium/clip_03_4992_41797_000006_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Popham.",
+          "wer": 0.2,
+          "cer": 0.075,
+          "utmos": 2.935,
+          "pesq": 1.575,
+          "stoi": 0.861,
+          "lsd_db": 2.48,
+          "si_sdr_db": 2.4,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "medium/clip_03_4992_41797_000006_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 2.943,
+          "pesq": 1.572,
+          "stoi": 0.835,
+          "lsd_db": 2.63,
+          "si_sdr_db": 2.08,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "medium/clip_03_4992_41797_000006_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 2.954,
+          "pesq": 1.554,
+          "stoi": 0.837,
+          "lsd_db": 2.562,
+          "si_sdr_db": 1.99,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "medium/clip_03_4992_41797_000006_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "You won't never see nothing of them, said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 2.913,
+          "pesq": 1.54,
+          "stoi": 0.842,
+          "lsd_db": 2.478,
+          "si_sdr_db": 2.05,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "medium/clip_03_4992_41797_000006_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Popham.",
+          "wer": 0.2,
+          "cer": 0.075,
+          "utmos": 2.923,
+          "pesq": 1.514,
+          "stoi": 0.826,
+          "lsd_db": 2.635,
+          "si_sdr_db": 2.04,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "medium/clip_03_4992_41797_000006_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 3.141,
+          "pesq": 1.882,
+          "stoi": 0.906,
+          "lsd_db": 2.391,
+          "si_sdr_db": 3.21,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "medium/clip_03_4992_41797_000006_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Popham.",
+          "wer": 0.2,
+          "cer": 0.075,
+          "utmos": 3.15,
+          "pesq": 1.844,
+          "stoi": 0.89,
+          "lsd_db": 2.49,
+          "si_sdr_db": 3.36,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "medium/clip_03_4992_41797_000006_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Miss El Popham.",
+          "wer": 0.4,
+          "cer": 0.2,
+          "utmos": 2.936,
+          "pesq": 1.716,
+          "stoi": 0.864,
+          "lsd_db": 2.711,
+          "si_sdr_db": 3.38,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "medium/clip_03_4992_41797_000006_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mrs. Popham.",
+          "wer": 0.3,
+          "cer": 0.1,
+          "utmos": 2.949,
+          "pesq": 1.796,
+          "stoi": 0.886,
+          "lsd_db": 2.409,
+          "si_sdr_db": 3.34,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 4,
+      "clip_id": "4077_13754_000010_000000",
+      "folder_name": "clip_04_4077_13754_000010_000000",
+      "speaker_id": "4077",
+      "regime": "medium",
+      "duration_s": 3.28,
+      "num_samples": 52480,
+      "realized_missing_pct": 16.7,
+      "num_gaps": 3,
+      "gap_spans_ms": [
+        [
+          756.0,
+          858.0
+        ],
+        [
+          2176.3,
+          2500.5
+        ],
+        [
+          2753.3,
+          2874.8
+        ]
+      ],
+      "oracle_text": "But let us turn more particularly to the history of the Church itself.",
+      "shuffled_text": "After a while my men said:",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "but let us turn more particularly to the history of the Church itself.",
+      "tracks": {
+        "01_clean": {
+          "file": "medium/clip_04_4077_13754_000010_000000/01_clean.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.912,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "medium/clip_04_4077_13754_000010_000000/02_degraded.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the Church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.285,
+          "pesq": 1.429,
+          "stoi": 0.832,
+          "lsd_db": 8.612,
+          "si_sdr_db": 6.73,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "medium/clip_04_4077_13754_000010_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "But let us turn more particularly to the history of Merchus Nauf.",
+          "wer": 0.2308,
+          "cer": 0.1754,
+          "utmos": 3.218,
+          "pesq": 1.62,
+          "stoi": 0.861,
+          "lsd_db": 4.78,
+          "si_sdr_db": 7.62,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "medium/clip_04_4077_13754_000010_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "But let us turn one particularly to the history of literature itself.",
+          "wer": 0.2308,
+          "cer": 0.1754,
+          "utmos": 3.017,
+          "pesq": 1.625,
+          "stoi": 0.88,
+          "lsd_db": 3.312,
+          "si_sdr_db": 3.36,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "medium/clip_04_4077_13754_000010_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "but let us turn one particularly to the history of British itself.",
+          "wer": 0.2308,
+          "cer": 0.1754,
+          "utmos": 3.131,
+          "pesq": 1.659,
+          "stoi": 0.874,
+          "lsd_db": 3.456,
+          "si_sdr_db": 3.11,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "medium/clip_04_4077_13754_000010_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "but let us turn walk particularly to the history of literature itself.",
+          "wer": 0.2308,
+          "cer": 0.2105,
+          "utmos": 3.04,
+          "pesq": 1.586,
+          "stoi": 0.86,
+          "lsd_db": 3.019,
+          "si_sdr_db": 3.7,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "medium/clip_04_4077_13754_000010_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "but let us turn walk particularly to the history of literature itself.",
+          "wer": 0.2308,
+          "cer": 0.2105,
+          "utmos": 3.04,
+          "pesq": 1.586,
+          "stoi": 0.86,
+          "lsd_db": 3.019,
+          "si_sdr_db": 3.7,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "medium/clip_04_4077_13754_000010_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "but let us turn one particularly to the history of our urchit's self.",
+          "wer": 0.3077,
+          "cer": 0.1579,
+          "utmos": 2.903,
+          "pesq": 1.657,
+          "stoi": 0.866,
+          "lsd_db": 3.236,
+          "si_sdr_db": 3.37,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "medium/clip_04_4077_13754_000010_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "But let us turn what particularly to the history of marriage itself.",
+          "wer": 0.2308,
+          "cer": 0.2281,
+          "utmos": 2.836,
+          "pesq": 1.676,
+          "stoi": 0.868,
+          "lsd_db": 3.511,
+          "si_sdr_db": 3.69,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "medium/clip_04_4077_13754_000010_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.5,
+          "pesq": 2.05,
+          "stoi": 0.916,
+          "lsd_db": 3.147,
+          "si_sdr_db": 6.3,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "medium/clip_04_4077_13754_000010_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.503,
+          "pesq": 2.047,
+          "stoi": 0.916,
+          "lsd_db": 3.148,
+          "si_sdr_db": 6.32,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "medium/clip_04_4077_13754_000010_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "But let us turn what particularly to the history of Vendorch itself.",
+          "wer": 0.2308,
+          "cer": 0.1579,
+          "utmos": 3.255,
+          "pesq": 1.739,
+          "stoi": 0.878,
+          "lsd_db": 3.963,
+          "si_sdr_db": 5.55,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "medium/clip_04_4077_13754_000010_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "But let us turn won't particularly to the history of the member itself.",
+          "wer": 0.1538,
+          "cer": 0.1754,
+          "utmos": 3.482,
+          "pesq": 1.722,
+          "stoi": 0.875,
+          "lsd_db": 3.997,
+          "si_sdr_db": 5.59,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 5,
+      "clip_id": "5142_33396_000017_000001",
+      "folder_name": "clip_05_5142_33396_000017_000001",
+      "speaker_id": "5142",
+      "regime": "medium",
+      "duration_s": 1.52,
+      "num_samples": 24320,
+      "realized_missing_pct": 16.01,
+      "num_gaps": 2,
+      "gap_spans_ms": [
+        [
+          74.1,
+          214.9
+        ],
+        [
+          1016.7,
+          1119.3
+        ]
+      ],
+      "oracle_text": "After a while my men said:",
+      "shuffled_text": "\"I got in about ten minutes ago.",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "After a while my man said.",
+      "tracks": {
+        "01_clean": {
+          "file": "medium/clip_05_5142_33396_000017_000001/01_clean.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.392,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "medium/clip_05_5142_33396_000017_000001/02_degraded.wav",
+          "asr_hypothesis": "After a while my man said.",
+          "wer": 0.1667,
+          "cer": 0.05,
+          "utmos": 3.764,
+          "pesq": 1.751,
+          "stoi": 0.914,
+          "lsd_db": 8.241,
+          "si_sdr_db": 9.14,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "medium/clip_05_5142_33396_000017_000001/03_wave_unet_null.wav",
+          "asr_hypothesis": "After a while, my mint said.",
+          "wer": 0.1667,
+          "cer": 0.1,
+          "utmos": 3.861,
+          "pesq": 2.353,
+          "stoi": 0.937,
+          "lsd_db": 4.432,
+          "si_sdr_db": 9.46,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "medium/clip_05_5142_33396_000017_000001/04_method_a_audio_only.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.897,
+          "pesq": 1.62,
+          "stoi": 0.95,
+          "lsd_db": 4.505,
+          "si_sdr_db": 9.21,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "medium/clip_05_5142_33396_000017_000001/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.181,
+          "pesq": 1.785,
+          "stoi": 0.951,
+          "lsd_db": 4.33,
+          "si_sdr_db": 9.1,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "medium/clip_05_5142_33396_000017_000001/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.235,
+          "pesq": 1.776,
+          "stoi": 0.951,
+          "lsd_db": 3.498,
+          "si_sdr_db": 9.23,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "medium/clip_05_5142_33396_000017_000001/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.222,
+          "pesq": 1.787,
+          "stoi": 0.954,
+          "lsd_db": 3.461,
+          "si_sdr_db": 9.29,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "medium/clip_05_5142_33396_000017_000001/08_method_a_full_null.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.836,
+          "pesq": 1.812,
+          "stoi": 0.948,
+          "lsd_db": 4.578,
+          "si_sdr_db": 9.5,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "medium/clip_05_5142_33396_000017_000001/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.792,
+          "pesq": 1.662,
+          "stoi": 0.94,
+          "lsd_db": 4.538,
+          "si_sdr_db": 8.65,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "medium/clip_05_5142_33396_000017_000001/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.927,
+          "pesq": 2.582,
+          "stoi": 0.963,
+          "lsd_db": 3.158,
+          "si_sdr_db": 9.01,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "medium/clip_05_5142_33396_000017_000001/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.87,
+          "pesq": 2.586,
+          "stoi": 0.964,
+          "lsd_db": 3.084,
+          "si_sdr_db": 9.25,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "medium/clip_05_5142_33396_000017_000001/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.736,
+          "pesq": 1.822,
+          "stoi": 0.934,
+          "lsd_db": 3.749,
+          "si_sdr_db": 9.31,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "medium/clip_05_5142_33396_000017_000001/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "Dr. Wile, my men said.",
+          "wer": 0.5,
+          "cer": 0.3,
+          "utmos": 3.616,
+          "pesq": 1.741,
+          "stoi": 0.936,
+          "lsd_db": 3.375,
+          "si_sdr_db": 9.31,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 6,
+      "clip_id": "4446_2275_000005_000000",
+      "folder_name": "clip_06_4446_2275_000005_000000",
+      "speaker_id": "4446",
+      "regime": "medium",
+      "duration_s": 1.6,
+      "num_samples": 25600,
+      "realized_missing_pct": 20.21,
+      "num_gaps": 3,
+      "gap_spans_ms": [
+        [
+          735.1,
+          826.2
+        ],
+        [
+          957.7,
+          1037.7
+        ],
+        [
+          1282.1,
+          1434.4
+        ]
+      ],
+      "oracle_text": "\"I got in about ten minutes ago.",
+      "shuffled_text": "It indicates his sorrow and his displeasure.",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "I got in about 10 minutes ago.",
+      "tracks": {
+        "01_clean": {
+          "file": "medium/clip_06_4446_2275_000005_000000/01_clean.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 4.249,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "medium/clip_06_4446_2275_000005_000000/02_degraded.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.108,
+          "pesq": 1.238,
+          "stoi": 0.75,
+          "lsd_db": 9.9,
+          "si_sdr_db": 8.67,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "medium/clip_06_4446_2275_000005_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "I got in about 10 minutes a good one.",
+          "wer": 0.5714,
+          "cer": 0.3333,
+          "utmos": 3.293,
+          "pesq": 1.406,
+          "stoi": 0.795,
+          "lsd_db": 4.796,
+          "si_sdr_db": 9.96,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "medium/clip_06_4446_2275_000005_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "I got in about 10 months ago.",
+          "wer": 0.2857,
+          "cer": 0.25,
+          "utmos": 3.214,
+          "pesq": 1.607,
+          "stoi": 0.896,
+          "lsd_db": 3.075,
+          "si_sdr_db": 7.48,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "medium/clip_06_4446_2275_000005_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "I got in about 10 months ago.",
+          "wer": 0.2857,
+          "cer": 0.25,
+          "utmos": 3.176,
+          "pesq": 1.571,
+          "stoi": 0.876,
+          "lsd_db": 3.222,
+          "si_sdr_db": 7.5,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "medium/clip_06_4446_2275_000005_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "I got in about 10 months ago.",
+          "wer": 0.2857,
+          "cer": 0.25,
+          "utmos": 3.088,
+          "pesq": 1.702,
+          "stoi": 0.87,
+          "lsd_db": 3.566,
+          "si_sdr_db": 7.44,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "medium/clip_06_4446_2275_000005_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "I got in about 10 months ago.",
+          "wer": 0.2857,
+          "cer": 0.25,
+          "utmos": 3.088,
+          "pesq": 1.702,
+          "stoi": 0.87,
+          "lsd_db": 3.566,
+          "si_sdr_db": 7.44,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "medium/clip_06_4446_2275_000005_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.111,
+          "pesq": 1.406,
+          "stoi": 0.86,
+          "lsd_db": 3.392,
+          "si_sdr_db": 7.59,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "medium/clip_06_4446_2275_000005_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 2.874,
+          "pesq": 1.684,
+          "stoi": 0.862,
+          "lsd_db": 3.289,
+          "si_sdr_db": 6.12,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "medium/clip_06_4446_2275_000005_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.502,
+          "pesq": 2.065,
+          "stoi": 0.937,
+          "lsd_db": 3.021,
+          "si_sdr_db": 7.92,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "medium/clip_06_4446_2275_000005_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.357,
+          "pesq": 1.951,
+          "stoi": 0.934,
+          "lsd_db": 3.008,
+          "si_sdr_db": 8.48,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "medium/clip_06_4446_2275_000005_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.038,
+          "pesq": 1.602,
+          "stoi": 0.862,
+          "lsd_db": 3.469,
+          "si_sdr_db": 8.16,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "medium/clip_06_4446_2275_000005_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.262,
+          "pesq": 1.683,
+          "stoi": 0.861,
+          "lsd_db": 3.583,
+          "si_sdr_db": 8.23,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 7,
+      "clip_id": "2830_3980_000091_000005",
+      "folder_name": "clip_07_2830_3980_000091_000005",
+      "speaker_id": "2830",
+      "regime": "medium",
+      "duration_s": 2.64,
+      "num_samples": 42240,
+      "realized_missing_pct": 16.05,
+      "num_gaps": 4,
+      "gap_spans_ms": [
+        [
+          626.8,
+          738.9
+        ],
+        [
+          1069.7,
+          1215.9
+        ],
+        [
+          1861.6,
+          1941.6
+        ],
+        [
+          2325.4,
+          2410.8
+        ]
+      ],
+      "oracle_text": "It indicates his sorrow and his displeasure.",
+      "shuffled_text": "'Now, here's a thing worth your looking at!",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "It indicates the sorrow and his displotion.",
+      "tracks": {
+        "01_clean": {
+          "file": "medium/clip_07_2830_3980_000091_000005/01_clean.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.917,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "medium/clip_07_2830_3980_000091_000005/02_degraded.wav",
+          "asr_hypothesis": "It indicates the sorrow and his displotion.",
+          "wer": 0.2857,
+          "cer": 0.2432,
+          "utmos": 3.143,
+          "pesq": 1.242,
+          "stoi": 0.819,
+          "lsd_db": 8.045,
+          "si_sdr_db": 9.03,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "medium/clip_07_2830_3980_000091_000005/03_wave_unet_null.wav",
+          "asr_hypothesis": "It indicates the software and the splitter.",
+          "wer": 0.5714,
+          "cer": 0.5135,
+          "utmos": 3.156,
+          "pesq": 1.372,
+          "stoi": 0.861,
+          "lsd_db": 4.331,
+          "si_sdr_db": 9.37,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "medium/clip_07_2830_3980_000091_000005/04_method_a_audio_only.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.689,
+          "pesq": 1.438,
+          "stoi": 0.89,
+          "lsd_db": 2.76,
+          "si_sdr_db": 5.37,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "medium/clip_07_2830_3980_000091_000005/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.695,
+          "pesq": 1.458,
+          "stoi": 0.89,
+          "lsd_db": 2.75,
+          "si_sdr_db": 5.47,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "medium/clip_07_2830_3980_000091_000005/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.787,
+          "pesq": 1.586,
+          "stoi": 0.907,
+          "lsd_db": 2.376,
+          "si_sdr_db": 5.53,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "medium/clip_07_2830_3980_000091_000005/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.743,
+          "pesq": 1.508,
+          "stoi": 0.899,
+          "lsd_db": 2.421,
+          "si_sdr_db": 5.62,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "medium/clip_07_2830_3980_000091_000005/08_method_a_full_null.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.952,
+          "pesq": 1.489,
+          "stoi": 0.907,
+          "lsd_db": 2.784,
+          "si_sdr_db": 5.36,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "medium/clip_07_2830_3980_000091_000005/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "It indicates the sorrow and his displeasure.",
+          "wer": 0.1429,
+          "cer": 0.0811,
+          "utmos": 2.624,
+          "pesq": 1.296,
+          "stoi": 0.876,
+          "lsd_db": 2.886,
+          "si_sdr_db": 5.95,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "medium/clip_07_2830_3980_000091_000005/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.001,
+          "pesq": 2.135,
+          "stoi": 0.948,
+          "lsd_db": 2.151,
+          "si_sdr_db": 7.17,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "medium/clip_07_2830_3980_000091_000005/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.016,
+          "pesq": 1.825,
+          "stoi": 0.937,
+          "lsd_db": 2.342,
+          "si_sdr_db": 7.5,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "medium/clip_07_2830_3980_000091_000005/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "It indicates his softro and his disbusher.",
+          "wer": 0.2857,
+          "cer": 0.2703,
+          "utmos": 3.214,
+          "pesq": 1.449,
+          "stoi": 0.877,
+          "lsd_db": 3.363,
+          "si_sdr_db": 7.63,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "medium/clip_07_2830_3980_000091_000005/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "It indicates his soft foe and his disbusher.",
+          "wer": 0.4286,
+          "cer": 0.2973,
+          "utmos": 3.339,
+          "pesq": 1.383,
+          "stoi": 0.882,
+          "lsd_db": 3.405,
+          "si_sdr_db": 8.03,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 8,
+      "clip_id": "5683_32865_000016_000000",
+      "folder_name": "clip_08_5683_32865_000016_000000",
+      "speaker_id": "5683",
+      "regime": "medium",
+      "duration_s": 3.24,
+      "num_samples": 51840,
+      "realized_missing_pct": 16.28,
+      "num_gaps": 5,
+      "gap_spans_ms": [
+        [
+          521.1,
+          601.1
+        ],
+        [
+          727.8,
+          843.7
+        ],
+        [
+          1246.1,
+          1356.4
+        ],
+        [
+          1544.2,
+          1663.1
+        ],
+        [
+          1765.6,
+          1868.1
+        ]
+      ],
+      "oracle_text": "'Now, here's a thing worth your looking at!",
+      "shuffled_text": "\"Am I to be patched, or what?\"",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "Now here's a thing worth- You're looking at-",
+      "tracks": {
+        "01_clean": {
+          "file": "medium/clip_08_5683_32865_000016_000000/01_clean.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 3.566,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "medium/clip_08_5683_32865_000016_000000/02_degraded.wav",
+          "asr_hypothesis": "Now here's a thing worth- You're looking at-",
+          "wer": 0.25,
+          "cer": 0.0882,
+          "utmos": 2.685,
+          "pesq": 1.492,
+          "stoi": 0.784,
+          "lsd_db": 7.079,
+          "si_sdr_db": 2.5,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "medium/clip_08_5683_32865_000016_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "Now he hears a thing, w-w-w-you're looking at.",
+          "wer": 0.875,
+          "cer": 0.2941,
+          "utmos": 2.714,
+          "pesq": 1.769,
+          "stoi": 0.824,
+          "lsd_db": 3.636,
+          "si_sdr_db": 2.65,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "medium/clip_08_5683_32865_000016_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "Now here's a single worth of your looking at.",
+          "wer": 0.375,
+          "cer": 0.2059,
+          "utmos": 2.466,
+          "pesq": 1.644,
+          "stoi": 0.866,
+          "lsd_db": 3.216,
+          "si_sdr_db": 2.17,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "medium/clip_08_5683_32865_000016_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "Now he hears a single word from you're looking at.",
+          "wer": 0.875,
+          "cer": 0.4412,
+          "utmos": 2.266,
+          "pesq": 1.4,
+          "stoi": 0.855,
+          "lsd_db": 2.883,
+          "si_sdr_db": 0.43,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "medium/clip_08_5683_32865_000016_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "Now here's a thing we're looking at.",
+          "wer": 0.375,
+          "cer": 0.2647,
+          "utmos": 2.312,
+          "pesq": 1.399,
+          "stoi": 0.864,
+          "lsd_db": 3.224,
+          "si_sdr_db": 1.97,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "medium/clip_08_5683_32865_000016_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.306,
+          "pesq": 1.401,
+          "stoi": 0.864,
+          "lsd_db": 3.213,
+          "si_sdr_db": 2.11,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "medium/clip_08_5683_32865_000016_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "Now here's that scene where you're looking at",
+          "wer": 0.625,
+          "cer": 0.3824,
+          "utmos": 2.364,
+          "pesq": 1.43,
+          "stoi": 0.86,
+          "lsd_db": 3.288,
+          "si_sdr_db": -0.6,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "medium/clip_08_5683_32865_000016_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "Now he appears I think you're looking at.",
+          "wer": 0.75,
+          "cer": 0.4412,
+          "utmos": 2.269,
+          "pesq": 1.35,
+          "stoi": 0.81,
+          "lsd_db": 3.831,
+          "si_sdr_db": 0.18,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "medium/clip_08_5683_32865_000016_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.884,
+          "pesq": 2.161,
+          "stoi": 0.926,
+          "lsd_db": 2.723,
+          "si_sdr_db": 0.42,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "medium/clip_08_5683_32865_000016_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.834,
+          "pesq": 2.231,
+          "stoi": 0.923,
+          "lsd_db": 2.71,
+          "si_sdr_db": 1.27,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "medium/clip_08_5683_32865_000016_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "Now he thers a thing for us, you're looking at.",
+          "wer": 0.75,
+          "cer": 0.2647,
+          "utmos": 2.714,
+          "pesq": 1.451,
+          "stoi": 0.857,
+          "lsd_db": 3.695,
+          "si_sdr_db": 2.01,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "medium/clip_08_5683_32865_000016_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "Now he throws a thing for us, you're looking at.",
+          "wer": 0.75,
+          "cer": 0.2941,
+          "utmos": 2.766,
+          "pesq": 1.791,
+          "stoi": 0.886,
+          "lsd_db": 3.595,
+          "si_sdr_db": 3.56,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 9,
+      "clip_id": "8555_284449_000047_000001",
+      "folder_name": "clip_09_8555_284449_000047_000001",
+      "speaker_id": "8555",
+      "regime": "medium",
+      "duration_s": 1.88,
+      "num_samples": 30080,
+      "realized_missing_pct": 16.76,
+      "num_gaps": 3,
+      "gap_spans_ms": [
+        [
+          336.0,
+          416.0
+        ],
+        [
+          601.9,
+          683.1
+        ],
+        [
+          1182.0,
+          1335.9
+        ]
+      ],
+      "oracle_text": "\"Am I to be patched, or what?\"",
+      "shuffled_text": "Is she not afraid that I will thwart her inclinations?\"",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "It might be patched or what?",
+      "tracks": {
+        "01_clean": {
+          "file": "medium/clip_09_8555_284449_000047_000001/01_clean.wav",
+          "asr_hypothesis": "I'm ready to be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.35,
+          "utmos": 3.51,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "medium/clip_09_8555_284449_000047_000001/02_degraded.wav",
+          "asr_hypothesis": "It might be patched or what?",
+          "wer": 0.4286,
+          "cer": 0.25,
+          "utmos": 2.771,
+          "pesq": 1.328,
+          "stoi": 0.881,
+          "lsd_db": 7.111,
+          "si_sdr_db": 9.05,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "medium/clip_09_8555_284449_000047_000001/03_wave_unet_null.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.256,
+          "pesq": 1.523,
+          "stoi": 0.915,
+          "lsd_db": 3.743,
+          "si_sdr_db": 9.47,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "medium/clip_09_8555_284449_000047_000001/04_method_a_audio_only.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 2.683,
+          "pesq": 1.426,
+          "stoi": 0.879,
+          "lsd_db": 3.147,
+          "si_sdr_db": 5.56,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "medium/clip_09_8555_284449_000047_000001/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 2.752,
+          "pesq": 1.479,
+          "stoi": 0.882,
+          "lsd_db": 3.062,
+          "si_sdr_db": 5.15,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "medium/clip_09_8555_284449_000047_000001/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 2.543,
+          "pesq": 1.308,
+          "stoi": 0.867,
+          "lsd_db": 3.682,
+          "si_sdr_db": 5.14,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "medium/clip_09_8555_284449_000047_000001/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 2.457,
+          "pesq": 1.33,
+          "stoi": 0.879,
+          "lsd_db": 3.568,
+          "si_sdr_db": 5.11,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "medium/clip_09_8555_284449_000047_000001/08_method_a_full_null.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 2.496,
+          "pesq": 1.447,
+          "stoi": 0.879,
+          "lsd_db": 3.289,
+          "si_sdr_db": 5.38,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "medium/clip_09_8555_284449_000047_000001/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "Might be patched or what?",
+          "wer": 0.4286,
+          "cer": 0.2,
+          "utmos": 2.47,
+          "pesq": 1.4,
+          "stoi": 0.87,
+          "lsd_db": 3.475,
+          "si_sdr_db": 5.29,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "medium/clip_09_8555_284449_000047_000001/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.107,
+          "pesq": 1.815,
+          "stoi": 0.946,
+          "lsd_db": 3.108,
+          "si_sdr_db": 7.79,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "medium/clip_09_8555_284449_000047_000001/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 2.954,
+          "pesq": 1.722,
+          "stoi": 0.941,
+          "lsd_db": 3.566,
+          "si_sdr_db": 7.46,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "medium/clip_09_8555_284449_000047_000001/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.18,
+          "pesq": 1.387,
+          "stoi": 0.902,
+          "lsd_db": 3.917,
+          "si_sdr_db": 8.72,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "medium/clip_09_8555_284449_000047_000001/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "I might be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 3.382,
+          "pesq": 1.386,
+          "stoi": 0.892,
+          "lsd_db": 4.593,
+          "si_sdr_db": 8.57,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 0,
+      "clip_id": "4992_23283_000034_000002",
+      "folder_name": "clip_00_4992_23283_000034_000002",
+      "speaker_id": "4992",
+      "regime": "extreme",
+      "duration_s": 3.12,
+      "num_samples": 49920,
+      "realized_missing_pct": 34.13,
+      "num_gaps": 5,
+      "gap_spans_ms": [
+        [
+          241.9,
+          432.6
+        ],
+        [
+          519.6,
+          789.9
+        ],
+        [
+          1509.2,
+          1674.4
+        ],
+        [
+          1730.8,
+          1880.8
+        ],
+        [
+          2078.3,
+          2366.8
+        ]
+      ],
+      "oracle_text": "Is she not afraid that I will thwart her inclinations?\"",
+      "shuffled_text": "But in other parts of Oz the people favor different colors.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "Is your grade that I will for your own plans?",
+      "tracks": {
+        "01_clean": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/01_clean.wav",
+          "asr_hypothesis": "Is she not afraid that I will thwart her inclinations?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.353,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/02_degraded.wav",
+          "asr_hypothesis": "Is your grade that I will for your own plans?",
+          "wer": 0.7,
+          "cer": 0.5455,
+          "utmos": 3.087,
+          "pesq": 1.126,
+          "stoi": 0.72,
+          "lsd_db": 17.035,
+          "si_sdr_db": 2.41,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/03_wave_unet_null.wav",
+          "asr_hypothesis": "It should not be prayed that I will for working for it, clinicians.",
+          "wer": 0.9,
+          "cer": 0.5455,
+          "utmos": 2.692,
+          "pesq": 1.224,
+          "stoi": 0.748,
+          "lsd_db": 8.362,
+          "si_sdr_db": 2.36,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/04_method_a_audio_only.wav",
+          "asr_hypothesis": "Issue your perhaps grade that I will floor her explanations.",
+          "wer": 0.6,
+          "cer": 0.5,
+          "utmos": 2.359,
+          "pesq": 1.179,
+          "stoi": 0.755,
+          "lsd_db": 6.551,
+          "si_sdr_db": -2.12,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "issue about the grade that I will flour her into the clinicians.",
+          "wer": 0.8,
+          "cer": 0.5227,
+          "utmos": 2.084,
+          "pesq": 1.176,
+          "stoi": 0.755,
+          "lsd_db": 6.68,
+          "si_sdr_db": -2.25,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "Is she not afraid that I will for her in the clinicians?",
+          "wer": 0.4,
+          "cer": 0.25,
+          "utmos": 2.595,
+          "pesq": 1.164,
+          "stoi": 0.765,
+          "lsd_db": 6.35,
+          "si_sdr_db": -1.91,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "issue of grade that I will for your plenations.",
+          "wer": 0.7,
+          "cer": 0.4091,
+          "utmos": 1.861,
+          "pesq": 1.171,
+          "stoi": 0.748,
+          "lsd_db": 7.058,
+          "si_sdr_db": -1.11,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/08_method_a_full_null.wav",
+          "asr_hypothesis": "issue. I pray that I will for our current",
+          "wer": 0.7,
+          "cer": 0.5682,
+          "utmos": 2.19,
+          "pesq": 1.171,
+          "stoi": 0.757,
+          "lsd_db": 6.645,
+          "si_sdr_db": -2.15,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "It should not be prayed that I will for our current for the nations.",
+          "wer": 1.0,
+          "cer": 0.5909,
+          "utmos": 2.501,
+          "pesq": 1.142,
+          "stoi": 0.736,
+          "lsd_db": 7.389,
+          "si_sdr_db": -1.58,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "Is she not afraid that I will prefer inclinations?",
+          "wer": 0.2,
+          "cer": 0.1364,
+          "utmos": 2.976,
+          "pesq": 1.314,
+          "stoi": 0.827,
+          "lsd_db": 7.001,
+          "si_sdr_db": 0.94,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "Is this your grade that I will for further your own planations?",
+          "wer": 0.8,
+          "cer": 0.5,
+          "utmos": 2.81,
+          "pesq": 1.212,
+          "stoi": 0.788,
+          "lsd_db": 8.044,
+          "si_sdr_db": 1.25,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "Issued by grade that I will for first grade all plenations.",
+          "wer": 0.9,
+          "cer": 0.5227,
+          "utmos": 2.716,
+          "pesq": 1.203,
+          "stoi": 0.79,
+          "lsd_db": 7.902,
+          "si_sdr_db": -0.06,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "extreme/clip_00_4992_23283_000034_000002/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "Is she another prayed that I will for free very effklenations?",
+          "wer": 0.6,
+          "cer": 0.4545,
+          "utmos": 3.321,
+          "pesq": 1.205,
+          "stoi": 0.769,
+          "lsd_db": 7.101,
+          "si_sdr_db": 0.36,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 1,
+      "clip_id": "1284_1180_000050_000002",
+      "folder_name": "clip_01_1284_1180_000050_000002",
+      "speaker_id": "1284",
+      "regime": "extreme",
+      "duration_s": 3.32,
+      "num_samples": 53120,
+      "realized_missing_pct": 27.5,
+      "num_gaps": 4,
+      "gap_spans_ms": [
+        [
+          284.8,
+          584.4
+        ],
+        [
+          1071.2,
+          1221.2
+        ],
+        [
+          1368.8,
+          1586.5
+        ],
+        [
+          2001.1,
+          2246.8
+        ]
+      ],
+      "oracle_text": "But in other parts of Oz the people favor different colors.",
+      "shuffled_text": "\"Don't let me disturb you, Emil.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "but in parts of all the people, they're different colors.",
+      "tracks": {
+        "01_clean": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/01_clean.wav",
+          "asr_hypothesis": "But in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 4.245,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/02_degraded.wav",
+          "asr_hypothesis": "but in parts of all the people, they're different colors.",
+          "wer": 0.2727,
+          "cer": 0.2917,
+          "utmos": 2.593,
+          "pesq": 1.167,
+          "stoi": 0.707,
+          "lsd_db": 13.628,
+          "si_sdr_db": 1.73,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/03_wave_unet_null.wav",
+          "asr_hypothesis": "but in parts of almost all fade different colors.",
+          "wer": 0.4545,
+          "cer": 0.375,
+          "utmos": 2.926,
+          "pesq": 1.285,
+          "stoi": 0.742,
+          "lsd_db": 6.562,
+          "si_sdr_db": 2.07,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/04_method_a_audio_only.wav",
+          "asr_hypothesis": "but in some parts of all of the simple, famous different colors.",
+          "wer": 0.4545,
+          "cer": 0.2917,
+          "utmos": 2.399,
+          "pesq": 1.233,
+          "stoi": 0.769,
+          "lsd_db": 6.298,
+          "si_sdr_db": -1.62,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "but in suit parts of all of the variable-favorite different colors.",
+          "wer": 0.4545,
+          "cer": 0.375,
+          "utmos": 2.239,
+          "pesq": 1.245,
+          "stoi": 0.776,
+          "lsd_db": 6.253,
+          "si_sdr_db": -1.55,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "but insert parts of all of the beautiful, favorite different colors.",
+          "wer": 0.5455,
+          "cer": 0.3958,
+          "utmos": 2.249,
+          "pesq": 1.24,
+          "stoi": 0.77,
+          "lsd_db": 5.452,
+          "si_sdr_db": -1.62,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "but in parts of all the beautiful, favorite different colors.",
+          "wer": 0.3636,
+          "cer": 0.3958,
+          "utmos": 2.32,
+          "pesq": 1.242,
+          "stoi": 0.773,
+          "lsd_db": 6.04,
+          "si_sdr_db": -1.59,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/08_method_a_full_null.wav",
+          "asr_hypothesis": "but in some parts of all those three more famous different colors.",
+          "wer": 0.5455,
+          "cer": 0.3958,
+          "utmos": 2.371,
+          "pesq": 1.232,
+          "stoi": 0.769,
+          "lsd_db": 6.334,
+          "si_sdr_db": -1.53,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "but insert parts of all of the cerebral fibres in different colors.",
+          "wer": 0.6364,
+          "cer": 0.4583,
+          "utmos": 1.949,
+          "pesq": 1.181,
+          "stoi": 0.728,
+          "lsd_db": 6.213,
+          "si_sdr_db": -1.55,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "but in other parts of Oz, the people favored different colors.",
+          "wer": 0.0909,
+          "cer": 0.0417,
+          "utmos": 2.872,
+          "pesq": 1.401,
+          "stoi": 0.844,
+          "lsd_db": 4.395,
+          "si_sdr_db": 0.12,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "but in parts of all the people favor different colors.",
+          "wer": 0.1818,
+          "cer": 0.1667,
+          "utmos": 2.657,
+          "pesq": 1.356,
+          "stoi": 0.736,
+          "lsd_db": 5.381,
+          "si_sdr_db": 0.84,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "but in fifth part to Vythos the notable Fef. Friend Colors.",
+          "wer": 0.6364,
+          "cer": 0.5208,
+          "utmos": 2.269,
+          "pesq": 1.232,
+          "stoi": 0.744,
+          "lsd_db": 6.296,
+          "si_sdr_db": -0.35,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "extreme/clip_01_1284_1180_000050_000002/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "but I need to spark to evolve as though we're both favours different colours.",
+          "wer": 1.0909,
+          "cer": 0.6042,
+          "utmos": 2.697,
+          "pesq": 1.266,
+          "stoi": 0.754,
+          "lsd_db": 5.754,
+          "si_sdr_db": -0.02,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 2,
+      "clip_id": "237_134500_000005_000000",
+      "folder_name": "clip_02_237_134500_000005_000000",
+      "speaker_id": "237",
+      "regime": "extreme",
+      "duration_s": 1.4,
+      "num_samples": 22400,
+      "realized_missing_pct": 41.3,
+      "num_gaps": 3,
+      "gap_spans_ms": [
+        [
+          311.4,
+          470.1
+        ],
+        [
+          535.6,
+          685.6
+        ],
+        [
+          1091.1,
+          1360.7
+        ]
+      ],
+      "oracle_text": "\"Don't let me disturb you, Emil.",
+      "shuffled_text": "\"You won't never see nothin' of 'em,\" said mr Popham.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "Don't let the survey aim.",
+      "tracks": {
+        "01_clean": {
+          "file": "extreme/clip_02_237_134500_000005_000000/01_clean.wav",
+          "asr_hypothesis": "Don't let me disturb you, Emil.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.765,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "extreme/clip_02_237_134500_000005_000000/02_degraded.wav",
+          "asr_hypothesis": "Don't let the survey aim.",
+          "wer": 0.6667,
+          "cer": 0.5,
+          "utmos": 2.316,
+          "pesq": 1.092,
+          "stoi": 0.741,
+          "lsd_db": 19.655,
+          "si_sdr_db": 5.24,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "extreme/clip_02_237_134500_000005_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "Don't miss Merbueing.",
+          "wer": 0.8333,
+          "cer": 0.5417,
+          "utmos": 2.283,
+          "pesq": 1.171,
+          "stoi": 0.778,
+          "lsd_db": 10.241,
+          "si_sdr_db": 6.33,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "extreme/clip_02_237_134500_000005_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "Don't know this pair of you, Abel.",
+          "wer": 0.8333,
+          "cer": 0.5833,
+          "utmos": 2.495,
+          "pesq": 1.131,
+          "stoi": 0.791,
+          "lsd_db": 7.659,
+          "si_sdr_db": 1.06,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "extreme/clip_02_237_134500_000005_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "Don't know this bear be able.",
+          "wer": 0.8333,
+          "cer": 0.625,
+          "utmos": 2.766,
+          "pesq": 1.121,
+          "stoi": 0.796,
+          "lsd_db": 7.193,
+          "si_sdr_db": -0.03,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "extreme/clip_02_237_134500_000005_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "Don't let realist bear you able.",
+          "wer": 0.5,
+          "cer": 0.4583,
+          "utmos": 2.404,
+          "pesq": 1.114,
+          "stoi": 0.777,
+          "lsd_db": 8.728,
+          "si_sdr_db": 0.35,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "extreme/clip_02_237_134500_000005_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "Don't let this serve you, aim.",
+          "wer": 0.5,
+          "cer": 0.4167,
+          "utmos": 2.464,
+          "pesq": 1.122,
+          "stoi": 0.768,
+          "lsd_db": 8.823,
+          "si_sdr_db": 2.56,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "extreme/clip_02_237_134500_000005_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "Don't not restore your aim, or...",
+          "wer": 0.8333,
+          "cer": 0.5,
+          "utmos": 2.557,
+          "pesq": 1.122,
+          "stoi": 0.782,
+          "lsd_db": 7.987,
+          "si_sdr_db": 1.26,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "extreme/clip_02_237_134500_000005_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "Don't let this bear be a aim sir.",
+          "wer": 1.0,
+          "cer": 0.5,
+          "utmos": 2.083,
+          "pesq": 1.087,
+          "stoi": 0.772,
+          "lsd_db": 9.542,
+          "si_sdr_db": 1.3,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "extreme/clip_02_237_134500_000005_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "Don't let me disturb you, Amel.",
+          "wer": 0.1667,
+          "cer": 0.0833,
+          "utmos": 2.997,
+          "pesq": 1.232,
+          "stoi": 0.823,
+          "lsd_db": 8.0,
+          "si_sdr_db": 3.7,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "extreme/clip_02_237_134500_000005_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "Don't let this serve you aim.",
+          "wer": 0.5,
+          "cer": 0.4167,
+          "utmos": 3.001,
+          "pesq": 1.123,
+          "stoi": 0.765,
+          "lsd_db": 9.919,
+          "si_sdr_db": 4.37,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "extreme/clip_02_237_134500_000005_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "Don't notice the Sturvy Ames.",
+          "wer": 0.8333,
+          "cer": 0.5417,
+          "utmos": 2.283,
+          "pesq": 1.104,
+          "stoi": 0.782,
+          "lsd_db": 10.519,
+          "si_sdr_db": 4.05,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "extreme/clip_02_237_134500_000005_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "Don't let me disturb you, aim.",
+          "wer": 0.1667,
+          "cer": 0.125,
+          "utmos": 2.522,
+          "pesq": 1.125,
+          "stoi": 0.792,
+          "lsd_db": 10.576,
+          "si_sdr_db": 4.08,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 3,
+      "clip_id": "4992_41797_000006_000000",
+      "folder_name": "clip_03_4992_41797_000006_000000",
+      "speaker_id": "4992",
+      "regime": "extreme",
+      "duration_s": 3.2,
+      "num_samples": 51200,
+      "realized_missing_pct": 29.75,
+      "num_gaps": 4,
+      "gap_spans_ms": [
+        [
+          725.8,
+          1062.3
+        ],
+        [
+          1176.7,
+          1326.7
+        ],
+        [
+          1385.1,
+          1615.0
+        ],
+        [
+          2700.9,
+          2936.3
+        ]
+      ],
+      "oracle_text": "\"You won't never see nothin' of 'em,\" said mr Popham.",
+      "shuffled_text": "But let us turn more particularly to the history of the Church itself.",
+      "from_kaggle_10_archive": true,
+      "noisy_asr_text": "you won't never know the other said Mr. Propon.",
+      "tracks": {
+        "01_clean": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/01_clean.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Poppum.",
+          "wer": 0.3,
+          "cer": 0.125,
+          "utmos": 4.248,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/02_degraded.wav",
+          "asr_hypothesis": "you won't never know the other said Mr. Propon.",
+          "wer": 0.5,
+          "cer": 0.35,
+          "utmos": 2.562,
+          "pesq": 1.204,
+          "stoi": 0.653,
+          "lsd_db": 14.844,
+          "si_sdr_db": 1.74,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "You won't nap in the bovum, said Mr. Pum.",
+          "wer": 0.6,
+          "cer": 0.45,
+          "utmos": 2.621,
+          "pesq": 1.294,
+          "stoi": 0.673,
+          "lsd_db": 8.22,
+          "si_sdr_db": 2.24,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "You won't never deny the robham said Mr. Poppum.",
+          "wer": 0.5,
+          "cer": 0.275,
+          "utmos": 2.148,
+          "pesq": 1.266,
+          "stoi": 0.741,
+          "lsd_db": 4.969,
+          "si_sdr_db": -3.3,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "You won't name fifty-nif\ufffd the robham said Mr. Pum.",
+          "wer": 0.6,
+          "cer": 0.475,
+          "utmos": 2.189,
+          "pesq": 1.237,
+          "stoi": 0.738,
+          "lsd_db": 5.017,
+          "si_sdr_db": -3.87,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "You won't now see nothing of them, said Mr. Pothpom.",
+          "wer": 0.4,
+          "cer": 0.25,
+          "utmos": 2.062,
+          "pesq": 1.171,
+          "stoi": 0.726,
+          "lsd_db": 5.295,
+          "si_sdr_db": -3.69,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "You won't never know the robbers said Mr. Problem.",
+          "wer": 0.5,
+          "cer": 0.375,
+          "utmos": 2.079,
+          "pesq": 1.224,
+          "stoi": 0.691,
+          "lsd_db": 5.45,
+          "si_sdr_db": -3.76,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "You won't never know the robham said Mr. Propon.",
+          "wer": 0.5,
+          "cer": 0.35,
+          "utmos": 2.004,
+          "pesq": 1.206,
+          "stoi": 0.678,
+          "lsd_db": 4.949,
+          "si_sdr_db": -3.63,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "You won't name up in the raven,\" said Mr. Bridgephon.",
+          "wer": 0.6,
+          "cer": 0.55,
+          "utmos": 2.194,
+          "pesq": 1.181,
+          "stoi": 0.66,
+          "lsd_db": 6.47,
+          "si_sdr_db": -3.84,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "You won't never see nothing of them,\" said Mr. Pope.",
+          "wer": 0.3,
+          "cer": 0.15,
+          "utmos": 2.667,
+          "pesq": 1.262,
+          "stoi": 0.796,
+          "lsd_db": 5.658,
+          "si_sdr_db": -1.48,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "You won't never know the oven, said Mr. Propon.",
+          "wer": 0.5,
+          "cer": 0.35,
+          "utmos": 1.991,
+          "pesq": 1.266,
+          "stoi": 0.765,
+          "lsd_db": 5.781,
+          "si_sdr_db": -0.59,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "You won't need enough of them, phobom said Mr. Parchfom.",
+          "wer": 0.6,
+          "cer": 0.5,
+          "utmos": 2.521,
+          "pesq": 1.2,
+          "stoi": 0.717,
+          "lsd_db": 5.827,
+          "si_sdr_db": -1.05,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "extreme/clip_03_4992_41797_000006_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "You won't never turn out the Tikavums,\" said Mr. Pitspoon.",
+          "wer": 0.5,
+          "cer": 0.475,
+          "utmos": 2.495,
+          "pesq": 1.228,
+          "stoi": 0.762,
+          "lsd_db": 6.06,
+          "si_sdr_db": -1.06,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 4,
+      "clip_id": "4077_13754_000010_000000",
+      "folder_name": "clip_04_4077_13754_000010_000000",
+      "speaker_id": "4077",
+      "regime": "extreme",
+      "duration_s": 3.28,
+      "num_samples": 52480,
+      "realized_missing_pct": 25.85,
+      "num_gaps": 4,
+      "gap_spans_ms": [
+        [
+          518.4,
+          668.4
+        ],
+        [
+          1251.7,
+          1499.4
+        ],
+        [
+          2416.2,
+          2586.7
+        ],
+        [
+          2995.1,
+          3275.0
+        ]
+      ],
+      "oracle_text": "But let us turn more particularly to the history of the Church itself.",
+      "shuffled_text": "After a while my men said:",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "but let us take more particularly to the history of the church itself.",
+      "tracks": {
+        "01_clean": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/01_clean.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.912,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/02_degraded.wav",
+          "asr_hypothesis": "but let us take more particularly to the history of the church itself.",
+          "wer": 0.0769,
+          "cer": 0.0526,
+          "utmos": 3.24,
+          "pesq": 1.199,
+          "stoi": 0.695,
+          "lsd_db": 12.969,
+          "si_sdr_db": 2.93,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "but let us more particularly to the history of the Chit-Sal.",
+          "wer": 0.2308,
+          "cer": 0.1754,
+          "utmos": 3.116,
+          "pesq": 1.268,
+          "stoi": 0.713,
+          "lsd_db": 7.39,
+          "si_sdr_db": 2.84,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "but let us do more particularly to the history of the Church itself.",
+          "wer": 0.0769,
+          "cer": 0.0702,
+          "utmos": 3.283,
+          "pesq": 1.319,
+          "stoi": 0.783,
+          "lsd_db": 5.199,
+          "si_sdr_db": 1.39,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "but let us do more particularly to the history of the Chichit Selon.",
+          "wer": 0.2308,
+          "cer": 0.1404,
+          "utmos": 3.051,
+          "pesq": 1.313,
+          "stoi": 0.775,
+          "lsd_db": 5.329,
+          "si_sdr_db": 1.44,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the Church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.083,
+          "pesq": 1.303,
+          "stoi": 0.808,
+          "lsd_db": 5.274,
+          "si_sdr_db": 1.67,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "but let us treat more particularly to the history of the Church itself.",
+          "wer": 0.0769,
+          "cer": 0.0702,
+          "utmos": 2.876,
+          "pesq": 1.297,
+          "stoi": 0.806,
+          "lsd_db": 5.028,
+          "si_sdr_db": 1.93,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "but let us do more particularly to the history of the Church itself.",
+          "wer": 0.0769,
+          "cer": 0.0702,
+          "utmos": 3.009,
+          "pesq": 1.284,
+          "stoi": 0.769,
+          "lsd_db": 5.436,
+          "si_sdr_db": 1.42,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "but led us to more particularly to the history of the Chetch itself.",
+          "wer": 0.2308,
+          "cer": 0.1053,
+          "utmos": 2.872,
+          "pesq": 1.297,
+          "stoi": 0.78,
+          "lsd_db": 5.193,
+          "si_sdr_db": 1.57,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "but let us turn more particularly to the history of the church itself.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.352,
+          "pesq": 1.629,
+          "stoi": 0.884,
+          "lsd_db": 3.454,
+          "si_sdr_db": 1.91,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "but let us take more particularly to the history of the church itself.",
+          "wer": 0.0769,
+          "cer": 0.0526,
+          "utmos": 3.302,
+          "pesq": 1.553,
+          "stoi": 0.873,
+          "lsd_db": 3.48,
+          "si_sdr_db": 1.78,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "but let us choose more particularly to the history of the Jewish itself.",
+          "wer": 0.1538,
+          "cer": 0.193,
+          "utmos": 3.059,
+          "pesq": 1.309,
+          "stoi": 0.804,
+          "lsd_db": 5.321,
+          "si_sdr_db": 2.1,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "extreme/clip_04_4077_13754_000010_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "but let us just more particularly to the history of the jujutsu cell.",
+          "wer": 0.2308,
+          "cer": 0.2105,
+          "utmos": 3.278,
+          "pesq": 1.281,
+          "stoi": 0.79,
+          "lsd_db": 6.21,
+          "si_sdr_db": 2.29,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 5,
+      "clip_id": "5142_33396_000017_000001",
+      "folder_name": "clip_05_5142_33396_000017_000001",
+      "speaker_id": "5142",
+      "regime": "extreme",
+      "duration_s": 1.52,
+      "num_samples": 24320,
+      "realized_missing_pct": 31.39,
+      "num_gaps": 2,
+      "gap_spans_ms": [
+        [
+          160.9,
+          310.9
+        ],
+        [
+          902.8,
+          1229.9
+        ]
+      ],
+      "oracle_text": "After a while my men said:",
+      "shuffled_text": "\"I got in about ten minutes ago.",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "After a while, my name is dead.",
+      "tracks": {
+        "01_clean": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/01_clean.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.392,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/02_degraded.wav",
+          "asr_hypothesis": "After a while, my name is dead.",
+          "wer": 0.5,
+          "cer": 0.3,
+          "utmos": 2.8,
+          "pesq": 1.192,
+          "stoi": 0.713,
+          "lsd_db": 16.527,
+          "si_sdr_db": 7.85,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/03_wave_unet_null.wav",
+          "asr_hypothesis": "After a while, mine is dead.",
+          "wer": 0.5,
+          "cer": 0.3,
+          "utmos": 3.167,
+          "pesq": 1.364,
+          "stoi": 0.755,
+          "lsd_db": 8.414,
+          "si_sdr_db": 8.15,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/04_method_a_audio_only.wav",
+          "asr_hypothesis": "After a while, my name is Ted.",
+          "wer": 0.5,
+          "cer": 0.25,
+          "utmos": 3.486,
+          "pesq": 1.503,
+          "stoi": 0.798,
+          "lsd_db": 5.924,
+          "si_sdr_db": 3.14,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "After a while, my new method.",
+          "wer": 0.3333,
+          "cer": 0.35,
+          "utmos": 3.228,
+          "pesq": 1.476,
+          "stoi": 0.78,
+          "lsd_db": 6.234,
+          "si_sdr_db": 2.39,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "After a while, my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.433,
+          "pesq": 1.528,
+          "stoi": 0.813,
+          "lsd_db": 5.722,
+          "si_sdr_db": 3.24,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "After a while, my name is dead.",
+          "wer": 0.5,
+          "cer": 0.3,
+          "utmos": 3.313,
+          "pesq": 1.411,
+          "stoi": 0.787,
+          "lsd_db": 5.901,
+          "si_sdr_db": 2.92,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/08_method_a_full_null.wav",
+          "asr_hypothesis": "After a while, my name is said.",
+          "wer": 0.3333,
+          "cer": 0.2,
+          "utmos": 3.145,
+          "pesq": 1.47,
+          "stoi": 0.789,
+          "lsd_db": 6.083,
+          "si_sdr_db": 3.36,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "After a while, my name is said.",
+          "wer": 0.3333,
+          "cer": 0.2,
+          "utmos": 2.925,
+          "pesq": 1.38,
+          "stoi": 0.781,
+          "lsd_db": 6.117,
+          "si_sdr_db": 2.88,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "After a while my men said.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 4.048,
+          "pesq": 1.396,
+          "stoi": 0.872,
+          "lsd_db": 5.259,
+          "si_sdr_db": 5.29,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "After a while, my name is dead.",
+          "wer": 0.5,
+          "cer": 0.3,
+          "utmos": 3.609,
+          "pesq": 1.37,
+          "stoi": 0.862,
+          "lsd_db": 5.764,
+          "si_sdr_db": 6.22,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "I'm Trollile, my mshathad.",
+          "wer": 0.8333,
+          "cer": 0.65,
+          "utmos": 3.7,
+          "pesq": 1.221,
+          "stoi": 0.693,
+          "lsd_db": 6.984,
+          "si_sdr_db": 5.11,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "extreme/clip_05_5142_33396_000017_000001/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "Act for a while, my minutes are good.",
+          "wer": 0.8333,
+          "cer": 0.6,
+          "utmos": 3.378,
+          "pesq": 1.361,
+          "stoi": 0.835,
+          "lsd_db": 6.349,
+          "si_sdr_db": 5.85,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 6,
+      "clip_id": "4446_2275_000005_000000",
+      "folder_name": "clip_06_4446_2275_000005_000000",
+      "speaker_id": "4446",
+      "regime": "extreme",
+      "duration_s": 1.6,
+      "num_samples": 25600,
+      "realized_missing_pct": 28.7,
+      "num_gaps": 2,
+      "gap_spans_ms": [
+        [
+          611.2,
+          920.4
+        ],
+        [
+          1060.8,
+          1210.8
+        ]
+      ],
+      "oracle_text": "\"I got in about ten minutes ago.",
+      "shuffled_text": "It indicates his sorrow and his displeasure.",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "I got in about a minute ago.",
+      "tracks": {
+        "01_clean": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/01_clean.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 4.249,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/02_degraded.wav",
+          "asr_hypothesis": "I got in about a minute ago.",
+          "wer": 0.2857,
+          "cer": 0.1667,
+          "utmos": 3.071,
+          "pesq": 1.174,
+          "stoi": 0.678,
+          "lsd_db": 15.425,
+          "si_sdr_db": 7.01,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "I got in about a minute ago.",
+          "wer": 0.2857,
+          "cer": 0.1667,
+          "utmos": 2.747,
+          "pesq": 1.208,
+          "stoi": 0.697,
+          "lsd_db": 8.253,
+          "si_sdr_db": 7.15,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "I got in about zero and a throw.",
+          "wer": 0.5714,
+          "cer": 0.4583,
+          "utmos": 2.292,
+          "pesq": 1.257,
+          "stoi": 0.683,
+          "lsd_db": 5.691,
+          "si_sdr_db": 2.26,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "I got in about there on a show.",
+          "wer": 0.5714,
+          "cer": 0.4167,
+          "utmos": 2.637,
+          "pesq": 1.262,
+          "stoi": 0.713,
+          "lsd_db": 5.767,
+          "si_sdr_db": 2.46,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 2.208,
+          "pesq": 1.302,
+          "stoi": 0.748,
+          "lsd_db": 4.734,
+          "si_sdr_db": 2.37,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "I got in about a minute, I'll go.",
+          "wer": 0.5714,
+          "cer": 0.2917,
+          "utmos": 2.074,
+          "pesq": 1.192,
+          "stoi": 0.72,
+          "lsd_db": 6.216,
+          "si_sdr_db": 2.19,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "I got in about 2 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 2.637,
+          "pesq": 1.28,
+          "stoi": 0.691,
+          "lsd_db": 6.136,
+          "si_sdr_db": 2.38,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "I got in about seven weeks ago.",
+          "wer": 0.2857,
+          "cer": 0.2917,
+          "utmos": 2.664,
+          "pesq": 1.226,
+          "stoi": 0.652,
+          "lsd_db": 5.988,
+          "si_sdr_db": 2.43,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "I got in about 10 minutes ago.",
+          "wer": 0.1429,
+          "cer": 0.125,
+          "utmos": 3.234,
+          "pesq": 1.633,
+          "stoi": 0.879,
+          "lsd_db": 4.271,
+          "si_sdr_db": 4.93,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "I got in about a minute ago.",
+          "wer": 0.2857,
+          "cer": 0.1667,
+          "utmos": 3.146,
+          "pesq": 1.388,
+          "stoi": 0.792,
+          "lsd_db": 6.166,
+          "si_sdr_db": 4.15,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "I got in about a little bit anotico.",
+          "wer": 0.5714,
+          "cer": 0.5833,
+          "utmos": 2.31,
+          "pesq": 1.342,
+          "stoi": 0.742,
+          "lsd_db": 6.1,
+          "si_sdr_db": 5.03,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "extreme/clip_06_4446_2275_000005_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "I got in about this time or two ago.",
+          "wer": 0.5714,
+          "cer": 0.4167,
+          "utmos": 2.645,
+          "pesq": 1.337,
+          "stoi": 0.767,
+          "lsd_db": 5.479,
+          "si_sdr_db": 4.43,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 7,
+      "clip_id": "2830_3980_000091_000005",
+      "folder_name": "clip_07_2830_3980_000091_000005",
+      "speaker_id": "2830",
+      "regime": "extreme",
+      "duration_s": 2.64,
+      "num_samples": 42240,
+      "realized_missing_pct": 35.4,
+      "num_gaps": 4,
+      "gap_spans_ms": [
+        [
+          429.1,
+          579.1
+        ],
+        [
+          719.4,
+          1012.1
+        ],
+        [
+          1930.0,
+          2264.2
+        ],
+        [
+          2371.9,
+          2529.7
+        ]
+      ],
+      "oracle_text": "It indicates his sorrow and his displeasure.",
+      "shuffled_text": "'Now, here's a thing worth your looking at!",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "it indicates sorrow and his blood.",
+      "tracks": {
+        "01_clean": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/01_clean.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.917,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/02_degraded.wav",
+          "asr_hypothesis": "it indicates sorrow and his blood.",
+          "wer": 0.2857,
+          "cer": 0.3514,
+          "utmos": 2.796,
+          "pesq": 1.11,
+          "stoi": 0.696,
+          "lsd_db": 19.992,
+          "si_sdr_db": 7.87,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/03_wave_unet_null.wav",
+          "asr_hypothesis": "It indicates Laro and his partner.",
+          "wer": 0.4286,
+          "cer": 0.4324,
+          "utmos": 2.74,
+          "pesq": 1.164,
+          "stoi": 0.741,
+          "lsd_db": 11.794,
+          "si_sdr_db": 8.37,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/04_method_a_audio_only.wav",
+          "asr_hypothesis": "It indicates that borrow and his tip to occur.",
+          "wer": 0.7143,
+          "cer": 0.3243,
+          "utmos": 2.154,
+          "pesq": 1.18,
+          "stoi": 0.726,
+          "lsd_db": 8.115,
+          "si_sdr_db": 2.98,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "It indicates Settaro and his developer.",
+          "wer": 0.4286,
+          "cer": 0.4054,
+          "utmos": 2.643,
+          "pesq": 1.178,
+          "stoi": 0.734,
+          "lsd_db": 7.551,
+          "si_sdr_db": 2.8,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "It indicates a sorrow and his splitter.",
+          "wer": 0.2857,
+          "cer": 0.2703,
+          "utmos": 3.106,
+          "pesq": 1.257,
+          "stoi": 0.761,
+          "lsd_db": 5.376,
+          "si_sdr_db": 2.8,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "It indicates sorrow and his blucker.",
+          "wer": 0.2857,
+          "cer": 0.3243,
+          "utmos": 2.907,
+          "pesq": 1.201,
+          "stoi": 0.726,
+          "lsd_db": 7.15,
+          "si_sdr_db": 2.87,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/08_method_a_full_null.wav",
+          "asr_hypothesis": "It indicates that borrow and his explorer.",
+          "wer": 0.4286,
+          "cer": 0.3243,
+          "utmos": 2.904,
+          "pesq": 1.181,
+          "stoi": 0.739,
+          "lsd_db": 7.67,
+          "si_sdr_db": 2.71,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "It indicates it's a LARO and his own letter.",
+          "wer": 0.7143,
+          "cer": 0.4054,
+          "utmos": 2.389,
+          "pesq": 1.17,
+          "stoi": 0.689,
+          "lsd_db": 10.163,
+          "si_sdr_db": 2.76,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "It indicates his sorrow and his displeasure.",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 3.341,
+          "pesq": 1.363,
+          "stoi": 0.863,
+          "lsd_db": 5.284,
+          "si_sdr_db": 5.08,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "It indicates sorrow and his blood.",
+          "wer": 0.2857,
+          "cer": 0.3514,
+          "utmos": 2.98,
+          "pesq": 1.253,
+          "stoi": 0.781,
+          "lsd_db": 6.991,
+          "si_sdr_db": 4.98,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "It indicates sorrow and his zeffle.",
+          "wer": 0.2857,
+          "cer": 0.3243,
+          "utmos": 2.892,
+          "pesq": 1.217,
+          "stoi": 0.797,
+          "lsd_db": 6.708,
+          "si_sdr_db": 4.95,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "extreme/clip_07_2830_3980_000091_000005/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "It indicates a sorrow and his zipline.",
+          "wer": 0.2857,
+          "cer": 0.2703,
+          "utmos": 2.914,
+          "pesq": 1.236,
+          "stoi": 0.797,
+          "lsd_db": 5.978,
+          "si_sdr_db": 5.32,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 8,
+      "clip_id": "5683_32865_000016_000000",
+      "folder_name": "clip_08_5683_32865_000016_000000",
+      "speaker_id": "5683",
+      "regime": "extreme",
+      "duration_s": 3.24,
+      "num_samples": 51840,
+      "realized_missing_pct": 32.81,
+      "num_gaps": 5,
+      "gap_spans_ms": [
+        [
+          7.8,
+          157.8
+        ],
+        [
+          464.5,
+          717.1
+        ],
+        [
+          1033.6,
+          1258.0
+        ],
+        [
+          2693.3,
+          2874.0
+        ],
+        [
+          2895.6,
+          3150.9
+        ]
+      ],
+      "oracle_text": "'Now, here's a thing worth your looking at!",
+      "shuffled_text": "\"Am I to be patched, or what?\"",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "Now here's the thing worth your look.",
+      "tracks": {
+        "01_clean": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/01_clean.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 3.566,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/02_degraded.wav",
+          "asr_hypothesis": "Now here's the thing worth your look.",
+          "wer": 0.5,
+          "cer": 0.2647,
+          "utmos": 2.447,
+          "pesq": 1.279,
+          "stoi": 0.767,
+          "lsd_db": 16.644,
+          "si_sdr_db": 9.21,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/03_wave_unet_null.wav",
+          "asr_hypothesis": "Now here's the thing worth your look.",
+          "wer": 0.5,
+          "cer": 0.2647,
+          "utmos": 2.296,
+          "pesq": 1.431,
+          "stoi": 0.783,
+          "lsd_db": 9.353,
+          "si_sdr_db": 9.39,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/04_method_a_audio_only.wav",
+          "asr_hypothesis": "Now he prefers staying worth your look at one.",
+          "wer": 0.75,
+          "cer": 0.3824,
+          "utmos": 1.848,
+          "pesq": 1.196,
+          "stoi": 0.742,
+          "lsd_db": 6.221,
+          "si_sdr_db": 2.86,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "Now he hears a sting worth your look.",
+          "wer": 0.75,
+          "cer": 0.3235,
+          "utmos": 2.071,
+          "pesq": 1.187,
+          "stoi": 0.748,
+          "lsd_db": 6.325,
+          "si_sdr_db": 2.79,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "Now here's the thing worth your looking at.",
+          "wer": 0.25,
+          "cer": 0.1176,
+          "utmos": 1.808,
+          "pesq": 1.253,
+          "stoi": 0.778,
+          "lsd_db": 5.957,
+          "si_sdr_db": 3.07,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "Now here's the thing worth your look.",
+          "wer": 0.5,
+          "cer": 0.2647,
+          "utmos": 1.666,
+          "pesq": 1.215,
+          "stoi": 0.742,
+          "lsd_db": 6.11,
+          "si_sdr_db": 3.07,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/08_method_a_full_null.wav",
+          "asr_hypothesis": "Now he goes here staying worth your look less.",
+          "wer": 0.875,
+          "cer": 0.4706,
+          "utmos": 1.932,
+          "pesq": 1.194,
+          "stoi": 0.752,
+          "lsd_db": 6.162,
+          "si_sdr_db": 2.88,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "And how he appears, you thing worth your look.",
+          "wer": 0.875,
+          "cer": 0.4706,
+          "utmos": 1.711,
+          "pesq": 1.206,
+          "stoi": 0.737,
+          "lsd_db": 6.168,
+          "si_sdr_db": 3.06,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "Now here's a thing worth your looking at.",
+          "wer": 0.125,
+          "cer": 0.0294,
+          "utmos": 2.823,
+          "pesq": 1.96,
+          "stoi": 0.861,
+          "lsd_db": 4.912,
+          "si_sdr_db": 7.58,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "Now here's the thing worth your look eh.",
+          "wer": 0.5,
+          "cer": 0.2647,
+          "utmos": 2.705,
+          "pesq": 1.468,
+          "stoi": 0.766,
+          "lsd_db": 5.598,
+          "si_sdr_db": 7.47,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "Now here's the thing worth your look again.",
+          "wer": 0.5,
+          "cer": 0.2353,
+          "utmos": 2.273,
+          "pesq": 1.493,
+          "stoi": 0.832,
+          "lsd_db": 5.269,
+          "si_sdr_db": 7.49,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "extreme/clip_08_5683_32865_000016_000000/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "And how he gears have been worth your look at death.",
+          "wer": 1.0,
+          "cer": 0.5294,
+          "utmos": 2.659,
+          "pesq": 1.439,
+          "stoi": 0.813,
+          "lsd_db": 5.555,
+          "si_sdr_db": 7.48,
+          "obs_max_err": 0.0
+        }
+      }
+    },
+    {
+      "clip_index": 9,
+      "clip_id": "8555_284449_000047_000001",
+      "folder_name": "clip_09_8555_284449_000047_000001",
+      "speaker_id": "8555",
+      "regime": "extreme",
+      "duration_s": 1.88,
+      "num_samples": 30080,
+      "realized_missing_pct": 29.03,
+      "num_gaps": 2,
+      "gap_spans_ms": [
+        [
+          19.2,
+          261.3
+        ],
+        [
+          1259.0,
+          1562.6
+        ]
+      ],
+      "oracle_text": "\"Am I to be patched, or what?\"",
+      "shuffled_text": "Is she not afraid that I will thwart her inclinations?\"",
+      "from_kaggle_10_archive": false,
+      "noisy_asr_text": "I'd be patched or what?",
+      "tracks": {
+        "01_clean": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/01_clean.wav",
+          "asr_hypothesis": "I'm ready to be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.35,
+          "utmos": 3.51,
+          "pesq": null,
+          "stoi": null,
+          "lsd_db": 0.0,
+          "si_sdr_db": null,
+          "obs_max_err": 0.0
+        },
+        "02_degraded": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/02_degraded.wav",
+          "asr_hypothesis": "I'd be patched or what?",
+          "wer": 0.4286,
+          "cer": 0.2,
+          "utmos": 3.201,
+          "pesq": 1.195,
+          "stoi": 0.731,
+          "lsd_db": 14.006,
+          "si_sdr_db": 0.77,
+          "obs_max_err": 0.0
+        },
+        "03_wave_unet_null": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/03_wave_unet_null.wav",
+          "asr_hypothesis": "Might be patched, or... but...",
+          "wer": 0.5714,
+          "cer": 0.35,
+          "utmos": 3.007,
+          "pesq": 1.33,
+          "stoi": 0.764,
+          "lsd_db": 6.991,
+          "si_sdr_db": 1.0,
+          "obs_max_err": 0.0
+        },
+        "04_method_a_audio_only": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/04_method_a_audio_only.wav",
+          "asr_hypothesis": "I'm going to be patched, but...",
+          "wer": 0.5714,
+          "cer": 0.55,
+          "utmos": 2.446,
+          "pesq": 1.343,
+          "stoi": 0.845,
+          "lsd_db": 4.909,
+          "si_sdr_db": -3.22,
+          "obs_max_err": 0.0
+        },
+        "05_method_a_text_naive_oracle": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/05_method_a_text_naive_oracle.wav",
+          "asr_hypothesis": "I'm going to be patched, or...",
+          "wer": 0.4286,
+          "cer": 0.5,
+          "utmos": 2.455,
+          "pesq": 1.296,
+          "stoi": 0.844,
+          "lsd_db": 5.066,
+          "si_sdr_db": -3.41,
+          "obs_max_err": 0.0
+        },
+        "06_method_a_full_oracle": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/06_method_a_full_oracle.wav",
+          "asr_hypothesis": "I'm about to be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.35,
+          "utmos": 2.071,
+          "pesq": 1.296,
+          "stoi": 0.836,
+          "lsd_db": 4.701,
+          "si_sdr_db": -4.43,
+          "obs_max_err": 0.0
+        },
+        "07_method_a_full_noisy_asr": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/07_method_a_full_noisy_asr.wav",
+          "asr_hypothesis": "I had to be patched or what?",
+          "wer": 0.2857,
+          "cer": 0.2,
+          "utmos": 2.352,
+          "pesq": 1.327,
+          "stoi": 0.824,
+          "lsd_db": 5.102,
+          "si_sdr_db": -4.11,
+          "obs_max_err": 0.0
+        },
+        "08_method_a_full_null": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/08_method_a_full_null.wav",
+          "asr_hypothesis": "I'm glad to be patched, but...",
+          "wer": 0.5714,
+          "cer": 0.55,
+          "utmos": 2.223,
+          "pesq": 1.321,
+          "stoi": 0.848,
+          "lsd_db": 4.918,
+          "si_sdr_db": -3.92,
+          "obs_max_err": 0.0
+        },
+        "09_method_a_full_shuffled": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/09_method_a_full_shuffled.wav",
+          "asr_hypothesis": "This guy had to be patched or what?",
+          "wer": 0.4286,
+          "cer": 0.45,
+          "utmos": 1.908,
+          "pesq": 1.286,
+          "stoi": 0.801,
+          "lsd_db": 5.796,
+          "si_sdr_db": -3.72,
+          "obs_max_err": 0.0
+        },
+        "10_method_b_f5tts_hybrid_oracle": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/10_method_b_f5tts_hybrid_oracle.wav",
+          "asr_hypothesis": "Am I to be patched or what?",
+          "wer": 0.0,
+          "cer": 0.0,
+          "utmos": 2.763,
+          "pesq": 1.371,
+          "stoi": 0.878,
+          "lsd_db": 5.178,
+          "si_sdr_db": -2.42,
+          "obs_max_err": 0.0
+        },
+        "11_method_b_f5tts_hybrid_noisy_asr": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/11_method_b_f5tts_hybrid_noisy_asr.wav",
+          "asr_hypothesis": "I'd be patched or what?",
+          "wer": 0.4286,
+          "cer": 0.2,
+          "utmos": 2.801,
+          "pesq": 1.351,
+          "stoi": 0.874,
+          "lsd_db": 5.545,
+          "si_sdr_db": -1.01,
+          "obs_max_err": 0.0
+        },
+        "12_method_b_f5tts_hybrid_null": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/12_method_b_f5tts_hybrid_null.wav",
+          "asr_hypothesis": "and I'd be patched through it.",
+          "wer": 0.7143,
+          "cer": 0.5,
+          "utmos": 2.491,
+          "pesq": 1.326,
+          "stoi": 0.838,
+          "lsd_db": 6.299,
+          "si_sdr_db": -1.82,
+          "obs_max_err": 0.0
+        },
+        "13_method_b_f5tts_hybrid_shuffled": {
+          "file": "extreme/clip_09_8555_284449_000047_000001/13_method_b_f5tts_hybrid_shuffled.wav",
+          "asr_hypothesis": "I'd be patched all through it.",
+          "wer": 0.8571,
+          "cer": 0.65,
+          "utmos": 2.517,
+          "pesq": 1.273,
+          "stoi": 0.847,
+          "lsd_db": 6.745,
+          "si_sdr_db": -1.75,
+          "obs_max_err": 0.0
+        }
+      }
+    }
+  ]
+}
