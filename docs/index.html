@@ -52,20 +52,20 @@
       </div>
       <div class="hero-metrics">
         <div class="hero-stat">
-          <strong>400 × 3</strong>
-          <span>Held-out <code>test.clean</code> clips across Mild, Medium &amp; Extreme regimes</span>
+          <strong>1,200 test cases</strong>
+          <span><code>400</code> unseen <code>test.clean</code> clips × <code>3</code> packet-loss severities (Mild, Medium, Extreme)</span>
         </div>
         <div class="hero-stat">
-          <strong>0 shared</strong>
-          <span>Speakers across train (1,127), val (40) &amp; test (38) splits</span>
+          <strong>0 speaker overlap</strong>
+          <span>Strictly disjoint speakers across train (1,127), validation (40) &amp; test (38)</span>
         </div>
         <div class="hero-stat">
-          <strong>18 / 18</strong>
-          <span>Nominal 95% paired Bootstrap CIs excluding zero (<code>oracle</code> vs. non-oracle)</span>
+          <strong>18 / 18 significant</strong>
+          <span>Correct text (<code>oracle</code>) beats <code>null</code>, <code>shuffled</code> &amp; <code>noisy_asr</code> across all 2 models × 3 regimes (95% Bootstrap CI)</span>
         </div>
         <div class="hero-stat">
-          <strong>0.00 max err</strong>
-          <span>Bit-exact observed-sample preservation verified across all restored clips</span>
+          <strong>100% untouched</strong>
+          <span>Observed speech samples are copied bit-exactly (<code>max err = 0.00</code>); only erased gaps are synthesized</span>
         </div>
       </div>
     </div>
@@ -368,7 +368,7 @@
           <div class="surface surface-pad">
             <div class="eyebrow">Within-Model Causal Effect · 5,000 Resamples</div>
             <h3>Paired WER Reduction: <code>comparison − oracle</code></h3>
-            <p class="chart-caption">Positive ΔWER means <code>oracle</code> beats the alternative. All <strong>18 / 18</strong> nominal 95% CIs exclude zero across Mild, Medium &amp; Extreme.</p>
+            <p class="chart-caption">Positive ΔWER means <code>oracle</code> beats the alternative. All <strong>18 / 18</strong> nominal 95% CIs (<code>2</code> models × <code>3</code> regimes × <code>3</code> non-oracle modes) exclude zero; the 9 main contrasts are plotted below.</p>
             <div class="ci-list" id="ci-within-list"></div>
           </div>
 
