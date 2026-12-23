@@ -655,9 +655,11 @@
     const c = currentCase();
     if (!c || !c.tracks[trackKey]) return;
 
-    const wasPlaying = !audioEl.paused;
-    const prevTime = preserveTime ? (audioEl.currentTime || 0) : 0;
-    const shouldPlay = autoplay || (preserveTime && wasPlaying);
+    const curDur = (audioEl.duration && isFinite(audioEl.duration)) ? audioEl.duration : (c.duration_s || 0);
+    const curTime = audioEl.currentTime || 0;
+    const isMidPlayback = !audioEl.paused && !audioEl.ended && curDur > 0 && curTime < curDur - 0.15;
+    const prevTime = (preserveTime && isMidPlayback) ? curTime : 0;
+    const shouldPlay = autoplay || (preserveTime && isMidPlayback);
 
     state.activeTrack = trackKey;
     const track = c.tracks[trackKey];
@@ -677,8 +679,8 @@
     const seekAndPlay = () => {
       if (seq !== loadSeq) return;
       if (prevTime > 0 && audioEl.duration && isFinite(audioEl.duration)) {
-        audioEl.currentTime = Math.min(prevTime, Math.max(0, audioEl.duration - 0.05));
-      } else if (!preserveTime) {
+        audioEl.currentTime = Math.min(prevTime, Math.max(0, audioEl.duration - 0.15));
+      } else {
         audioEl.currentTime = 0;
       }
       if (shouldPlay) {
@@ -1159,6 +1161,9 @@
 
     document.getElementById("master-play-btn").addEventListener("click", () => {
       if (audioEl.paused) {
+        if (audioEl.ended || (audioEl.duration && isFinite(audioEl.duration) && audioEl.currentTime >= audioEl.duration - 0.05)) {
+          audioEl.currentTime = 0;
+        }
         audioEl.play().catch(() => {});
       } else {
         audioEl.pause();
