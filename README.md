@@ -2,7 +2,7 @@
 
 Research project on offline **text-guided multimodal speech inpainting** at **16 kHz** on **LibriTTS-R** (strictly speaker-disjoint splits), designed to causally and reproducibly evaluate whether textual conditioning improves the reconstruction of missing temporal speech segments (*packet loss / burst erasure*) while preserving observed audio bit-exactly.
 
-> **Interactive Listening Studio (30 Cases · Mild / Medium / Extreme):** [giuxeppe.github.io/text-guided-speech-restoration](https://giuxeppe.github.io/text-guided-speech-restoration/) · **Final Technical Report (8-page PDF):** [`report/main.pdf`](report/main.pdf)
+> **Interactive Listening Studio (Mild / Medium / Extreme):** [giuxeppe.github.io/text-guided-speech-restoration](https://giuxeppe.github.io/text-guided-speech-restoration/) · **Final Technical Report (PDF):** [`report/main.pdf`](report/main.pdf)
 
 ---
 
