@@ -657,7 +657,7 @@
 
     const curDur = (audioEl.duration && isFinite(audioEl.duration)) ? audioEl.duration : (c.duration_s || 0);
     const curTime = audioEl.currentTime || 0;
-    const isMidPlayback = !audioEl.paused && !audioEl.ended && curDur > 0 && curTime < curDur - 0.15;
+    const isMidPlayback = !audioEl.paused && !audioEl.ended && curDur > 0 && curTime < curDur - 0.25;
     const prevTime = (preserveTime && isMidPlayback) ? curTime : 0;
     const shouldPlay = autoplay || (preserveTime && isMidPlayback);
 
@@ -669,31 +669,46 @@
     updateInspectorUI();
     updateActiveCellHighlights();
 
-    if (audioEl.dataset.currentUrl !== url) {
+    const sameUrl = audioEl.dataset.currentUrl === url;
+    if (!sameUrl) {
       audioEl.pause();
       audioEl.src = url;
       audioEl.dataset.currentUrl = url;
       audioEl.load();
     }
 
-    const seekAndPlay = () => {
+    const applySeek = () => {
       if (seq !== loadSeq) return;
       if (prevTime > 0 && audioEl.duration && isFinite(audioEl.duration)) {
-        audioEl.currentTime = Math.min(prevTime, Math.max(0, audioEl.duration - 0.15));
+        audioEl.currentTime = Math.min(prevTime, Math.max(0, audioEl.duration - 0.25));
       } else {
         audioEl.currentTime = 0;
-      }
-      if (shouldPlay) {
-        audioEl.play().catch(() => {});
       }
       drawCanvas();
       updateTransportReadout();
     };
 
-    if (audioEl.readyState >= 1) {
-      seekAndPlay();
+    if (sameUrl && audioEl.readyState >= 1) {
+      applySeek();
     } else {
-      audioEl.addEventListener("loadedmetadata", seekAndPlay, { once: true });
+      // Snap visual playhead immediately while new audio metadata loads
+      try { audioEl.currentTime = prevTime; } catch {}
+      drawCanvas();
+      updateTransportReadout();
+      audioEl.addEventListener("loadedmetadata", () => {
+        applySeek();
+        if (shouldPlay && audioEl.paused) {
+          audioEl.play().catch(() => {});
+        }
+      }, { once: true });
+    }
+
+    // Call play() synchronously inside the user click gesture so desktop/Safari autoplay policies never block it
+    if (shouldPlay) {
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
     }
 
     try {
