@@ -22,6 +22,9 @@
 3. Evaluates `Wave-U-Net 05b`, `Method A Audio-only`, `Method A Text Naive`, `Method A Full (CFG=1.5)`, and `Method B F5-TTS Hybrid` on `400` `test.clean` clips × 3 regimes (`1,200` observations/mode) across `oracle`, `noisy_asr`, `null`, and `shuffled`.
 4. Exports `final_test_master_table.csv`, nominal paired Bootstrap 95% CIs within-model (`18/18` `oracle` vs. non-oracle intervals excluding zero) and cross-model, plots, and `final_test_listening_samples.zip`.
 
+### 11 — Multi-Regime Demo Audio Export (`10` Clips × `3` Regimes)
+`kaggle_11_demo_audio_export.ipynb` is a fast inference-only companion notebook (~6–9 min on T4, exact same 4 Kaggle inputs as `kaggle_10`) that exports a full paired listening archive for the interactive demo website: **10 speaker-diverse held-out `test.clean` clips** (the 4 `kaggle_10` clips + 6 additional unseen speakers) across **all three regimes (`mild`, `medium`, `extreme` → 30 cases)** and all conditioning modes (`oracle`, `noisy_asr`, `null`, `shuffled`, plus optional `ablation_2` modality-collapse control), bundled with per-clip Whisper-base ASR hypotheses, gap spans in ms, and all 7 objective metrics in `demo_audio_10x3_regimes.zip`.
+
 ---
 
 ## Preliminary & Exploratory Phases (01–06c — Historical Archive)
