@@ -68,6 +68,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -76,8 +78,24 @@ body {
   color: var(--text-primary);
   background: var(--bg-page);
   line-height: 1.6;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+p a,
+li a {
+  overflow-wrap: anywhere;
+}
+
+.section {
+  scroll-margin-top: 68px;
 }
 
 img,
@@ -1668,6 +1686,59 @@ details.disclosure li {
   flex-wrap: wrap;
 }
 
+/* Helper styles for desktop select widths & responsive containers */
+.select-results-regime {
+  min-width: 210px;
+}
+
+.select-results-metric {
+  min-width: 190px;
+}
+
+.mobile-scroll-hint {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.mini-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent any grid/flex child from forcing horizontal page overflow */
+.surface,
+.studio-shell,
+.control-group,
+.transcript-stack,
+.clip-metrics-panel,
+.t-box,
+.model-card,
+.diag-card,
+.chart-panel,
+.table-scroll,
+.svg-chart-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.table-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.t-box-label {
+  flex-wrap: wrap;
+}
+
+.t-box-label span {
+  overflow-wrap: anywhere;
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
@@ -1678,12 +1749,9 @@ details.disclosure li {
 
   .models-grid,
   .diag-grid,
-  .two-col-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .two-col-grid,
   .inspector-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .model-sub {
@@ -1691,48 +1759,539 @@ details.disclosure li {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 768px) {
+  .wrap {
+    padding: 0 14px;
+  }
+
+  /* Compact zero-overflow topbar */
+  .topbar-inner {
+    min-height: 54px;
+    gap: 8px;
+    padding: 6px 0;
+  }
+
   .nav-links {
     display: none;
   }
 
+  .brand {
+    min-width: 0;
+    flex: 1;
+    font-size: 0.84rem;
+    gap: 7px;
+  }
+
+  .brand span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nav-actions {
+    flex-shrink: 0;
+    gap: 6px;
+  }
+
+  .nav-actions .btn-sm {
+    padding: 6px 9px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+  }
+
+  /* Hero section */
   .hero {
-    padding: 46px 0 42px;
+    padding: 36px 0 34px;
   }
 
-  .hero-metrics,
-  .ref-pair {
-    grid-template-columns: 1fr;
+  .hero h1 {
+    font-size: clamp(1.95rem, 8.2vw, 2.55rem);
+    margin-bottom: 12px;
   }
 
-  .clip-metrics-grid {
+  .hero-lead {
+    font-size: 0.96rem;
+    margin-bottom: 20px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    margin-bottom: 24px;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+    padding: 11px 14px;
+  }
+
+  .hero-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
+  .hero-stat {
+    padding: 13px 14px;
+  }
+
+  .hero-stat strong {
+    font-size: 1.2rem;
+  }
+
+  .hero-stat span {
+    font-size: 0.76rem;
+  }
+
+  /* Sections & cards */
+  .section {
+    padding: 38px 0;
+  }
+
+  .section-head {
+    margin-bottom: 18px;
+  }
+
+  .section-desc {
+    font-size: 0.92rem;
+  }
+
+  .surface-pad,
   .studio-controls,
   .visualizer-deck,
   .inspector-grid,
   .matrix-section,
-  .chart-panel {
-    padding: 16px;
+  .chart-panel,
+  .model-card,
+  .diag-card {
+    padding: 15px;
   }
 
-  .select-input {
+  /* Smooth touch-swipeable preset bar */
+  .preset-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+  }
+
+  .preset-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .preset-label,
+  .preset-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Studio controls stack cleanly at 100% width */
+  .studio-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .control-group {
+    width: 100%;
+  }
+
+  .clip-nav-row {
+    width: 100%;
+  }
+
+  .select-input,
+  .select-results-regime,
+  .select-results-metric {
+    min-width: 0;
+    width: 100%;
+    flex: 1;
+    font-size: 0.84rem;
+    padding: 9px 30px 9px 10px;
+  }
+
+  .icon-btn {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Full-width 3-column regime segmented control with stacked % */
+  #studio-regime-switch {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  #studio-regime-switch .seg-btn {
+    padding: 8px 4px;
+    font-size: 0.8rem;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.2;
+  }
+
+  #studio-regime-switch .seg-btn small {
+    display: block;
+    margin-left: 0;
+    margin-top: 2px;
+    font-size: 0.7rem;
+  }
+
+  /* Visualizer deck */
+  .vis-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .vis-track-name {
+    font-size: 0.96rem;
+  }
+
+  .vis-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .vis-mode-btn {
+    text-align: center;
+    padding: 7px 8px;
+    font-size: 0.76rem;
+  }
+
+  #audio-canvas {
+    height: 136px;
+  }
+
+  .canvas-status {
+    font-size: 0.65rem;
+    left: 8px;
+    right: 8px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .transport-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .transport-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .play-master {
+    flex: 1;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+  }
+
+  .gap-chips {
+    width: 100%;
+    gap: 5px;
+  }
+
+  .gap-chip {
+    font-size: 0.69rem;
+    padding: 5px 8px;
+  }
+
+  /* Touch-swipeable Instant A/B strip */
+  .ab-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .ab-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ab-label,
+  .ab-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Inspector & metrics */
+  .t-box-text {
+    font-size: 0.9rem;
+  }
+
+  .clip-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .m-tile {
+    padding: 8px 10px;
+  }
+
+  .m-tile-val {
+    font-size: 0.95rem;
+  }
+
+  .ref-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .ref-card-title {
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.84rem;
+  }
+
+  /* Transform 4x5 Listening Matrix into clean native stacked cards on mobile! */
+  .matrix-section .table-scroll {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .matrix-table,
+  .matrix-table tbody,
+  .matrix-table tr,
+  .matrix-table th,
+  .matrix-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .matrix-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .matrix-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .matrix-table tbody tr {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--bg-surface);
+  }
+
+  .matrix-table th.matrix-row-head {
+    width: 100%;
+    padding: 11px 13px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle);
+  }
+
+  .matrix-table td.cell-empty {
+    display: none;
+  }
+
+  .matrix-table td {
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .matrix-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .matrix-table td::before {
+    content: attr(data-model);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .track-cell-hyp {
+    -webkit-line-clamp: 3;
+    font-size: 0.79rem;
+  }
+
+  /* Section 3 Quantitative Controls & Charts */
+  .results-toolbar,
+  .results-toolbar-left,
+  .table-controls {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+
+  #chart-view-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  #chart-view-switch .seg-btn {
+    padding: 8px 6px;
+    font-size: 0.78rem;
+    text-align: center;
+    white-space: normal;
+  }
+
+  #table-filter-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  #table-filter-switch .seg-btn {
+    padding: 7px 6px;
+    font-size: 0.76rem;
+    text-align: center;
+    white-space: normal;
+  }
+
+  /* 2-line full-width Bar Chart rows — ZERO clipped labels! */
+  .bar-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name val"
+      "track track";
+    gap: 4px 10px;
+    font-size: 0.8rem;
+    padding-bottom: 4px;
+  }
+
+  .bar-name {
+    grid-area: name;
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .bar-val {
+    grid-area: val;
+    font-size: 0.8rem;
+  }
+
+  .bar-track {
+    grid-area: track;
+    height: 13px;
+  }
+
+  /* Native compact SVG curve chart fits 100% on phone width */
+  .svg-chart-wrap svg {
     min-width: 0;
     width: 100%;
   }
 
-  .bar-row {
-    grid-template-columns: 145px minmax(0, 1fr) 60px;
-    font-size: 0.78rem;
-  }
-
+  /* 2-line full-width Bootstrap CI forest plots */
   .ci-row {
-    grid-template-columns: 132px minmax(0, 1fr) 104px;
-    font-size: 0.74rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "label num"
+      "track track";
+    gap: 4px 8px;
+    font-size: 0.78rem;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border);
   }
 
-  .wrap {
-    padding: 0 16px;
+  .ci-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .ci-label {
+    grid-area: label;
+  }
+
+  .ci-num {
+    grid-area: num;
+    font-size: 0.73rem;
+  }
+
+  .ci-track {
+    grid-area: track;
+    height: 16px;
+  }
+
+  /* Master Data Table mobile scroll cue + sticky System column */
+  .mobile-scroll-hint {
+    display: block;
+  }
+
+  .data-table {
+    font-size: 0.78rem;
+    min-width: 780px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 9px;
+  }
+
+  .data-table thead th:first-child,
+  .data-table tbody th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    max-width: 156px;
+    white-space: normal;
+    line-height: 1.25;
+    box-shadow: 2px 0 6px -2px hsla(218, 38%, 11%, 0.12);
+  }
+
+  .data-table thead th:first-child {
+    background: var(--bg-subtle);
+  }
+
+  .data-table tbody th:first-child {
+    background: var(--bg-surface);
+  }
+
+  /* Diagnostics & Footer */
+  .diag-kpi-row {
+    gap: 8px;
+  }
+
+  .diag-kpi strong {
+    font-size: 0.94rem;
+  }
+
+  .footer-grid {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .footer-links {
+    gap: 12px 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav-actions .btn-sm {
+    padding: 5px 7px;
+    font-size: 0.7rem;
   }
 }

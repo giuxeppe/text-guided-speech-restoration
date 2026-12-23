@@ -858,6 +858,14 @@
     const restoredKeys = Object.keys(c.tracks).filter((k) => k !== "01_clean" && k !== "02_degraded");
     const bestWer = Math.min(...restoredKeys.map((k) => c.tracks[k].wer ?? 99));
 
+    const MATRIX_COL_LABELS = [
+      "Wave-U-Net 05b · Baseline",
+      "Method A · Audio-Only (8.6M)",
+      "Method A · Text Naive (Collapse)",
+      "Method A · Full (14.0M · CTC+CFG)",
+      "Method B · F5-TTS Hybrid (337M)",
+    ];
+
     MATRIX_ROWS.forEach((row) => {
       const trEl = document.createElement("tr");
       const th = document.createElement("th");
@@ -866,8 +874,9 @@
       th.innerHTML = `<strong>${row.title}</strong><small>${row.sub}</small>`;
       trEl.appendChild(th);
 
-      row.cols.forEach((trackKey) => {
+      row.cols.forEach((trackKey, colIdx) => {
         const td = document.createElement("td");
+        td.dataset.model = MATRIX_COL_LABELS[colIdx] || "";
         if (!trackKey || !c.tracks[trackKey]) {
           td.className = "cell-empty";
           td.textContent = "—";
@@ -966,7 +975,7 @@
       return;
     }
 
-    // Cross-Regime Degradation Curve SVG
+    // Cross-Regime Degradation Curve SVG (adapts cleanly for mobile viewports!)
     regimeWrap.style.display = "none";
     document.getElementById("results-chart-title").textContent =
       `Cross-Regime Trajectory: ${mInfo.label}`;
@@ -995,14 +1004,14 @@
     const yMin = yMinRaw - yPad;
     const yMax = yMaxRaw + yPad;
 
-    const W = 820;
-    const H = 310;
-    const padL = 62;
-    const padR = 200;
-    const padT = 22;
-    const padB = 42;
+    const isCompact = window.innerWidth <= 680;
+    const W = isCompact ? 380 : 820;
+    const padL = isCompact ? 44 : 62;
+    const padR = isCompact ? 28 : 200;
+    const padT = 18;
+    const plotH = isCompact ? 210 : 246;
+    const H = isCompact ? padT + plotH + 40 + 96 : padT + plotH + 42;
     const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
     const xs = [padL, padL + plotW / 2, padL + plotW];
     const yPos = (v) => padT + plotH * (1 - (v - yMin) / Math.max(1e-6, yMax - yMin));
 
@@ -1011,12 +1020,12 @@
       const val = yMin + (k / 4) * (yMax - yMin);
       const y = yPos(val);
       gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + plotW}" y2="${y.toFixed(1)}" stroke="#dce4ef" stroke-width="1"/>`;
-      gridSvg += `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#5b6e84" font-size="11" font-family="JetBrains Mono, monospace">${val.toFixed(mInfo.digits === 4 ? 2 : 2)}</text>`;
+      gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#5b6e84" font-size="${isCompact ? 10 : 11}" font-family="JetBrains Mono, monospace">${val.toFixed(2)}</text>`;
     }
 
-    const xLabels = ["Mild (5–8%)", "Medium (12–16%)", "Extreme (22–32%+)"];
+    const xLabels = isCompact ? ["Mild", "Medium", "Extreme"] : ["Mild (5–8%)", "Medium (12–16%)", "Extreme (22–32%+)"];
     xLabels.forEach((lbl, idx) => {
-      gridSvg += `<text x="${xs[idx]}" y="${H - 12}" text-anchor="middle" fill="#35465c" font-size="12" font-weight="600" font-family="Inter, sans-serif">${lbl}</text>`;
+      gridSvg += `<text x="${xs[idx]}" y="${padT + plotH + 24}" text-anchor="middle" fill="#35465c" font-size="${isCompact ? 11 : 12}" font-weight="600" font-family="Inter, sans-serif">${lbl}</text>`;
     });
 
     let pathsSvg = "";
@@ -1031,10 +1040,19 @@
         pathsSvg += `<circle cx="${xs[i].toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="${s.id.includes("oracle") ? 4.5 : 3.5}" fill="${s.color}" stroke="#fff" stroke-width="1.5"><title>${s.label} (${xLabels[i]}): ${v.toFixed(mInfo.digits)}</title></circle>`;
       });
 
-      const ly = padT + 14 + idx * 28;
-      const lx = padL + plotW + 18;
-      legendSvg += `<line x1="${lx}" y1="${ly}" x2="${lx + 20}" y2="${ly}" stroke="${s.color}" stroke-width="${strokeW}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>`;
-      legendSvg += `<text x="${lx + 27}" y="${ly + 4}" fill="#1d2d44" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">${s.label}</text>`;
+      if (isCompact) {
+        const col = idx % 2;
+        const rIdx = Math.floor(idx / 2);
+        const lx = 10 + col * 188;
+        const ly = padT + plotH + 48 + rIdx * 22;
+        legendSvg += `<line x1="${lx}" y1="${ly}" x2="${lx + 16}" y2="${ly}" stroke="${s.color}" stroke-width="${strokeW}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>`;
+        legendSvg += `<text x="${lx + 21}" y="${ly + 3.5}" fill="#1d2d44" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">${s.label}</text>`;
+      } else {
+        const ly = padT + 14 + idx * 28;
+        const lx = padL + plotW + 18;
+        legendSvg += `<line x1="${lx}" y1="${ly}" x2="${lx + 20}" y2="${ly}" stroke="${s.color}" stroke-width="${strokeW}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>`;
+        legendSvg += `<text x="${lx + 27}" y="${ly + 4}" fill="#1d2d44" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">${s.label}</text>`;
+      }
     });
 
     body.innerHTML = `
@@ -1258,7 +1276,14 @@
     });
 
     // Responsive redraw
-    window.addEventListener("resize", drawCanvas);
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      drawCanvas();
+      if (state.chartView === "curves") {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderResultsChart, 120);
+      }
+    });
   }
 
   function setStudioRegime(regime) {

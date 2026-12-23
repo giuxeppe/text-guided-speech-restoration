@@ -320,7 +320,7 @@
 
             <div class="control-group" id="regime-select-wrap">
               <label for="results-regime-select">Loss Regime</label>
-              <select id="results-regime-select" class="select-input" style="min-width:210px;">
+              <select id="results-regime-select" class="select-input select-results-regime">
                 <option value="mild">Mild · 5–8% nominal loss</option>
                 <option value="medium">Medium · 12–16% nominal loss</option>
                 <option value="extreme" selected>Extreme · 22–32% nominal loss</option>
@@ -329,7 +329,7 @@
 
             <div class="control-group">
               <label for="results-metric-select">Metric</label>
-              <select id="results-metric-select" class="select-input" style="min-width:190px;">
+              <select id="results-metric-select" class="select-input select-results-metric">
                 <option value="wer" selected>WER ↓ (Intelligibility)</option>
                 <option value="cer">CER ↓ (Character Error)</option>
                 <option value="utmos">UTMOS ↑ (Naturalness)</option>
@@ -393,6 +393,7 @@
             </div>
           </div>
 
+          <div class="mobile-scroll-hint" aria-hidden="true">← Swipe table horizontally to view all metrics →</div>
           <div class="table-scroll">
             <table class="data-table" aria-label="Complete frozen test.clean master evaluation table">
               <thead>
@@ -436,16 +437,18 @@
             <p class="chart-caption">
               <code>Vocos 24 kHz</code> suffered 18/100 dead Mel bands (8–12 kHz) on 16 kHz speech (UTMOS ceiling <code>2.524</code>). Switching to native 16 kHz HiFi-GAN and cropping SpeechBrain's <code>5 × 256 = 1,280</code> sample (80 ms) inference padding unlocked <code>+1.50</code> UTMOS and fixed the STOI lag.
             </p>
-            <table class="mini-table">
-              <thead>
-                <tr><th>Vocoder</th><th>UTMOS ↑</th><th>PESQ ↑</th><th>STOI ↑</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Vocos 24 kHz</td><td>2.524</td><td>2.327</td><td>0.936</td></tr>
-                <tr><td>HiFi-GAN (pre-fix)</td><td>4.024</td><td>2.890</td><td>0.177</td></tr>
-                <tr class="selected-row"><td>HiFi-GAN (post-fix)</td><td>4.023</td><td>3.030</td><td>0.895</td></tr>
-              </tbody>
-            </table>
+            <div class="mini-table-scroll">
+              <table class="mini-table">
+                <thead>
+                  <tr><th>Vocoder</th><th>UTMOS ↑</th><th>PESQ ↑</th><th>STOI ↑</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Vocos 24 kHz</td><td>2.524</td><td>2.327</td><td>0.936</td></tr>
+                  <tr><td>HiFi-GAN (pre-fix)</td><td>4.024</td><td>2.890</td><td>0.177</td></tr>
+                  <tr class="selected-row"><td>HiFi-GAN (post-fix)</td><td>4.023</td><td>3.030</td><td>0.895</td></tr>
+                </tbody>
+              </table>
+            </div>
             <div class="diag-kpi-row">
               <div class="diag-kpi accent"><span>UTMOS Gain vs. Vocos</span><strong>+1.50</strong></div>
               <div class="diag-kpi"><span>FFT 16→24→16 Err</span><strong>3.3e-7</strong></div>
@@ -475,16 +478,18 @@
             <p class="chart-caption">
               Swept on validation <code>extreme</code> before freezing for test. <code>w = 1.5</code> achieved the best score on <strong>4 of 5 metrics</strong> (UTMOS, LSD, PESQ, STOI) while cutting WER by <code>−3.80 pp</code> vs. unguided conditional sampling (<code>w = 1.0</code>).
             </p>
-            <table class="mini-table">
-              <thead>
-                <tr><th>CFG w</th><th>WER ↓</th><th>UTMOS ↑</th><th>LSD ↓</th><th>STOI ↑</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>1.0 (v_cond)</td><td>0.3506</td><td>2.578</td><td>5.662</td><td>0.778</td></tr>
-                <tr class="selected-row"><td>1.5 (frozen)</td><td>0.3126</td><td>2.584</td><td>5.638</td><td>0.780</td></tr>
-                <tr><td>2.0</td><td>0.2900</td><td>2.578</td><td>5.673</td><td>0.778</td></tr>
-              </tbody>
-            </table>
+            <div class="mini-table-scroll">
+              <table class="mini-table">
+                <thead>
+                  <tr><th>CFG w</th><th>WER ↓</th><th>UTMOS ↑</th><th>LSD ↓</th><th>STOI ↑</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1.0 (v_cond)</td><td>0.3506</td><td>2.578</td><td>5.662</td><td>0.778</td></tr>
+                  <tr class="selected-row"><td>1.5 (frozen)</td><td>0.3126</td><td>2.584</td><td>5.638</td><td>0.780</td></tr>
+                  <tr><td>2.0</td><td>0.2900</td><td>2.578</td><td>5.673</td><td>0.778</td></tr>
+                </tbody>
+              </table>
+            </div>
             <div class="diag-kpi-row">
               <div class="diag-kpi accent"><span>Frozen Test Choice</span><strong>CFG = 1.5</strong></div>
               <div class="diag-kpi"><span>Peak Training VRAM</span><strong>1.48 GiB</strong></div>
