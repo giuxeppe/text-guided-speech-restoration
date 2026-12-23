@@ -359,6 +359,7 @@ def test_review_1_2_whisper_transcriber_decoding_kwargs() -> None:
 
 def test_review_1_4_wavlm_layer_weights_receive_gradients() -> None:
     """1.4: MiniFlowSE ssl_layer_weights must receive non-zero gradients when ssl_encoder returns hidden_states."""
+    torch.manual_seed(0)
 
     class _DummySSL(torch.nn.Module):
         def __init__(self) -> None:
@@ -368,9 +369,13 @@ def test_review_1_4_wavlm_layer_weights_receive_gradients() -> None:
         def forward(self, wav, attention_mask=None, output_hidden_states=True, return_dict=True):
             bsz = wav.shape[0]
             t_ssl = max(2, wav.shape[-1] // 320)
-            # Distinct per-layer tensors so softmax weights affect the output non-trivially
+            # Non-constant, linearly distinct per-layer feature profiles so LayerNorm preserves layer differences
+            feat_grid = torch.arange(16, device=wav.device, dtype=torch.float32)
             states = tuple(
-                torch.full((bsz, t_ssl, 16), float(layer_idx + 1), device=wav.device)
+                torch.sin((layer_idx + 1) * 0.5 * feat_grid)
+                .view(1, 1, 16)
+                .expand(bsz, t_ssl, 16)
+                .clone()
                 for layer_idx in range(4)
             )
             return type("Out", (), {"hidden_states": states, "last_hidden_state": states[-1]})()
