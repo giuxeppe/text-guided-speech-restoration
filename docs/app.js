@@ -992,24 +992,25 @@
       return;
     }
 
-    // Cross-Regime Degradation Curve SVG (adapts cleanly for mobile viewports!)
+    // Cross-Regime Degradation Curve SVG with interactive color-matched hover/tap tooltips
     regimeWrap.style.display = "none";
     document.getElementById("results-chart-title").textContent =
       `Cross-Regime Trajectory: ${mInfo.label}`;
     document.getElementById("results-chart-caption").textContent =
-      `${mInfo.caption} Notice how linguistic conditioning diverges sharply as packet loss scales from Mild → Medium → Extreme.`;
+      `${mInfo.caption} Hover (or tap) any curve or legend entry to inspect its full metrics.`;
 
     const CURVE_SERIES = [
-      { id: "wave_unet_null",  label: "Wave-U-Net (null)",      color: "#6b7c93", dash: "6,4" },
-      { id: "a_audio_null",    label: "Method A Audio-only",    color: "#2b7ca8", dash: "5,4" },
-      { id: "a_full_null",     label: "Method A Full (null)",   color: "#77a8c9", dash: "3,3" },
-      { id: "a_full_noisy",    label: "Method A Full (noisy)",  color: "#d98a16", dash: "" },
-      { id: "a_full_oracle",   label: "Method A Full (oracle)", color: "#0b877a", dash: "" },
-      { id: "b_hybrid_null",   label: "Method B (null)",        color: "#c94b3b", dash: "4,4" },
-      { id: "b_hybrid_oracle", label: "Method B (oracle)",      color: "#0b5c54", dash: "" },
+      { id: "wave_unet_null",  label: "Wave-U-Net (null)",      color: "#64748b", dash: "6,4" },
+      { id: "a_audio_null",    label: "Method A Audio-only",    color: "#2563eb", dash: "5,4" },
+      { id: "a_full_null",     label: "Method A Full (null)",   color: "#0284c7", dash: "3,3" },
+      { id: "a_full_noisy",    label: "Method A Full (noisy)",  color: "#d97706", dash: "" },
+      { id: "a_full_oracle",   label: "Method A Full (oracle)", color: "#0d9488", dash: "" },
+      { id: "b_hybrid_null",   label: "Method B (null)",        color: "#dc2626", dash: "4,4" },
+      { id: "b_hybrid_oracle", label: "Method B (oracle)",      color: "#047857", dash: "" },
     ];
 
     const byId = new Map(TEST_MASTER.map((r) => [r.id, r]));
+    const seriesById = new Map(CURVE_SERIES.map((s) => [s.id, s]));
     const allPts = [];
     CURVE_SERIES.forEach((s) => {
       const row = byId.get(s.id);
@@ -1024,7 +1025,7 @@
     const isCompact = window.innerWidth <= 680;
     const W = isCompact ? 380 : 820;
     const padL = isCompact ? 44 : 62;
-    const padR = isCompact ? 28 : 200;
+    const padR = isCompact ? 28 : 206;
     const padT = 18;
     const plotH = isCompact ? 210 : 246;
     const H = isCompact ? padT + plotH + 40 + 96 : padT + plotH + 42;
@@ -1042,6 +1043,7 @@
 
     const xLabels = isCompact ? ["Mild", "Medium", "Extreme"] : ["Mild (5–8%)", "Medium (12–16%)", "Extreme (22–32%+)"];
     xLabels.forEach((lbl, idx) => {
+      gridSvg += `<line x1="${xs[idx].toFixed(1)}" y1="${padT}" x2="${xs[idx].toFixed(1)}" y2="${(padT + plotH).toFixed(1)}" stroke="#edf2f7" stroke-width="1" stroke-dasharray="3,3"/>`;
       gridSvg += `<text x="${xs[idx]}" y="${padT + plotH + 24}" text-anchor="middle" fill="#35465c" font-size="${isCompact ? 11 : 12}" font-weight="600" font-family="Inter, sans-serif">${lbl}</text>`;
     });
 
@@ -1051,36 +1053,184 @@
       const row = byId.get(s.id);
       const vals = ["mild", "medium", "extreme"].map((rg) => row[rg][metricKey]);
       const d = vals.map((v, i) => `${i === 0 ? "M" : "L"} ${xs[i].toFixed(1)} ${yPos(v).toFixed(1)}`).join(" ");
-      const strokeW = s.id.includes("oracle") ? 3 : 2;
-      pathsSvg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${strokeW}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>`;
-      vals.forEach((v, i) => {
-        pathsSvg += `<circle cx="${xs[i].toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="${s.id.includes("oracle") ? 4.5 : 3.5}" fill="${s.color}" stroke="#fff" stroke-width="1.5"><title>${s.label} (${xLabels[i]}): ${v.toFixed(mInfo.digits)}</title></circle>`;
-      });
+      const strokeW = s.id.includes("oracle") ? 3 : 2.2;
+      const dotR = s.id.includes("oracle") ? 4.8 : 3.8;
+      const dotsSvg = vals
+        .map((v, i) => `
+          <circle class="curve-dot" cx="${xs[i].toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="${dotR}" fill="${s.color}" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="${xs[i].toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="12" fill="transparent" data-regime-idx="${i}"/>
+        `)
+        .join("");
+
+      pathsSvg += `
+        <g class="curve-series" data-series-id="${s.id}">
+          <path class="curve-line" d="${d}" fill="none" stroke="${s.color}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>
+          <path d="${d}" fill="none" stroke="transparent" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          ${dotsSvg}
+        </g>
+      `;
 
       if (isCompact) {
         const col = idx % 2;
         const rIdx = Math.floor(idx / 2);
         const lx = 10 + col * 188;
         const ly = padT + plotH + 48 + rIdx * 22;
-        legendSvg += `<line x1="${lx}" y1="${ly}" x2="${lx + 16}" y2="${ly}" stroke="${s.color}" stroke-width="${strokeW}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>`;
-        legendSvg += `<text x="${lx + 21}" y="${ly + 3.5}" fill="#1d2d44" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">${s.label}</text>`;
+        legendSvg += `
+          <g class="curve-legend-item" data-series-id="${s.id}">
+            <rect x="${lx - 4}" y="${ly - 10}" width="182" height="20" fill="transparent"/>
+            <line x1="${lx}" y1="${ly}" x2="${lx + 16}" y2="${ly}" stroke="${s.color}" stroke-width="${strokeW}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>
+            <text x="${lx + 21}" y="${ly + 3.5}" fill="#1d2d44" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">${s.label}</text>
+          </g>
+        `;
       } else {
         const ly = padT + 14 + idx * 28;
         const lx = padL + plotW + 18;
-        legendSvg += `<line x1="${lx}" y1="${ly}" x2="${lx + 20}" y2="${ly}" stroke="${s.color}" stroke-width="${strokeW}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>`;
-        legendSvg += `<text x="${lx + 27}" y="${ly + 4}" fill="#1d2d44" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">${s.label}</text>`;
+        legendSvg += `
+          <g class="curve-legend-item" data-series-id="${s.id}">
+            <rect x="${lx - 6}" y="${ly - 12}" width="188" height="24" rx="4" fill="transparent"/>
+            <line x1="${lx}" y1="${ly}" x2="${lx + 20}" y2="${ly}" stroke="${s.color}" stroke-width="${strokeW}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>
+            <text x="${lx + 27}" y="${ly + 4}" fill="#1d2d44" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">${s.label}</text>
+          </g>
+        `;
       }
     });
 
     body.innerHTML = `
-      <div class="svg-chart-wrap">
-        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cross-regime metric comparison chart">
-          ${gridSvg}
-          ${pathsSvg}
-          ${legendSvg}
-        </svg>
+      <div class="svg-chart-stage" id="svg-chart-stage">
+        <div class="svg-chart-wrap">
+          <svg id="cross-regime-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cross-regime metric comparison chart">
+            ${gridSvg}
+            <g id="curve-series-layer">${pathsSvg}</g>
+            ${legendSvg}
+          </svg>
+        </div>
+        <div class="curve-tooltip" id="curve-tooltip" role="status" aria-live="polite"></div>
       </div>
     `;
+
+    const stage = document.getElementById("svg-chart-stage");
+    const svgEl = document.getElementById("cross-regime-svg");
+    const seriesLayer = document.getElementById("curve-series-layer");
+    const tooltip = document.getElementById("curve-tooltip");
+    const REGIME_KEYS = ["mild", "medium", "extreme"];
+    const REGIME_TITLES = { mild: "Mild", medium: "Medium", extreme: "Extreme" };
+
+    function nearestRegimeFromEvent(ev) {
+      const targetRegIdx = ev.target && ev.target.dataset && ev.target.dataset.regimeIdx;
+      if (targetRegIdx !== undefined) return REGIME_KEYS[Number(targetRegIdx)] || "extreme";
+      const rect = svgEl.getBoundingClientRect();
+      if (!rect.width) return "extreme";
+      const svgX = ((ev.clientX - rect.left) / rect.width) * W;
+      let bestIdx = 2;
+      let bestDist = Infinity;
+      xs.forEach((cx, i) => {
+        const dist = Math.abs(svgX - cx);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      });
+      return REGIME_KEYS[bestIdx];
+    }
+
+    function showSeriesTooltip(seriesId, focusRegime, ev) {
+      const s = seriesById.get(seriesId);
+      const row = byId.get(seriesId);
+      if (!s || !row) return;
+
+      stage.classList.add("has-hover");
+      stage.querySelectorAll(".curve-series, .curve-legend-item").forEach((el) => {
+        el.classList.toggle("is-active", el.dataset.seriesId === seriesId);
+      });
+      // Bring active curve to front once so it renders cleanly above crossing lines without jitter
+      const activeGroup = seriesLayer.querySelector(`.curve-series[data-series-id="${seriesId}"]`);
+      if (activeGroup && activeGroup !== seriesLayer.lastElementChild) {
+        seriesLayer.appendChild(activeGroup);
+      }
+
+      const dMildExt = row.extreme[metricKey] - row.mild[metricKey];
+      const deltaSign = dMildExt > 0 ? "+" : "";
+      const snap = row[focusRegime];
+
+      tooltip.style.setProperty("--tt-color", s.color);
+      tooltip.innerHTML = `
+        <div class="curve-tt-head">
+          <span class="curve-tt-title">${escapeHtml(row.system)}</span>
+          <span class="curve-tt-mode">${escapeHtml(row.mode)}</span>
+        </div>
+        <div class="curve-tt-body">
+          <div class="curve-tt-regimes">
+            ${REGIME_KEYS.map((rg) => `
+              <div class="curve-tt-reg ${rg === focusRegime ? "is-focus" : ""}">
+                <span>${REGIME_TITLES[rg]}</span>
+                <strong>${row[rg][metricKey].toFixed(mInfo.digits)}</strong>
+              </div>
+            `).join("")}
+          </div>
+          <div class="curve-tt-delta">
+            <span>Shift Mild → Extreme (${metricKey.toUpperCase()})</span>
+            <strong>${deltaSign}${dMildExt.toFixed(mInfo.digits)}</strong>
+          </div>
+          <div class="curve-tt-grid">
+            <div class="curve-tt-kv"><span>${REGIME_TITLES[focusRegime]} WER</span><strong>${snap.wer.toFixed(4)}</strong></div>
+            <div class="curve-tt-kv"><span>CER</span><strong>${snap.cer.toFixed(4)}</strong></div>
+            <div class="curve-tt-kv"><span>UTMOS</span><strong>${snap.utmos.toFixed(3)}</strong></div>
+            <div class="curve-tt-kv"><span>PESQ</span><strong>${snap.pesq.toFixed(3)}</strong></div>
+            <div class="curve-tt-kv"><span>STOI</span><strong>${snap.stoi.toFixed(3)}</strong></div>
+            <div class="curve-tt-kv"><span>LSD / SDR</span><strong>${snap.lsd.toFixed(2)} / ${snap.sisdr.toFixed(1)}</strong></div>
+          </div>
+        </div>
+      `;
+      tooltip.classList.add("visible");
+
+      // Smart clamped positioning inside stage
+      const stageRect = stage.getBoundingClientRect();
+      const ttW = tooltip.offsetWidth || 278;
+      const ttH = tooltip.offsetHeight || 190;
+      let left = 12;
+      let top = 10;
+      if (ev && typeof ev.clientX === "number") {
+        const relX = ev.clientX - stageRect.left;
+        const relY = ev.clientY - stageRect.top;
+        left = relX + 16;
+        if (left + ttW > stageRect.width - 8) {
+          left = relX - ttW - 16;
+        }
+        left = Math.max(8, Math.min(left, stageRect.width - ttW - 8));
+        top = relY - ttH * 0.45;
+        top = Math.max(6, Math.min(top, Math.max(6, stageRect.height - ttH - 6)));
+      }
+      tooltip.style.left = `${Math.round(left)}px`;
+      tooltip.style.top = `${Math.round(top)}px`;
+    }
+
+    function hideSeriesTooltip() {
+      stage.classList.remove("has-hover");
+      stage.querySelectorAll(".is-active").forEach((el) => el.classList.remove("is-active"));
+      tooltip.classList.remove("visible");
+    }
+
+    stage.querySelectorAll(".curve-series, .curve-legend-item").forEach((el) => {
+      const sid = el.dataset.seriesId;
+      const isLegend = el.classList.contains("curve-legend-item");
+      el.addEventListener("pointerenter", (ev) => {
+        showSeriesTooltip(sid, isLegend ? "extreme" : nearestRegimeFromEvent(ev), ev);
+      });
+      el.addEventListener("pointermove", (ev) => {
+        if (ev.pointerType === "mouse") {
+          showSeriesTooltip(sid, isLegend ? "extreme" : nearestRegimeFromEvent(ev), ev);
+        }
+      });
+      el.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        showSeriesTooltip(sid, isLegend ? "extreme" : nearestRegimeFromEvent(ev), ev);
+      });
+      el.addEventListener("pointerleave", (ev) => {
+        if (ev.pointerType === "mouse") hideSeriesTooltip();
+      });
+    });
+
+    svgEl.addEventListener("click", hideSeriesTooltip);
   }
 
   function renderBootstrapForest(containerId, items, minScale, maxScale) {
