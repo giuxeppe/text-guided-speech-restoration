@@ -744,7 +744,7 @@
     selectedId: "dit",
     wbTab: "specs", // "specs" | "lab" | "diff"
     traceTimer: null,
-    labT: 0.60,     // Mini-FlowSE OT-CFM interactive t slider
+    labT: 0.85,     // Mini-FlowSE OT-CFM interactive t slider
     labCfg: 1.5,    // Mini-FlowSE interactive CFG scale
     labBurstMs: 140, // Method B interactive burst duration slider (ms)
   };
@@ -1304,43 +1304,63 @@
 
     const drawFlowSvg = () => {
       const t = state.labT;
+      const w = state.labCfg;
       const svgLab = document.getElementById("lab-flow-svg");
       const readout = document.getElementById("lab-cfg-readout");
       const tVal = document.getElementById("lab-t-val");
       if (tVal) tVal.textContent = `t = ${t.toFixed(2)}`;
-      const cInfo = cfgTable[state.labCfg];
+      const cInfo = cfgTable[w];
       if (readout && cInfo) {
-        readout.textContent = `CFG w=${state.labCfg.toFixed(1)} (val extreme, 150 clips): WER ${cInfo.wer} · UTMOS ${cInfo.utmos} · LSD ${cInfo.lsd} dB — ${cInfo.note}`;
+        readout.textContent = `CFG w=${w.toFixed(1)} (val extreme, 150 clips): WER ${cInfo.wer} · UTMOS ${cInfo.utmos} · LSD ${cInfo.lsd} dB — ${cInfo.note}`;
       }
       if (!svgLab) return;
 
-      // Deterministic pseudo-noise + clean harmonic formant curves inside a central gap
+      // Deterministic pseudo-noise, unconditional (null) smooth floor, conditional (w=1.0), and CFG-guided curve
       const ptsClean = [];
+      const ptsUncond = [];
       const ptsCur = [];
-      const N = 44;
+      const N = 48;
+      // Guided endpoint inside gap follows CFG extrapolation: u + w*(c - u)
+      // w=1.0 stays over-smoothed (0.52), w=1.5 locks onto clean target (1.00), w=2.0 sharpens past peak (1.42)
+      const cfgGain = w <= 1.0 ? 0.52 : w >= 2.0 ? 1.42 : 1.0;
       for (let i = 0; i < N; i++) {
         const u = i / (N - 1);
         const x = 22 + u * 416;
-        const inGap = u >= 0.32 && u <= 0.68;
-        const cleanVal = 0.5 + 0.26 * Math.sin(u * Math.PI * 4.2) + 0.14 * Math.cos(u * Math.PI * 9.5);
-        const noiseVal = 0.5 + 0.36 * Math.sin(i * 12.9898) * Math.cos(i * 78.233);
-        const curVal = inGap ? (1 - t) * noiseVal + t * cleanVal : cleanVal;
-        const yClean = 122 - cleanVal * 82;
-        const yCur = 122 - curVal * 82;
+        const inGap = u >= 0.31 && u <= 0.69;
+        const cleanVal = 0.50 + 0.24 * Math.sin(u * Math.PI * 4.2) + 0.14 * Math.cos(u * Math.PI * 9.5);
+        const uncondVal = 0.50 + 0.07 * Math.sin(u * Math.PI * 4.2);
+        const noiseVal = 0.50 + 0.34 * Math.sin(i * 12.9898) * Math.cos(i * 78.233);
+        const guidedEndpoint = Math.max(0.06, Math.min(0.95, uncondVal + cfgGain * (cleanVal - uncondVal)));
+        const curVal = inGap ? (1 - t) * noiseVal + t * guidedEndpoint : cleanVal;
+        const yClean = 124 - cleanVal * 82;
+        const yUncond = 124 - uncondVal * 82;
+        const yCur = 124 - curVal * 82;
         ptsClean.push(`${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${yClean.toFixed(1)}`);
+        if (inGap) {
+          ptsUncond.push(`${ptsUncond.length === 0 ? "M" : "L"} ${x.toFixed(1)} ${yUncond.toFixed(1)}`);
+        }
         ptsCur.push(`${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${yCur.toFixed(1)}`);
       }
-      const gapX0 = 22 + 0.32 * 416;
-      const gapW = 0.36 * 416;
+      const gapX0 = 22 + 0.31 * 416;
+      const gapW = 0.38 * 416;
       const stepNum = Math.round(t * 10);
+      const strokeColor = w === 1.0 ? "#2563eb" : w === 2.0 ? "#d97706" : "#0d9488";
+      const cfgHint =
+        w === 1.0
+          ? "w=1.0 unguided: damped phonetic peaks (higher WER 0.3506)"
+          : w === 2.0
+            ? "w=2.0 strong: sharpens peaks with mild overshoot (lower WER, higher LSD)"
+            : "w=1.5 frozen: tracks clean target closely (best 4/5 metrics)";
+
       svgLab.innerHTML = `
-        <rect x="${gapX0.toFixed(1)}" y="24" width="${gapW.toFixed(1)}" height="106" fill="#fef3c7" opacity="0.72"/>
-        <line x1="${gapX0.toFixed(1)}" y1="24" x2="${gapX0.toFixed(1)}" y2="130" stroke="#d97706" stroke-dasharray="4 3"/>
-        <line x1="${(gapX0 + gapW).toFixed(1)}" y1="24" x2="${(gapX0 + gapW).toFixed(1)}" y2="130" stroke="#d97706" stroke-dasharray="4 3"/>
-        <text x="${(gapX0 + gapW / 2).toFixed(1)}" y="37" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#b45309">ERASED GAP · STEP ${stepNum}/10</text>
-        <path d="${ptsClean.join(" ")}" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
-        <path d="${ptsCur.join(" ")}" fill="none" stroke="#0d9488" stroke-width="2.6" stroke-linecap="round"/>
-        <text x="22" y="145" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#52657e">x_t = ${(1 - t).toFixed(2)}·x₀ (noise) + ${t.toFixed(2)}·x₁ (clean Mel) · dashed = clean target</text>
+        <rect x="${gapX0.toFixed(1)}" y="20" width="${gapW.toFixed(1)}" height="110" fill="#fef3c7" opacity="0.68"/>
+        <line x1="${gapX0.toFixed(1)}" y1="20" x2="${gapX0.toFixed(1)}" y2="130" stroke="#d97706" stroke-dasharray="4 3"/>
+        <line x1="${(gapX0 + gapW).toFixed(1)}" y1="20" x2="${(gapX0 + gapW).toFixed(1)}" y2="130" stroke="#d97706" stroke-dasharray="4 3"/>
+        <text x="${(gapX0 + gapW / 2).toFixed(1)}" y="33" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#b45309">GAP · STEP ${stepNum}/10 · CFG w=${w.toFixed(1)}</text>
+        <path d="${ptsUncond.join(" ")}" fill="none" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="2 3"/>
+        <path d="${ptsClean.join(" ")}" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="${ptsCur.join(" ")}" fill="none" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="22" y="146" font-family="JetBrains Mono, monospace" font-size="8.9" fill="#52657e">${cfgHint}</text>
       `;
     };
 

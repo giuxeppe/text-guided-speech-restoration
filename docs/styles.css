@@ -307,7 +307,7 @@ summary:focus-visible {
     radial-gradient(520px 320px at 14% 96%, hsla(205, 68%, 34%, 0.16), transparent 68%),
     var(--bg-ink);
   color: var(--text-on-dark);
-  padding: 64px 0 58px;
+  padding: 52px 0 50px;
 }
 
 .eyebrow {
@@ -318,6 +318,15 @@ summary:focus-visible {
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 10px;
+}
+
+.panel-sublabel {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
 }
 
 .hero .eyebrow {
@@ -340,7 +349,7 @@ summary:focus-visible {
   font-size: 1.08rem;
   line-height: 1.62;
   color: var(--text-on-dark-muted);
-  margin: 0 0 28px;
+  margin: 0 0 26px;
 }
 
 .hero-lead strong {
@@ -353,7 +362,7 @@ summary:focus-visible {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 38px;
+  margin-bottom: 0;
 }
 
 .hero-metrics {

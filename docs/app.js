@@ -1235,6 +1235,7 @@
 
   function renderBootstrapForest(containerId, items, minScale, maxScale) {
     const el = document.getElementById(containerId);
+    if (!el) return;
     const span = maxScale - minScale;
     const toPct = (v) => Math.max(0, Math.min(100, ((v - minScale) / span) * 100));
     const zeroPct = toPct(0);

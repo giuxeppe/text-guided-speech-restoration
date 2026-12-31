@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261224a">
-  <link rel="stylesheet" href="architectures.css?v=20261231b">
+  <link rel="stylesheet" href="styles.css?v=20261231c">
+  <link rel="stylesheet" href="architectures.css?v=20261231c">
 </head>
 <body>
 
@@ -38,11 +38,11 @@
   <!-- Hero Section -->
   <header class="hero" id="top">
     <div class="wrap">
-      <div class="eyebrow">Deep Learning &amp; Applied AI · LibriTTS-R 16 kHz · Speaker-Disjoint Benchmark</div>
+      <div class="eyebrow">Deep Learning &amp; Applied AI</div>
       <h1>Can text restore missing speech?</h1>
       <p class="hero-lead">
-        An interactive research companion comparing an acoustic waveform baseline (<strong>Wave-U-Net 05b</strong>),
-        a compact 14M generative Flow Matching model trained from scratch (<strong>Method A · Mini-FlowSE</strong>),
+        An interactive companion comparing an acoustic waveform baseline (<strong>Wave-U-Net 05b</strong>),
+        a 14M generative Flow Matching model trained from scratch (<strong>Method A · Mini-FlowSE</strong>),
         and a 337M pretrained reference (<strong>Method B · F5-TTS Hybrid</strong>) across <strong>three packet-loss regimes</strong>
         and <strong>four text-conditioning modes</strong>.
       </p>
@@ -50,24 +50,6 @@
         <a class="btn btn-primary" href="#studio">Open Listening Studio ↓</a>
         <a class="btn btn-dark-ghost" href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/report/main.pdf" target="_blank" rel="noopener">Read Technical Report (PDF) ↗</a>
         <a class="btn btn-dark-ghost" href="#results">Inspect Frozen Test Metrics</a>
-      </div>
-      <div class="hero-metrics">
-        <div class="hero-stat">
-          <strong>1,200 test cases</strong>
-          <span><code>400</code> unseen <code>test.clean</code> clips × <code>3</code> packet-loss severities (Mild, Medium, Extreme)</span>
-        </div>
-        <div class="hero-stat">
-          <strong>0 speaker overlap</strong>
-          <span>Strictly disjoint speakers across train (1,127), validation (40) &amp; test (38)</span>
-        </div>
-        <div class="hero-stat">
-          <strong>18 / 18 significant</strong>
-          <span>Correct text (<code>oracle</code>) beats <code>null</code>, <code>shuffled</code> &amp; <code>noisy_asr</code> across all 2 models × 3 regimes (95% Bootstrap CI)</span>
-        </div>
-        <div class="hero-stat">
-          <strong>100% untouched</strong>
-          <span>Observed speech samples are copied bit-exactly (<code>max err = 0.00</code>); only erased gaps are synthesized</span>
-        </div>
       </div>
     </div>
   </header>
@@ -78,8 +60,7 @@
     <section class="section" id="studio">
       <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow">Interactive Listening Studio · 10 Held-Out Utterances × 3 Regimes = 30 Cases</div>
-          <h2>Hear the exact same utterance across severities &amp; text modes</h2>
+          <h2>Interactive listening studio</h2>
           <p class="section-desc">
             Select any of the 10 held-out <code>test.clean</code> utterances (9 unseen speakers), toggle between
             <strong>Mild</strong>, <strong>Medium</strong>, and <strong>Extreme</strong> packet loss, and switch tracks
@@ -188,7 +169,7 @@
 
             <div class="clip-metrics-panel">
               <div>
-                <div class="eyebrow" style="margin-bottom:8px;">Per-Clip Metrics (Active Track Only)</div>
+                <div class="panel-sublabel">Per-Clip Metrics (Active Track)</div>
                 <div class="clip-metrics-grid" id="clip-metrics-grid"></div>
               </div>
               <div class="clip-meta-foot">
@@ -226,12 +207,11 @@
       </div>
     </section>
 
-    <!-- Section 2: Model Families & Input Contract -->
+    <!-- Section 2: Model Architectures -->
     <section class="section" id="models">
       <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow">Methodology · Shared Anti-Leakage Input Contract</div>
-          <h2>Three model families, one bit-exact restoration contract</h2>
+          <h2>Model architectures</h2>
           <p class="section-desc">
             Every system receives only the degraded 16 kHz waveform, the binary observed-sample mask, and (for text-conditioned variants) an explicit conditioning string. The clean target waveform is never passed to inference predictors, and all observed samples are recomposed bit-exactly.
           </p>
@@ -240,8 +220,7 @@
         <div class="surface arch-studio" id="architecture-explorer">
           <div class="arch-head">
             <div class="arch-head-copy">
-              <div class="eyebrow" style="margin-bottom:2px;">Source-Checked Implementation Map · Training vs. Inference</div>
-              <h3>Explore the actual computation graph</h3>
+              <h3>Explore the computation graph</h3>
               <p>Switch between our three model families and <strong>Training / Inference</strong> phases, click any block to inspect its tensor shapes, equations, and source code, or launch the guided signal-flow trace.</p>
             </div>
             <div class="arch-head-actions">
@@ -304,8 +283,8 @@
           <div class="arch-workbench">
             <div class="arch-wb-bar">
               <div>
-                <div class="eyebrow" style="margin-bottom:2px;">Deep-Dive Technical Workbench</div>
-                <span class="chart-caption">Inspect exact tensor contracts, test interactive mechanism simulators, or compare training vs. inference leakage boundaries.</span>
+                <div class="panel-sublabel" style="margin-bottom:2px;">Technical details</div>
+                <span class="chart-caption">Inspect tensor shapes, test the mechanism simulators, or compare training vs. inference paths.</span>
               </div>
               <div role="tablist" aria-label="Architecture deep-dive views" class="segmented" id="arch-wb-tabs">
                 <button type="button" class="seg-btn active" data-wb="specs">Tensor Shapes &amp; Config</button>
@@ -318,65 +297,6 @@
           </div>
         </div>
 
-        <div class="models-grid">
-          <article class="surface model-card">
-            <div class="model-tag">Acoustic Baseline · Discriminative</div>
-            <h3>Wave-U-Net 05b</h3>
-            <p class="model-sub">Direct 1-D waveform encoder–decoder that reconstructs missing samples purely from local acoustic context, without phonetic input or a neural vocoder.</p>
-            <div class="flow-stack">
-              <div class="flow-step">Degraded 16 kHz waveform + observed &amp; valid masks<br><small>3 input channels</small></div>
-              <div class="flow-arrow">↓</div>
-              <div class="flow-step">Four 2× strided downsampling stages (16× compression)<br><small>Skip connections + non-causal dilated bottleneck</small></div>
-              <div class="flow-arrow">↓</div>
-              <div class="flow-step highlight">Bit-exact observed recomposition → restored waveform</div>
-            </div>
-            <ul class="model-bullets">
-              <li>Strong phase fidelity (<code>SI-SDR 13.76 dB</code> on mild, <code>3.82 dB</code> on extreme) and stable short-gap transitions.</li>
-              <li>Also serves as the short-gap and boundary stabilizer inside Method B's hybrid fusion path.</li>
-            </ul>
-            <div class="model-foot"><strong>Extreme held-out test:</strong> WER <code>0.4970</code> · UTMOS <code>2.863</code> · STOI <code>0.706</code></div>
-            <button type="button" class="btn btn-outline btn-sm" data-jump-arch="wave" data-jump-phase="infer" style="margin-top:8px;width:100%;">Inspect Wave-U-Net Graph ↑</button>
-          </article>
-
-          <article class="surface model-card">
-            <div class="model-tag">Trained From Scratch · 14.01M Params · 5.5 h</div>
-            <h3>Method A · Mini-FlowSE 16 kHz</h3>
-            <p class="model-sub">Compact Optimal-Transport Conditional Flow Matching (OT-CFM) Transformer operating in the native 16 kHz 80-bin log-Mel domain with phonetic cross-attention.</p>
-            <div class="flow-stack">
-              <div class="flow-step">Masked 16 kHz audio → 80-bin log-Mel + frozen WavLM<br><small>Zeroed inside gaps (leak-free acoustic context)</small></div>
-              <div class="flow-arrow">↓</div>
-              <div class="flow-step">G2P Phoneme Encoder + Cross-Attention + 6-layer Transformer<br><small>x₁-residual OT-CFM · 10-step midpoint ODE · CFG 1.5</small></div>
-              <div class="flow-arrow">↓</div>
-              <div class="flow-step highlight">Frozen 16 kHz HiFi-GAN (80 ms crop fix) + bit-exact recomposition</div>
-            </div>
-            <ul class="model-bullets">
-              <li><strong>Modality collapse solved:</strong> masked acoustic input + 4× missing-frame loss weight + auxiliary phoneme CTC alignment (<code>λ=0.25</code>, loss <code>2.381 → 0.062</code>) + 20% text dropout + CFG <code>1.5</code>.</li>
-              <li>Trained from scratch on 8,192 LibriTTS-R clips (5.5 h) in <code>99.0 min</code> net GPU time on a single T4 (<code>1.48 GiB</code> peak VRAM).</li>
-            </ul>
-            <div class="model-foot"><strong>Extreme test (oracle → null):</strong> WER <code>0.3113 → 0.5356</code> (<strong>−22.42 pp</strong>) · <code>shuffled 0.5652</code></div>
-            <button type="button" class="btn btn-outline btn-sm" data-jump-arch="flow" data-jump-phase="train" style="margin-top:8px;width:100%;">Inspect Mini-FlowSE Graph ↑</button>
-          </article>
-
-          <article class="surface model-card">
-            <div class="model-tag">Pretrained Reference · 337M Frozen + Wave-U-Net</div>
-            <h3>Method B · F5-TTS Hybrid</h3>
-            <p class="model-sub">Zero-shot pretrained Flow Matching reference (<code>F5TTS_v1_Base</code>, ~100k h Emilia) blended via duration-aware cosine ramps with our trained Wave-U-Net 05b.</p>
-            <div class="flow-stack">
-              <div class="flow-step">Degraded 16 kHz → 24 kHz + observed-only RMS norm<br><small>Target RMS = 0.1 computed strictly on observed samples</small></div>
-              <div class="flow-arrow">↓</div>
-              <div class="flow-step">Frozen F5-TTS DiT + ConvNeXt text refinement<br><small>16 Euler NFE steps · Sway sampling −1.0 · CFG 2.0</small></div>
-              <div class="flow-arrow">↓</div>
-              <div class="flow-step highlight">Vocos 24 kHz → 16 kHz + Wave-U-Net cosine blend (cap 0.85)</div>
-            </div>
-            <ul class="model-bullets">
-              <li>Wave-U-Net handles micro-gaps and 64-sample edge ramps; F5-TTS synthesizes long-gap linguistic interiors.</li>
-              <li>Without text (<code>null</code>), exhibits <em>fluent linguistic hallucination</em>: high naturalness (<code>UTMOS 2.823</code>) with fabricated words (<code>WER 0.5662</code>).</li>
-            </ul>
-            <div class="model-foot"><strong>Extreme test (oracle → null):</strong> WER <code>0.1053 → 0.5662</code> (<strong>−46.09 pp</strong>) · <code>shuffled 0.5850</code></div>
-            <button type="button" class="btn btn-outline btn-sm" data-jump-arch="f5" data-jump-phase="infer" style="margin-top:8px;width:100%;">Inspect F5-TTS Hybrid Graph ↑</button>
-          </article>
-        </div>
-
         <p class="note-banner">
           <strong>Scientific Interpretation:</strong> Method B leverages ~24× more parameters and ~18,000× more pretraining audio (which may overlap LibriVox/LibriTTS). It is reported transparently as a <em>pretrained upper-bound reference</em>, not a data-matched architectural ablation against Method A. <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/MODEL.md" target="_blank" rel="noopener">Read the full implementation contract ↗</a>
         </p>
@@ -387,10 +307,9 @@
     <section class="section" id="results">
       <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow">Frozen Held-Out Evaluation · test.clean · 400 Clips × 3 Regimes · Seed 20260829</div>
-          <h2>Quantitative benchmark &amp; paired Bootstrap 95% CIs</h2>
+          <h2>Held-out test results</h2>
           <p class="section-desc">
-            Dataset-level means from the single-pass frozen test evaluation (<code>kaggle_10_final_test_freeze.ipynb</code>) using the unified <code>GuardedWhisperTranscriber(max_new_tokens=96, no_repeat_ngram_size=4)</code> across all 13 model-mode configurations.
+            Dataset-level means on <code>test.clean</code> (400 unseen clips × 3 regimes, <code>seed=20260829</code>) from <code>kaggle_10_final_test_freeze.ipynb</code> using the unified <code>GuardedWhisperTranscriber(max_new_tokens=96, no_repeat_ngram_size=4)</code> across all 13 model-mode configurations.
           </p>
         </div>
 
@@ -448,23 +367,6 @@
           </div>
         </div>
 
-        <!-- Paired Bootstrap 95% CI Forest Plots -->
-        <div class="two-col-grid">
-          <div class="surface surface-pad">
-            <div class="eyebrow">Within-Model Causal Effect · 5,000 Resamples</div>
-            <h3>Paired WER Reduction: <code>comparison − oracle</code></h3>
-            <p class="chart-caption">Positive ΔWER means <code>oracle</code> beats the alternative. All <strong>18 / 18</strong> nominal 95% CIs (<code>2</code> models × <code>3</code> regimes × <code>3</code> non-oracle modes) exclude zero; the 9 main contrasts are plotted below.</p>
-            <div class="ci-list" id="ci-within-list"></div>
-          </div>
-
-          <div class="surface surface-pad">
-            <div class="eyebrow">Cross-Model Comparisons · 5,000 Resamples</div>
-            <h3>System-to-System Paired ΔWER (95% CI)</h3>
-            <p class="chart-caption">Method A Full (oracle) beats both audio-only baselines across all 3 regimes. On Mild, Method B vs. Method A Full CI crosses zero (floor effect).</p>
-            <div class="ci-list" id="ci-cross-list"></div>
-          </div>
-        </div>
-
         <!-- Complete Filterable Master Table -->
         <div class="surface surface-pad">
           <div class="table-controls">
@@ -509,8 +411,7 @@
     <section class="section" id="diagnostics">
       <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow">Engineering Diagnostics &amp; Methodological Rigor</div>
-          <h2>Why every design choice in Method A was necessary</h2>
+          <h2>Engineering diagnostics</h2>
           <p class="section-desc">
             Three systematic diagnostics shaped the final architecture before opening <code>test.clean</code>: fixing the vocoder ceiling, breaking phonetic modality collapse, and calibrating Classifier-Free Guidance on validation.
           </p>
@@ -519,7 +420,6 @@
         <div class="diag-grid">
           <!-- Card 1: Vocoder Bottleneck -->
           <article class="surface diag-card">
-            <div class="eyebrow" style="margin-bottom:0;">Diagnostic 1 · Copy-Synthesis (32 Clips)</div>
             <h3>Vocos 24 kHz → HiFi-GAN 16 kHz Fix</h3>
             <p class="chart-caption">
               <code>Vocos 24 kHz</code> suffered 18/100 dead Mel bands (8–12 kHz) on 16 kHz speech (UTMOS ceiling <code>2.524</code>). Switching to native 16 kHz HiFi-GAN and cropping SpeechBrain's <code>5 × 256 = 1,280</code> sample (80 ms) inference padding unlocked <code>+1.50</code> UTMOS and fixed the STOI lag.
@@ -544,7 +444,6 @@
 
           <!-- Card 2: Modality Collapse -->
           <article class="surface diag-card">
-            <div class="eyebrow" style="margin-bottom:0;">Diagnostic 2 · Causal Control (Extreme Test)</div>
             <h3>Breaking Text Modality Collapse</h3>
             <p class="chart-caption">
               Without anti-collapse constraints (<code>ablation_2</code>), the model ignored transcripts completely (<code>oracle 0.5378</code> vs. <code>null 0.5292</code>). Adding masked inputs, 4× gap weighting, auxiliary phoneme CTC (<code>2.381 → 0.062</code>), and CFG <code>1.5</code> unlocked strict causal ordering: <code>oracle &lt; noisy_asr &lt; null &lt; shuffled</code>.
@@ -560,7 +459,6 @@
 
           <!-- Card 3: CFG Scale Sweep -->
           <article class="surface diag-card">
-            <div class="eyebrow" style="margin-bottom:0;">Diagnostic 3 · Validation Sweep (150 Clips)</div>
             <h3>CFG Guidance Calibration (<code>w = 1.5</code>)</h3>
             <p class="chart-caption">
               Swept on validation <code>extreme</code> before freezing for test. <code>w = 1.5</code> achieved the best score on <strong>4 of 5 metrics</strong> (UTMOS, LSD, PESQ, STOI) while cutting WER by <code>−3.80 pp</code> vs. unguided conditional sampling (<code>w = 1.0</code>).
@@ -634,7 +532,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261224a" defer></script>
-  <script src="architectures.js?v=20261231b" defer></script>
+  <script src="app.js?v=20261231c" defer></script>
+  <script src="architectures.js?v=20261231c" defer></script>
 </body>
 </html>
