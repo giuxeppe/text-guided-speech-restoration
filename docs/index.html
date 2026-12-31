@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261224a">
-  <link rel="stylesheet" href="architectures.css?v=20261231a">
+  <link rel="stylesheet" href="architectures.css?v=20261231b">
 </head>
 <body>
 
@@ -237,38 +237,85 @@
           </p>
         </div>
 
-        <div class="surface architecture-explorer" id="architecture-explorer">
-          <div class="architecture-heading">
-            <div>
-              <div class="eyebrow">Implementation map · source-checked</div>
+        <div class="surface arch-studio" id="architecture-explorer">
+          <div class="arch-head">
+            <div class="arch-head-copy">
+              <div class="eyebrow" style="margin-bottom:2px;">Source-Checked Implementation Map · Training vs. Inference</div>
               <h3>Explore the actual computation graph</h3>
-              <p>Choose a system and phase, then select a block to inspect its tensor contract, role, and implementation. Arrows point from the producing operation to its consumer; dashed arrows represent supervision or control.</p>
+              <p>Switch between our three model families and <strong>Training / Inference</strong> phases, click any block to inspect its tensor shapes, equations, and source code, or launch the guided signal-flow trace.</p>
             </div>
-            <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/MODEL.md" target="_blank" rel="noopener">Implementation contract ↗</a>
-          </div>
-          <div class="architecture-controls">
-            <div role="group" aria-label="Model family" class="architecture-switch" id="architecture-models">
-              <button type="button" data-model="wave" aria-pressed="false">Wave-U-Net</button>
-              <button type="button" data-model="flow" aria-pressed="true">Mini-FlowSE</button>
-              <button type="button" data-model="f5" aria-pressed="false">F5-TTS Hybrid</button>
-            </div>
-            <div role="group" aria-label="Pipeline phase" class="architecture-switch" id="architecture-phases">
-              <button type="button" data-phase="train" aria-pressed="true">Training</button>
-              <button type="button" data-phase="infer" aria-pressed="false">Inference</button>
+            <div class="arch-head-actions">
+              <a class="btn btn-outline btn-sm" href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/MODEL.md" target="_blank" rel="noopener">Implementation Contract ↗</a>
             </div>
           </div>
-          <p class="architecture-context" id="architecture-context"></p>
-          <div class="architecture-legend" aria-label="Diagram legend"><span>→ Data flow</span><span class="arch-key-text">→ Text conditioning</span><span class="arch-key-skip">⇢ Skip / observed copy</span><span class="arch-key-supervision">⇢ Training supervision</span><span class="arch-key-control">⇢ Mask / loop control</span></div>
-          <div class="architecture-body">
-            <div class="architecture-scroll" tabindex="0" aria-label="Scrollable architecture diagram">
-              <svg id="architecture-svg" viewBox="0 0 1160 850" role="img" aria-labelledby="architecture-svg-title architecture-svg-desc">
-                <title id="architecture-svg-title">Architecture diagram</title>
-                <desc id="architecture-svg-desc">Select a node for its explanation and code reference.</desc>
-              </svg>
+
+          <div class="arch-toolbar">
+            <div class="arch-toolbar-left">
+              <div class="control-group">
+                <label for="architecture-models">Model Family</label>
+                <div role="group" aria-label="Model family" class="segmented" id="architecture-models">
+                  <button type="button" class="seg-btn" data-model="wave" aria-pressed="false">Wave-U-Net 05b</button>
+                  <button type="button" class="seg-btn active" data-model="flow" aria-pressed="true">Method A · Mini-FlowSE</button>
+                  <button type="button" class="seg-btn" data-model="f5" aria-pressed="false">Method B · F5-TTS Hybrid</button>
+                </div>
+              </div>
+              <div class="control-group">
+                <label for="architecture-phases">Pipeline Phase</label>
+                <div role="group" aria-label="Pipeline phase" class="segmented" id="architecture-phases">
+                  <button type="button" class="seg-btn active" data-phase="train" aria-pressed="true">Training</button>
+                  <button type="button" class="seg-btn" data-phase="infer" aria-pressed="false">Inference</button>
+                </div>
+              </div>
             </div>
-            <aside class="architecture-inspector" aria-live="polite" id="architecture-inspector"></aside>
+            <div class="arch-toolbar-right">
+              <button type="button" class="arch-trace-btn" id="arch-trace-btn">▶ Trace Signal Flow</button>
+              <span class="arch-step-pill" id="arch-step-pill">Block 1 / 12</span>
+            </div>
           </div>
-          <p class="architecture-note" id="architecture-note"></p>
+
+          <div class="arch-meta-strip">
+            <p class="arch-context" id="architecture-context"></p>
+            <div class="arch-legend" aria-label="Diagram edge legend">
+              <span class="arch-leg-item"><i class="arch-leg-swatch" style="background:#64748b"></i>Data flow</span>
+              <span class="arch-leg-item"><i class="arch-leg-swatch" style="background:#4338ca"></i>Text K/V</span>
+              <span class="arch-leg-item"><i class="arch-leg-swatch dashed" style="color:#0d9488"></i>Skip / observed</span>
+              <span class="arch-leg-item"><i class="arch-leg-swatch dashed" style="color:#dc2626"></i>Supervision</span>
+              <span class="arch-leg-item"><i class="arch-leg-swatch dashed" style="color:#d97706"></i>Mask / control</span>
+            </div>
+          </div>
+
+          <div class="arch-workspace">
+            <div class="arch-canvas-col" id="arch-canvas-col">
+              <div class="arch-mobile-toggle">
+                <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">Tap any block to inspect below</span>
+                <button type="button" class="btn btn-outline btn-sm" id="arch-mob-view-btn">Pan Full 2D SVG Graph</button>
+              </div>
+              <div class="arch-svg-wrap" tabindex="0" aria-label="Interactive computation graph diagram">
+                <svg id="architecture-svg" viewBox="0 0 920 770" role="img" aria-labelledby="architecture-svg-title architecture-svg-desc">
+                  <title id="architecture-svg-title">Architecture diagram</title>
+                  <desc id="architecture-svg-desc">Select a node for its explanation, tensor shapes, and code reference.</desc>
+                </svg>
+              </div>
+              <div class="arch-mobile-pipeline" id="arch-mobile-pipeline"></div>
+            </div>
+            <aside class="arch-inspector" aria-live="polite" id="architecture-inspector"></aside>
+          </div>
+
+          <div class="arch-workbench">
+            <div class="arch-wb-bar">
+              <div>
+                <div class="eyebrow" style="margin-bottom:2px;">Deep-Dive Technical Workbench</div>
+                <span class="chart-caption">Inspect exact tensor contracts, test interactive mechanism simulators, or compare training vs. inference leakage boundaries.</span>
+              </div>
+              <div role="tablist" aria-label="Architecture deep-dive views" class="segmented" id="arch-wb-tabs">
+                <button type="button" class="seg-btn active" data-wb="specs">Tensor Shapes &amp; Config</button>
+                <button type="button" class="seg-btn" data-wb="lab">Interactive Mechanism Lab</button>
+                <button type="button" class="seg-btn" data-wb="diff">Training vs. Inference Diff</button>
+              </div>
+            </div>
+            <div id="arch-workbench-content"></div>
+            <p class="arch-wb-note" id="architecture-note"></p>
+          </div>
         </div>
 
         <div class="models-grid">
@@ -288,6 +335,7 @@
               <li>Also serves as the short-gap and boundary stabilizer inside Method B's hybrid fusion path.</li>
             </ul>
             <div class="model-foot"><strong>Extreme held-out test:</strong> WER <code>0.4970</code> · UTMOS <code>2.863</code> · STOI <code>0.706</code></div>
+            <button type="button" class="btn btn-outline btn-sm" data-jump-arch="wave" data-jump-phase="infer" style="margin-top:8px;width:100%;">Inspect Wave-U-Net Graph ↑</button>
           </article>
 
           <article class="surface model-card">
@@ -306,6 +354,7 @@
               <li>Trained from scratch on 8,192 LibriTTS-R clips (5.5 h) in <code>99.0 min</code> net GPU time on a single T4 (<code>1.48 GiB</code> peak VRAM).</li>
             </ul>
             <div class="model-foot"><strong>Extreme test (oracle → null):</strong> WER <code>0.3113 → 0.5356</code> (<strong>−22.42 pp</strong>) · <code>shuffled 0.5652</code></div>
+            <button type="button" class="btn btn-outline btn-sm" data-jump-arch="flow" data-jump-phase="train" style="margin-top:8px;width:100%;">Inspect Mini-FlowSE Graph ↑</button>
           </article>
 
           <article class="surface model-card">
@@ -324,6 +373,7 @@
               <li>Without text (<code>null</code>), exhibits <em>fluent linguistic hallucination</em>: high naturalness (<code>UTMOS 2.823</code>) with fabricated words (<code>WER 0.5662</code>).</li>
             </ul>
             <div class="model-foot"><strong>Extreme test (oracle → null):</strong> WER <code>0.1053 → 0.5662</code> (<strong>−46.09 pp</strong>) · <code>shuffled 0.5850</code></div>
+            <button type="button" class="btn btn-outline btn-sm" data-jump-arch="f5" data-jump-phase="infer" style="margin-top:8px;width:100%;">Inspect F5-TTS Hybrid Graph ↑</button>
           </article>
         </div>
 
@@ -585,6 +635,6 @@
   </footer>
 
   <script src="app.js?v=20261224a" defer></script>
-  <script src="architectures.js?v=20261231a" defer></script>
+  <script src="architectures.js?v=20261231b" defer></script>
 </body>
 </html>
