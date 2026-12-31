@@ -1841,6 +1841,7 @@ summary:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  margin-top: 22px;
 }
 
 details.disclosure {

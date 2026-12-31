@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261231c">
+  <link rel="stylesheet" href="styles.css?v=20261231d">
   <link rel="stylesheet" href="architectures.css?v=20261231c">
 </head>
 <body>
@@ -394,6 +394,37 @@
               <tbody id="master-table-body"></tbody>
             </table>
           </div>
+        </div>
+
+        <!-- Expandable Methodology, Provenance & Limitations Disclosures -->
+        <div class="accordion-group">
+          <details class="disclosure">
+            <summary>What the seven evaluation metrics measure — and what each one misses</summary>
+            <ul>
+              <li><strong>WER / CER:</strong> Word and character error rate from a unified guarded <code>openai/whisper-base</code> evaluator (<code>max_new_tokens=96, no_repeat_ngram_size=4</code>). Proxy for intelligibility; on the 10 clean demo clips alone, Whisper-base has a baseline floor WER of <code>0.094</code>.</li>
+              <li><strong>UTMOS:</strong> Reference-free perceptual naturalness (<code>SpeechMOS utmos22_strong</code>, Spearman ≈ 0.90 utterance-level / 0.925 system-level with human MOS, Saeki et al., 2022). Can reward fluent but semantically hallucinated speech (see Method B <code>null</code> / <code>shuffled</code>).</li>
+              <li><strong>PESQ (WB 16 kHz) &amp; STOI:</strong> Reference-based wideband perceptual quality (ITU-T P.862.2) and short-time acoustic intelligibility relative to the clean utterance.</li>
+              <li><strong>LSD (dB) &amp; SI-SDR (dB):</strong> Log-Spectral Distance is phase-invariant; SI-SDR requires sample-level phase alignment and therefore naturally penalizes neural Mel vocoders (HiFi-GAN / Vocos) even when linguistic content is faithfully restored.</li>
+            </ul>
+          </details>
+
+          <details class="disclosure">
+            <summary>Methodological limitations, realized gap overshoot &amp; threats to validity</summary>
+            <ul>
+              <li><strong>Realized vs. nominal missing fraction:</strong> Short utterances in the frozen masker can overshoot nominal targets (up to <code>41.3%</code> missing on Clip 02 vs. <code>22–32%</code> nominal extreme). Because identical masks are shared across all models, comparisons remain strictly fair; the exact realized missing % is displayed per clip in the studio above.</li>
+              <li><strong>Perceptual vs. intelligibility trade-off in Method A Full:</strong> Trained on only 5.5 h with L1/MSE Mel objectives, Method A Full shows mild spectral over-smoothing on very long gaps (trailing Wave-U-Net in extreme UTMOS <code>2.629</code> vs. <code>2.863</code>) despite large gains in WER (<code>0.3113</code> vs. <code>0.4970</code>), LSD, and STOI.</li>
+              <li><strong>Statistical scope:</strong> Paired percentile bootstrap CIs use 5,000 clip-level resamples without speaker-cluster or multiple-comparison correction (38 unique speakers in <code>test.clean</code>). Human blind MOS and in-gap speaker similarity (SIM-o) remain future work.</li>
+            </ul>
+          </details>
+
+          <details class="disclosure">
+            <summary>Reproducibility, frozen provenance &amp; automated verification</summary>
+            <ul>
+              <li><strong>Frozen training &amp; evaluation code archive:</strong> <code>artifacts/projectdl_training_code.zip</code> (SHA-256 <code>b6c5471a…3b18</code>) strictly preserved; post-audit code hardening documented in <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/artifacts/PROVENANCE.md" target="_blank" rel="noopener">artifacts/PROVENANCE.md</a>.</li>
+              <li><strong>Automated test suite &amp; CI:</strong> Automated unit &amp; contract test suite (<code>pytest</code>), clean <code>ruff</code> linting, and AST syntax verification across all Kaggle notebooks on GitHub Actions.</li>
+              <li><strong>Demo audio provenance:</strong> All lossless 16 kHz PCM-16 WAVs and per-clip metrics in the studio were generated directly from the frozen checkpoints via <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/notebooks/kaggle_11_demo_audio_export.ipynb" target="_blank" rel="noopener">notebooks/kaggle_11_demo_audio_export.ipynb</a> with <code>max_restored_obs_err == 0.0</code>.</li>
+            </ul>
+          </details>
         </div>
       </div>
     </section>
