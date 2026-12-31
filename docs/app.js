@@ -289,7 +289,7 @@
     regime: "extreme",
     activeTrack: "06_method_a_full_oracle",
     visMode: "wave", // "wave" | "spec"
-    chartView: "bars", // "bars" | "curves"
+    chartView: "curves", // "curves" | "bars"
     tableFilter: "all",
   };
 
@@ -961,9 +961,11 @@
     const mInfo = METRIC_META[metricKey];
     const body = document.getElementById("results-chart-body");
     const regimeWrap = document.getElementById("regime-select-wrap");
+    const barLegend = document.getElementById("results-bar-legend");
 
     if (state.chartView === "bars") {
       regimeWrap.style.display = "flex";
+      if (barLegend) barLegend.style.display = "flex";
       document.getElementById("results-chart-title").textContent =
         `${mInfo.label} · ${regime.charAt(0).toUpperCase() + regime.slice(1)} Regime`;
       document.getElementById("results-chart-caption").textContent = mInfo.caption;
@@ -994,6 +996,7 @@
 
     // Cross-Regime Degradation Curve SVG with interactive color-matched hover/tap tooltips
     regimeWrap.style.display = "none";
+    if (barLegend) barLegend.style.display = "none";
     document.getElementById("results-chart-title").textContent =
       `Cross-Regime Trajectory: ${mInfo.label}`;
     document.getElementById("results-chart-caption").textContent =

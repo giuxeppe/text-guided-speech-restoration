@@ -319,12 +319,12 @@
             <div class="control-group">
               <label for="chart-view-switch">Chart View</label>
               <div class="segmented" id="chart-view-switch">
-                <button type="button" class="seg-btn active" data-view="bars">Regime Bar Comparison</button>
-                <button type="button" class="seg-btn" data-view="curves">Cross-Regime Curves</button>
+                <button type="button" class="seg-btn active" data-view="curves">Cross-Regime Curves</button>
+                <button type="button" class="seg-btn" data-view="bars">Regime Bar Comparison</button>
               </div>
             </div>
 
-            <div class="control-group" id="regime-select-wrap">
+            <div class="control-group" id="regime-select-wrap" style="display:none;">
               <label for="results-regime-select">Loss Regime</label>
               <select id="results-regime-select" class="select-input select-results-regime">
                 <option value="mild">Mild · 5–8% nominal loss</option>
@@ -352,12 +352,12 @@
         <div class="surface chart-panel">
           <div class="chart-header">
             <div>
-              <h3 id="results-chart-title">Word Error Rate (WER ↓) · Extreme</h3>
+              <h3 id="results-chart-title">Cross-Regime Trajectory: Word Error Rate (WER ↓)</h3>
               <p class="chart-caption" id="results-chart-caption"></p>
             </div>
           </div>
           <div id="results-chart-body"></div>
-          <div class="legend-row">
+          <div class="legend-row" id="results-bar-legend" style="display:none;">
             <span class="legend-item"><i class="legend-dot" style="background:var(--accent)"></i>Correct text (<code>oracle</code>)</span>
             <span class="legend-item"><i class="legend-dot" style="background:var(--amber)"></i>Script-free (<code>noisy_asr</code>)</span>
             <span class="legend-item"><i class="legend-dot" style="background:var(--blue)"></i>No text (<code>null</code> / Audio-only)</span>
@@ -532,7 +532,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261231c" defer></script>
+  <script src="app.js?v=20261231d" defer></script>
   <script src="architectures.js?v=20261231c" defer></script>
 </body>
 </html>
