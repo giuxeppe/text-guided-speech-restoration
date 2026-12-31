@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261224a">
+  <link rel="stylesheet" href="architectures.css?v=20261231a">
 </head>
 <body>
 
@@ -234,6 +235,40 @@
           <p class="section-desc">
             Every system receives only the degraded 16 kHz waveform, the binary observed-sample mask, and (for text-conditioned variants) an explicit conditioning string. The clean target waveform is never passed to inference predictors, and all observed samples are recomposed bit-exactly.
           </p>
+        </div>
+
+        <div class="surface architecture-explorer" id="architecture-explorer">
+          <div class="architecture-heading">
+            <div>
+              <div class="eyebrow">Implementation map · source-checked</div>
+              <h3>Explore the actual computation graph</h3>
+              <p>Choose a system and phase, then select a block to inspect its tensor contract, role, and implementation. Arrows point from the producing operation to its consumer; dashed arrows represent supervision or control.</p>
+            </div>
+            <a href="https://github.com/giuxeppe/text-guided-speech-restoration/blob/main/MODEL.md" target="_blank" rel="noopener">Implementation contract ↗</a>
+          </div>
+          <div class="architecture-controls">
+            <div role="group" aria-label="Model family" class="architecture-switch" id="architecture-models">
+              <button type="button" data-model="wave" aria-pressed="false">Wave-U-Net</button>
+              <button type="button" data-model="flow" aria-pressed="true">Mini-FlowSE</button>
+              <button type="button" data-model="f5" aria-pressed="false">F5-TTS Hybrid</button>
+            </div>
+            <div role="group" aria-label="Pipeline phase" class="architecture-switch" id="architecture-phases">
+              <button type="button" data-phase="train" aria-pressed="true">Training</button>
+              <button type="button" data-phase="infer" aria-pressed="false">Inference</button>
+            </div>
+          </div>
+          <p class="architecture-context" id="architecture-context"></p>
+          <div class="architecture-legend" aria-label="Diagram legend"><span>→ Data flow</span><span class="arch-key-text">→ Text conditioning</span><span class="arch-key-skip">⇢ Skip / observed copy</span><span class="arch-key-supervision">⇢ Training supervision</span><span class="arch-key-control">⇢ Mask / loop control</span></div>
+          <div class="architecture-body">
+            <div class="architecture-scroll" tabindex="0" aria-label="Scrollable architecture diagram">
+              <svg id="architecture-svg" viewBox="0 0 1160 850" role="img" aria-labelledby="architecture-svg-title architecture-svg-desc">
+                <title id="architecture-svg-title">Architecture diagram</title>
+                <desc id="architecture-svg-desc">Select a node for its explanation and code reference.</desc>
+              </svg>
+            </div>
+            <aside class="architecture-inspector" aria-live="polite" id="architecture-inspector"></aside>
+          </div>
+          <p class="architecture-note" id="architecture-note"></p>
         </div>
 
         <div class="models-grid">
@@ -550,5 +585,6 @@
   </footer>
 
   <script src="app.js?v=20261224a" defer></script>
+  <script src="architectures.js?v=20261231a" defer></script>
 </body>
 </html>
