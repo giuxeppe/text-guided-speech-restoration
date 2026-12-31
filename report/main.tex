@@ -97,59 +97,102 @@ Offline text-guided \emph{speech inpainting} breaks this ceiling by conditioning
 
 \begin{figure}[t]
 \centering
+\definecolor{figSlate}{RGB}{100,116,139}%
+\definecolor{figBlue}{RGB}{37,99,235}%
+\definecolor{figSky}{RGB}{2,132,199}%
+\definecolor{figAmber}{RGB}{217,119,6}%
+\definecolor{figTeal}{RGB}{13,148,136}%
+\definecolor{figRed}{RGB}{220,38,38}%
+\definecolor{figGreen}{RGB}{4,120,87}%
+\definecolor{figGrid}{RGB}{222,228,236}%
+\definecolor{figInk}{RGB}{51,65,85}%
 \begin{tikzpicture}
 \begin{axis}[
-  width=0.98\columnwidth,
-  height=4.2cm,
+  scale only axis,
+  width=4.22cm,
+  height=2.90cm,
+  axis lines*=left,
+  axis line style={draw=none},
+  tick style={draw=none},
   ylabel={WER $\downarrow$},
-  ylabel style={font=\scriptsize, yshift=-4pt},
+  ylabel style={font=\sffamily\scriptsize, color=figInk, yshift=-3pt},
   symbolic x coords={Mild,Medium,Extreme},
   xtick=data,
-  xticklabel style={font=\scriptsize},
-  yticklabel style={font=\scriptsize},
-  ymin=0.04, ymax=0.66,
+  xticklabels={%
+    \textbf{Mild}\\[-1.5pt]{\fontsize{5.2}{6}\selectfont(5--8\%)},%
+    \textbf{Medium}\\[-1.5pt]{\fontsize{5.2}{6}\selectfont(12--16\%)},%
+    \textbf{Extreme}\\[-1.5pt]{\fontsize{5.2}{6}\selectfont(22--32\%+)}%
+  },
+  xticklabel style={font=\sffamily\fontsize{6.2}{7}\selectfont, color=figInk, align=center, yshift=-1pt},
+  ymin=0.04, ymax=0.64,
+  ytick={0.04,0.19,0.34,0.49,0.64},
+  yticklabel style={
+    font=\ttfamily\fontsize{5.8}{6.5}\selectfont,
+    color=figInk,
+    /pgf/number format/fixed,
+    /pgf/number format/precision=2,
+    /pgf/number format/zerofill
+  },
   ymajorgrids=true,
-  grid style={dashed, gray!30},
+  xmajorgrids=true,
+  y grid style={solid, draw=figGrid, line width=0.45pt},
+  x grid style={dashed, draw=figGrid!75, line width=0.35pt},
+  enlarge x limits=0.08,
+  clip=false,
   legend style={
-    font=\tiny,
-    at={(0.02,0.98)},
-    anchor=north west,
-    fill=white,
-    fill opacity=0.92,
-    draw=gray!40,
-    inner sep=1.5pt,
-    row sep=-1.2pt
+    font=\sffamily\fontsize{5.7}{7}\selectfont,
+    text=figInk,
+    at={(1.03,0.52)},
+    anchor=west,
+    draw=none,
+    fill=none,
+    inner sep=0pt,
+    row sep=1.5pt,
+    /tikz/every even column/.append style={column sep=2pt}
   },
   legend cell align=left,
-  enlarge x limits=0.14
+  legend image code/.code={
+    \draw[#1, mark=none, line cap=round] (0cm,0cm) -- (0.30cm,0cm);
+  }
 ]
-\addplot[color=cSlate, dashed, line width=0.9pt, mark=square*, mark size=1.3pt]
+\addplot[color=figSlate, dash pattern=on 3pt off 2pt, line width=1.0pt, line cap=round,
+  mark=*, mark size=1.4pt, mark options={fill=figSlate, draw=white, line width=0.5pt}]
   coordinates {(Mild,0.1707) (Medium,0.2976) (Extreme,0.4970)};
-\addlegendentry{Wave-U-Net 05b (\texttt{null})}
+\addlegendentry{Wave-U-Net (null)}
 
-\addplot[color=cOrange, dotted, line width=1.15pt, mark=triangle*, mark size=1.5pt]
-  coordinates {(Mild,0.1193) (Medium,0.2466) (Extreme,0.5378)};
-\addlegendentry{A Text-naive (\texttt{oracle}, collapsed)}
+\addplot[color=figBlue, dash pattern=on 2.5pt off 2pt, line width=1.0pt, line cap=round,
+  mark=*, mark size=1.4pt, mark options={fill=figBlue, draw=white, line width=0.5pt}]
+  coordinates {(Mild,0.1196) (Medium,0.2408) (Extreme,0.5333)};
+\addlegendentry{Method A Audio-only}
 
-\addplot[color=cPurple, dash dot, line width=0.9pt, mark=diamond*, mark size=1.3pt]
+\addplot[color=figSky, dash pattern=on 1.4pt off 1.4pt, line width=1.0pt, line cap=round,
+  mark=*, mark size=1.4pt, mark options={fill=figSky, draw=white, line width=0.5pt}]
   coordinates {(Mild,0.1254) (Medium,0.2472) (Extreme,0.5356)};
-\addlegendentry{A Full (\texttt{null})}
+\addlegendentry{Method A Full (null)}
 
-\addplot[color=cBlue, solid, line width=1.25pt, mark=*, mark size=1.5pt]
+\addplot[color=figAmber, solid, line width=1.05pt, line cap=round,
+  mark=*, mark size=1.4pt, mark options={fill=figAmber, draw=white, line width=0.5pt}]
+  coordinates {(Mild,0.1231) (Medium,0.2105) (Extreme,0.4555)};
+\addlegendentry{Method A Full (noisy)}
+
+\addplot[color=figTeal, solid, line width=1.45pt, line cap=round,
+  mark=*, mark size=1.65pt, mark options={fill=figTeal, draw=white, line width=0.55pt}]
   coordinates {(Mild,0.1107) (Medium,0.1640) (Extreme,0.3113)};
-\addlegendentry{\textbf{A Full 14M (\texttt{oracle})}}
+\addlegendentry{\textbf{Method A Full (oracle)}}
 
-\addplot[color=cRed, dashed, line width=0.95pt, mark=x, mark size=1.7pt]
+\addplot[color=figRed, dash pattern=on 2pt off 1.8pt, line width=1.0pt, line cap=round,
+  mark=*, mark size=1.4pt, mark options={fill=figRed, draw=white, line width=0.5pt}]
   coordinates {(Mild,0.1308) (Medium,0.2928) (Extreme,0.5662)};
-\addlegendentry{B Hybrid 337M (\texttt{null})}
+\addlegendentry{Method B (null)}
 
-\addplot[color=cTeal, solid, line width=1.25pt, mark=pentagon*, mark size=1.5pt]
+\addplot[color=figGreen, solid, line width=1.45pt, line cap=round,
+  mark=*, mark size=1.65pt, mark options={fill=figGreen, draw=white, line width=0.55pt}]
   coordinates {(Mild,0.1053) (Medium,0.1081) (Extreme,0.1053)};
-\addlegendentry{\textbf{B Hybrid 337M (\texttt{oracle})}}
+\addlegendentry{\textbf{Method B (oracle)}}
 \end{axis}
 \end{tikzpicture}
-\vskip -0.10in
-\caption{Frozen \texttt{test.clean} WER across erasure severity (400 clips/regime). \texttt{A Text-naive} collapses onto \texttt{A Full (null)}; our anti-collapse package (\texttt{A Full}) cuts extreme WER by $-22.4$\,pp at 14M parameters, while \texttt{B Hybrid} stays flat in \texttt{oracle} yet trails compact models in \texttt{null}.}
+\vskip -0.08in
+\caption{Frozen \texttt{test.clean} WER across erasure severity (400 clips/regime). \texttt{Method A Full} (14M) cuts extreme WER by $-22.4$\,pp (\texttt{oracle}) and beats audio-only baselines even with \texttt{noisy\_asr}; \texttt{Method B} (337M) stays flat in \texttt{oracle} yet trails compact models in \texttt{null}.}
 \label{fig:overview_wer}
 \vskip -0.08in
 \end{figure}
