@@ -55,12 +55,11 @@
   \setmainfont{Liberation Serif}
 \fi
 
-%%% STUDENTS: FILL IN WITH YOUR OWN INFORMATION (NAMES, EMAILS, DATE)
 \dlaititlerunning{Text-Guided Speech Restoration: Causal Analysis of Linguistic Guidance in Speech Inpainting}
 
 \hypersetup{
   pdftitle={Text-Guided Speech Restoration: A Causal Analysis of Linguistic Guidance in Temporal Speech Inpainting},
-  pdfauthor={Student One, Student Two},
+  pdfauthor={Giuseppe Marchio, Francesco Fratello},
   pdfsubject={Deep Learning and Applied AI -- Final Project},
   pdfkeywords={speech inpainting, flow matching, text-guided restoration, packet loss concealment, modality collapse}
 }
@@ -68,20 +67,17 @@
 \begin{document}
 
 \twocolumn[
-%%% STUDENTS: FILL IN WITH YOUR OWN INFORMATION
 \dlaititle{Text-Guided Speech Restoration: A Causal Analysis of Linguistic Guidance in Temporal Speech Inpainting}
 
 \begin{center}\today\end{center}
 
 \begin{dlaiauthorlist}
-%%% STUDENTS: FILL IN WITH YOUR OWN INFORMATION (BOTH AUTHORS)
-\dlaiauthor{Student One}{}
-\dlaiauthor{Student Two}{}
+\dlaiauthor{Giuseppe Marchio}{}
+\dlaiauthor{Francesco Fratello}{}
 \end{dlaiauthorlist}
 
-%%% STUDENTS: FILL IN WITH YOUR OWN INFORMATION (BOTH EMAILS)
-\dlaicorrespondingauthor{Student One}{student.one@uniroma1.it}
-\dlaicorrespondingauthor{Student Two}{student.two@uniroma1.it}
+\dlaicorrespondingauthor{Giuseppe Marchio}{\href{mailto:marchio.1984819@studenti.uniroma1.it}{\nolinkurl{marchio.1984819@studenti.uniroma1.it}}}
+\dlaicorrespondingauthor{Francesco Fratello}{\href{mailto:fratello.1985723@studenti.uniroma1.it}{\nolinkurl{fratello.1985723@studenti.uniroma1.it}}}
 
 \vskip 0.22in
 ]
@@ -160,7 +156,10 @@ Offline text-guided \emph{speech inpainting} breaks this ceiling by conditioning
 
 Our research question is causal: \emph{does textual guidance reconstruct missing speech better than acoustic context alone while preserving observed audio bit-exactly?} Holding splits, degradation, budget, and scoring fixed, we vary only test-time text across \texttt{oracle}, \texttt{noisy\_asr}, \texttt{null} (empty), and \texttt{shuffled} (mismatched utterance). Genuine text usage must order WER as $\texttt{oracle} < \texttt{noisy\_asr} < \texttt{null} < \texttt{shuffled}$.
 
-Figure~\ref{fig:overview_wer} summarizes our frozen-test findings. Our contributions are: (1)~a speaker-disjoint 16~kHz LibriTTS-R benchmark across three burst regimes with seven metrics and paired bootstrap CIs; (2)~a vocoder copy-synthesis audit fixing an 80\,ms lag in SpeechBrain HiFi-GAN plus \textbf{Mini-FlowSE} (14M backbone from scratch), whose four-part anti-collapse recipe resolves text collapse without external forced alignment; (3)~an adaptive \textbf{F5-TTS + Wave-U-Net} hybrid reference showing large pretrained gains on severe gaps while compact 16~kHz modeling wins whenever text is absent. Code and 93 tests: \url{https://github.com/giuxeppe/text-guided-speech-restoration}.
+Figure~\ref{fig:overview_wer} summarizes our findings. Contributions: (1)~speaker-disjoint 16~kHz LibriTTS-R benchmark (3 burst regimes, 7 metrics, bootstrap CIs); (2)~vocoder audit fixing an 80\,ms HiFi-GAN lag plus \textbf{Mini-FlowSE} (14M from scratch) resolving text collapse without forced alignment; (3)~adaptive \textbf{F5-TTS + Wave-U-Net} hybrid showing large pretrained gains on severe gaps while compact 16~kHz models win without text.
+
+\vspace{2pt}
+{\raggedright\footnotesize\noindent\textbf{Code:} \url{https://github.com/giuxeppe/text-guided-speech-restoration}\\\textbf{Demo:} \url{https://giuxeppe.github.io/text-guided-speech-restoration/}\par}
 
 % ==============================================================================
 \section{Related Work}
@@ -218,7 +217,7 @@ Three takeaways answer our question affirmatively: (1)~linguistic guidance deliv
 A~Full loses $\sim$0.10 UTMOS vs.\ A~Audio-only on \emph{mild} and trails Wave-U-Net in extreme UTMOS ($2.629$ vs.\ $2.863$) despite large WER/LSD/STOI gains; Mel-vocoder models score near $0$\,dB extreme SI-SDR ($-0.06$ vs.\ $3.82$\,dB) due to phase invariance; SIM-o and human MOS are unmeasured; evaluation uses one ASR, nominal utterance-level CIs without speaker clustering, and clean 1--4\,s English with known masks (offline, non-streaming); and F5-TTS's Emilia pretraining may overlap LibriVox/LibriTTS-R. Post-freeze audit hardening (Nyquist fix, disjoint burst allocator, count validation, 93 tests, CI) is separated in \texttt{artifacts/PROVENANCE.md}. Future work: leave-one-out ablations, noisy-text training, SIM-o, speaker-clustered bootstrap, and streaming latency.
 
 \paragraph*{Authors' Contributions.}
-Equal contribution to design, evaluation, and writing. \textbf{Student One}: speaker-disjoint pipeline, Wave-U-Net 05b, Method~B F5-TTS anti-leakage/hybrid wrapper, listening analysis. \textbf{Student Two}: HiFi-GAN 16~kHz diagnostics (80\,ms fix), Method~A Mini-FlowSE and anti-collapse/CTC/CFG training, unified evaluation and test freeze.
+Both authors (\textbf{Giuseppe Marchio} and \textbf{Francesco Fratello}) contributed equally and jointly across all phases of the project, including problem formulation, speaker-disjoint dataset curation, model design and training (Wave-U-Net 05b, Method~A Mini-FlowSE, and Method~B F5-TTS Hybrid), vocoder diagnostics, unified evaluation, listening analysis, interactive demo development, and report writing.
 
 % ==============================================================================
 % EVERYTHING BELOW IS OUTSIDE THE 3-PAGE MAIN REPORT
@@ -226,18 +225,23 @@ Equal contribution to design, evaluation, and writing. \textbf{Student One}: spe
 \clearpage
 
 \section*{Statement on the Use of AI}
-
+{\small
 We used LLM-based coding and research assistants under continuous human supervision throughout the project, keeping scientific ownership strictly with both authors:
-\begin{itemize}
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\topsep}{3pt}
 \item \textbf{Literature and Architecture Exploration:} AI assisted in surveying speech inpainting and Flow Matching literature (SpeechPainter, FluentEditor2, Voicebox, F5-TTS) and comparing vocoder trade-offs. All research hypotheses, the four-mode causal probe, the three-family benchmark, and the four-part anti-collapse recipe were designed by the authors.
 \item \textbf{Implementation, Debugging, and Hardening:} AI supported boilerplate scaffolding, code refactoring, and signal-processing bug diagnosis—specifically pinpointing the 80\,ms \texttt{inference\_padding=5} offset in SpeechBrain HiFi-GAN, implementing the \texttt{int16} RAM shard cache for Kaggle T4 memory limits, engineering F5-TTS's anti-leakage signature check, and writing post-audit regression tests (93 passing unit tests and GitHub Actions CI).
-\item \textbf{Evaluation and Reporting:} AI assisted with the unified evaluation runner, paired bootstrap scripts, English prose editing, TikZ/PGFPlots vector figures, and mathematical formatting in the Appendix. Every Kaggle run, checkpoint selection, metric check, and listening analysis was executed and validated by both authors, who take full responsibility for every component.
+\item \textbf{Evaluation, Demo, and Reporting:} AI assisted with the unified evaluation runner, paired bootstrap scripts, the interactive GitHub Pages listening studio and architecture explorer, English prose editing, TikZ/PGFPlots vector figures, and mathematical formatting in the Appendix. Every Kaggle run, checkpoint selection, metric check, and listening analysis was executed and validated by both authors, who take full responsibility for every component.
 \end{itemize}
+}
 
+{\small
+\setlength{\bibsep}{2pt}
 \bibliography{references}
 \bibliographystyle{dlaiml2026}
+}
 
 % ==============================================================================
+\clearpage
 \appendix
 \section*{Appendix}
 
