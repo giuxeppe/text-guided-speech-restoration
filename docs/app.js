@@ -1418,16 +1418,19 @@
       });
     });
 
-    // Diagnostics "Hear Collapse" jump button
-    document.getElementById("jump-collapse-demo").addEventListener("click", () => {
-      const preset = PRESETS["modality-collapse"];
-      state.clipIndex = preset.clip;
-      clipSelect.value = String(preset.clip);
-      setStudioRegime(preset.regime);
-      state.activeTrack = preset.track;
-      refreshStudioCase({ autoplay: true });
-      document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
-    });
+    // Optional Diagnostics "Hear Collapse" jump button
+    const jumpCollapseBtn = document.getElementById("jump-collapse-demo");
+    if (jumpCollapseBtn) {
+      jumpCollapseBtn.addEventListener("click", () => {
+        const preset = PRESETS["modality-collapse"];
+        state.clipIndex = preset.clip;
+        clipSelect.value = String(preset.clip);
+        setStudioRegime(preset.regime);
+        state.activeTrack = preset.track;
+        refreshStudioCase({ autoplay: true });
+        document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+      });
+    }
 
     // Section 3 Chart controls
     document.querySelectorAll("#chart-view-switch .seg-btn").forEach((btn) => {
