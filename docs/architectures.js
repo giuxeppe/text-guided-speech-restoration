@@ -63,7 +63,7 @@
         N('pred',1,4,'Predict clean Mel','observed Mel skip + Δθ','output','The final LayerNorm and Linear 320→80 output a residual Δθ. Prediction is m·Mdegraded + Δθ; this is a soft Mel anchor, not hard waveform preservation.','[B,80,T]','flow'),
         N('loss',1,5,'Weighted x₁ loss + CTC','L1 + 0.5 MSE; gap ×4','loss','Frame loss compares predicted x₁ with clean Mel, weighting missing/extra-masked frames 4×. Add 0.25·CTC on eligible transcripts.','scalar','flow')
       ],
-      edges: [E('clean','targetmel'),E('degraded','acoustic'),E('text','phonemes'),E('targetmel','noise','xₜ path','supervision'),E('noise','concat','xₜ'),E('acoustic','concat'),E('concat','dit'),E('phonemes','dit','K/V','text'),E('dit','ctc','hidden'),E('dit','pred'),E('acoustic','pred','observed Mel','skip'),E('pred','loss'),E('targetmel','loss','target','supervision'),E('ctc','loss','0.25','supervision')]
+      edges: [E('clean','targetmel'),E('degraded','acoustic'),E('text','phonemes'),E('text','ctc','CTC targets','supervision'),E('targetmel','noise','xₜ path','supervision'),E('noise','concat','xₜ'),E('acoustic','concat'),E('concat','dit'),E('phonemes','dit','K/V','text'),E('dit','ctc','hidden'),E('dit','pred'),E('acoustic','pred','observed Mel','skip'),E('pred','loss'),E('targetmel','loss','target','supervision'),E('ctc','loss','0.25','supervision')]
     },
     'flow-infer': {
       context: 'Method A Full · 10 midpoint ODE intervals, 20 velocity evaluations, with conditional and null phonemes processed as one 2B batch when CFG is active.',
