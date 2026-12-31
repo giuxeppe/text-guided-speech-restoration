@@ -32,3 +32,14 @@
 .architecture-note{margin:18px 0 0;padding:14px 18px;border-left:3px solid #4de0ce;background:#172b35;color:#cad8e5;line-height:1.6;font-size:.91rem}
 @media(max-width:980px){.architecture-body{grid-template-columns:1fr}.architecture-inspector{position:static}.architecture-heading{flex-direction:column}.architecture-scroll{max-height:650px}}
 @media(max-width:650px){.architecture-explorer{padding:18px}.architecture-switch button{padding:8px 10px;font-size:.83rem}#architecture-svg{min-width:760px}}
+
+/* Contrast on the light page surface; diagram and inspector retain dark colors. */
+.architecture-heading p{color:#53647a}
+.architecture-heading>a{color:#08766e}
+.architecture-context{color:#455a70}
+.architecture-legend{color:#536579}
+.architecture-legend .arch-key-text{color:#67459b}
+.architecture-legend .arch-key-skip{color:#08786f}
+.architecture-legend .arch-key-supervision{color:#a75320}
+.architecture-legend .arch-key-control{color:#806000}
+.architecture-inspector h4{color:#f2f7fc}
