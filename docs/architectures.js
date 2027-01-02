@@ -742,7 +742,7 @@
     model: "flow",
     phase: "train",
     selectedId: "dit",
-    wbTab: "specs", // "specs" | "lab" | "diff"
+    wbTab: "lab", // "lab" | "specs" | "diff"
     traceTimer: null,
     labT: 0.85,     // Mini-FlowSE OT-CFM interactive t slider
     labCfg: 1.5,    // Mini-FlowSE interactive CFG scale
