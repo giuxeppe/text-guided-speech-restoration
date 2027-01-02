@@ -7,10 +7,77 @@ from collections.abc import Sequence
 
 import numpy as np
 
+_ONES = (
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+)
+_TENS = (
+    "",
+    "",
+    "twenty",
+    "thirty",
+    "forty",
+    "fifty",
+    "sixty",
+    "seventy",
+    "eighty",
+    "ninety",
+)
+
+
+def _int_to_english_words(n: int) -> str:
+    """Convert a non-negative integer (0..999,999) to lowercase English words."""
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        tens, rem = divmod(n, 10)
+        return _TENS[tens] if rem == 0 else f"{_TENS[tens]} {_ONES[rem]}"
+    if n < 1000:
+        hundreds, rem = divmod(n, 100)
+        head = f"{_ONES[hundreds]} hundred"
+        return head if rem == 0 else f"{head} {_int_to_english_words(rem)}"
+    if n < 1_000_000:
+        thousands, rem = divmod(n, 1000)
+        head = f"{_int_to_english_words(thousands)} thousand"
+        return head if rem == 0 else f"{head} {_int_to_english_words(rem)}"
+    return str(n)
+
 
 def normalize_asr_text(value: str) -> str:
-    """Lowercase and retain only alphanumeric English tokens."""
-    return " ".join(re.sub(r"[^a-z0-9']+", " ", value.lower()).split())
+    """Lowercase, strip outer quotes, verbalize integer numerals, and retain English tokens."""
+    cleaned = value.lower().replace("\u2018", "'").replace("\u2019", "'")
+    cleaned = re.sub(r"(?<=\d),(?=\d)", "", cleaned)
+    raw_tokens = re.sub(r"[^a-z0-9']+", " ", cleaned).split()
+    normalized: list[str] = []
+    for token in raw_tokens:
+        stripped = token.strip("'")
+        if not stripped:
+            continue
+        if stripped.isdigit():
+            num = int(stripped)
+            if 0 <= num < 1_000_000:
+                normalized.extend(_int_to_english_words(num).split())
+                continue
+        normalized.append(stripped)
+    return " ".join(normalized)
 
 
 def edit_distance(reference: Sequence[str], hypothesis: Sequence[str]) -> int:

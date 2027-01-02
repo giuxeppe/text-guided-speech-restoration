@@ -71,7 +71,7 @@ scripts/                 Data preparation, diagnostics, and Kaggle ZIP packaging
 notebooks/               Full Kaggle pipeline (01-06c exploratory; 07-10 final experiments; 11 demo export)
 report/                  LaTeX report sources (main.tex, references.bib, dlaiml2026.sty) and compiled PDF
 docs/                    Interactive GitHub Pages listening studio & architecture explorer, plus REPORT_DATA_AND_METRICS.md
-tests/                   93 local unit tests (including post-audit and code-review regression tests)
+tests/                   94 local unit tests (including post-audit and code-review regression tests)
 artifacts/               Frozen Kaggle code archive (projectdl_training_code.zip) + PROVENANCE.md
 ```
 

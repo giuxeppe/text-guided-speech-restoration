@@ -320,19 +320,70 @@
   /* ==========================================================================
      4. Word-Level ASR Diff (Levenshtein Alignment)
      ========================================================================== */
-  function normalizeWords(text) {
-    return String(text || "")
+  const NUM_ONES = [
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+    "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+    "seventeen", "eighteen", "nineteen",
+  ];
+  const NUM_TENS = [
+    "", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety",
+  ];
+
+  function intToEnglishWords(n) {
+    if (n < 20) return NUM_ONES[n];
+    if (n < 100) {
+      const t = Math.floor(n / 10);
+      const r = n % 10;
+      return r === 0 ? NUM_TENS[t] : `${NUM_TENS[t]} ${NUM_ONES[r]}`;
+    }
+    if (n < 1000) {
+      const h = Math.floor(n / 100);
+      const r = n % 100;
+      return r === 0 ? `${NUM_ONES[h]} hundred` : `${NUM_ONES[h]} hundred ${intToEnglishWords(r)}`;
+    }
+    if (n < 1000000) {
+      const th = Math.floor(n / 1000);
+      const r = n % 1000;
+      return r === 0
+        ? `${intToEnglishWords(th)} thousand`
+        : `${intToEnglishWords(th)} thousand ${intToEnglishWords(r)}`;
+    }
+    return String(n);
+  }
+
+  function normalizeWordEntries(text) {
+    const cleaned = String(text || "")
       .toLowerCase()
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/(?<=\d),(?=\d)/g, "")
       .replace(/[^a-z0-9'\s]/g, " ")
       .replace(/\s+/g, " ")
-      .trim()
-      .split(" ")
-      .filter(Boolean);
+      .trim();
+    if (!cleaned) return [];
+    const entries = [];
+    for (const raw of cleaned.split(" ")) {
+      const stripped = raw.replace(/^'+|'+$/g, "");
+      if (!stripped) continue;
+      if (/^\d+$/.test(stripped)) {
+        const num = Number(stripped);
+        if (Number.isSafeInteger(num) && num >= 0 && num < 1000000) {
+          const words = intToEnglishWords(num).split(" ");
+          if (words.length === 1) {
+            entries.push({ key: words[0], display: stripped });
+          } else {
+            for (const w of words) entries.push({ key: w, display: w });
+          }
+          continue;
+        }
+      }
+      entries.push({ key: stripped, display: stripped });
+    }
+    return entries;
   }
 
   function renderWordDiffHtml(reference, hypothesis) {
-    const ref = normalizeWords(reference);
-    const hyp = normalizeWords(hypothesis);
+    const ref = normalizeWordEntries(reference);
+    const hyp = normalizeWordEntries(hypothesis);
     if (!hyp.length) {
       return '<span class="diff-err">(empty ASR output)</span>';
     }
@@ -343,7 +394,7 @@
     for (let j = 0; j <= m; j++) dp[0][j] = j;
     for (let i = 1; i <= n; i++) {
       for (let j = 1; j <= m; j++) {
-        const cost = ref[i - 1] === hyp[j - 1] ? 0 : 1;
+        const cost = ref[i - 1].key === hyp[j - 1].key ? 0 : 1;
         dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
       }
     }
@@ -351,19 +402,23 @@
     let i = n;
     let j = m;
     while (i > 0 || j > 0) {
-      if (i > 0 && j > 0 && ref[i - 1] === hyp[j - 1] && dp[i][j] === dp[i - 1][j - 1]) {
-        tokens.push({ kind: "ok", text: hyp[j - 1] });
+      if (i > 0 && j > 0 && ref[i - 1].key === hyp[j - 1].key && dp[i][j] === dp[i - 1][j - 1]) {
+        tokens.push({
+          kind: "ok",
+          text: hyp[j - 1].display,
+          equiv: hyp[j - 1].display !== ref[i - 1].display ? ref[i - 1].display : null,
+        });
         i--;
         j--;
       } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
-        tokens.push({ kind: "sub", text: hyp[j - 1], expected: ref[i - 1] });
+        tokens.push({ kind: "sub", text: hyp[j - 1].display, expected: ref[i - 1].display });
         i--;
         j--;
       } else if (j > 0 && dp[i][j] === dp[i][j - 1] + 1) {
-        tokens.push({ kind: "ins", text: hyp[j - 1] });
+        tokens.push({ kind: "ins", text: hyp[j - 1].display });
         j--;
       } else {
-        tokens.push({ kind: "del", text: ref[i - 1] });
+        tokens.push({ kind: "del", text: ref[i - 1].display });
         i--;
       }
     }
@@ -371,7 +426,10 @@
     return tokens
       .map((tok) => {
         const safe = escapeHtml(tok.text);
-        if (tok.kind === "ok") return `<span class="diff-ok">${safe}</span>`;
+        if (tok.kind === "ok") {
+          const tip = tok.equiv ? ` title="Matches '${escapeHtml(tok.equiv)}'"` : "";
+          return `<span class="diff-ok"${tip}>${safe}</span>`;
+        }
         if (tok.kind === "del") return `<span class="diff-miss" title="Deleted word">${safe}</span>`;
         if (tok.kind === "sub") {
           return `<span class="diff-err" title="Substituted for '${escapeHtml(tok.expected)}'">${safe}</span>`;

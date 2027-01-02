@@ -401,7 +401,7 @@
           <details class="disclosure">
             <summary>What the seven evaluation metrics measure — and what each one misses</summary>
             <ul>
-              <li><strong>WER / CER:</strong> Word and character error rate from a unified guarded <code>openai/whisper-base</code> evaluator (<code>max_new_tokens=96, no_repeat_ngram_size=4</code>). Proxy for intelligibility; on the 10 clean demo clips alone, Whisper-base has a baseline floor WER of <code>0.094</code>.</li>
+              <li><strong>WER / CER:</strong> Word and character error rate from a unified guarded <code>openai/whisper-base</code> evaluator (<code>max_new_tokens=96, no_repeat_ngram_size=4</code>). The frozen 400-clip Master Table preserves the original <code>kaggle_10</code> alphanumeric normalizer (introducing a small uniform conservative floor on non-verbalized digits/outer quotes); the Interactive Studio per-clip WER &amp; word diffs apply our post-freeze orthographic normalizer (<code>text_metrics.py</code>: cardinal numerals ↔ English words &amp; outer-quote stripping), yielding a <code>0.068</code> clean Whisper-base floor across the 10 demo clips (7/10 at <code>0.0%</code> WER).</li>
               <li><strong>UTMOS:</strong> Reference-free perceptual naturalness (<code>SpeechMOS utmos22_strong</code>, Spearman ≈ 0.90 utterance-level / 0.925 system-level with human MOS, Saeki et al., 2022). Can reward fluent but semantically hallucinated speech (see Method B <code>null</code> / <code>shuffled</code>).</li>
               <li><strong>PESQ (WB 16 kHz) &amp; STOI:</strong> Reference-based wideband perceptual quality (ITU-T P.862.2) and short-time acoustic intelligibility relative to the clean utterance.</li>
               <li><strong>LSD (dB) &amp; SI-SDR (dB):</strong> Log-Spectral Distance is phase-invariant; SI-SDR requires sample-level phase alignment and therefore naturally penalizes neural Mel vocoders (HiFi-GAN / Vocos) even when linguistic content is faithfully restored.</li>
@@ -446,7 +446,7 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261231e" defer></script>
+  <script src="app.js?v=20270102a" defer></script>
   <script src="architectures.js?v=20261231c" defer></script>
 </body>
 </html>
